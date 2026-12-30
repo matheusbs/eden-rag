@@ -4,7 +4,7 @@ Checklist de missões e farm de Ragnarök Online LATAM, para iOS, Android e web,
 
 - **Grupo do Éden, Além do Limite e Evento de Evolução:** marque as missões cumpridas e veja a EXP somada, com manual, bônus do servidor e biscoiteira.
 - **Instâncias:** registre cada ida, veja quando ela volta e quantas moedas rende na Liga dos Desbravadores.
-- **Personagem:** informe nível e classe para ver só o que está liberado.
+- **Personagens:** até 20, cada um com as próprias marcações. Informe nível e classe para ver só o que está liberado.
 - As diárias zeram às 4h (horário de Brasília). O nível e a classe continuam salvos.
 
 Tudo fica salvo só no aparelho. Não há login, servidor nem coleta de dados. Os dados do jogo vêm do [bROWiki](https://browiki.org).

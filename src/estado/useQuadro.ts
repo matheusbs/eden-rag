@@ -1,59 +1,75 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
+import {
+  criarElenco,
+  personagemAtivo,
+  prepararParaSalvar,
+  reduzirElenco,
+  type AcaoDoElenco,
+  type Elenco,
+} from '../dominio/elenco';
 import { criarEstadoInicial } from '../dominio/estado';
-import { criarQuadro, reduzir, type Acao, type Quadro } from '../dominio/redutor';
-import type { Estado } from '../dominio/tipos';
-import { aoSalvarEmOutraAba, carregarEstado, salvarEstado } from './armazenamento';
+import { aoSalvarEmOutraAba, carregarElenco, salvarTexto } from './armazenamento';
 
 const ESPERA_PARA_SALVAR = 300;
 const INTERVALO_DO_TIQUE = 30_000;
 
-export type Executar = (acao: Acao) => void;
+export type Executar = (acao: AcaoDoElenco) => void;
 
-type AcaoInterna = (Acao & { agora: number }) | { tipo: 'carregado'; estado: Estado; agora: number };
+type AcaoInterna = (AcaoDoElenco & { agora: number }) | { tipo: 'carregado'; elenco: Elenco };
 
-function reduzirComCarga(quadro: Quadro, acao: AcaoInterna): Quadro {
-  if (acao.tipo !== 'carregado') return reduzir(quadro, acao);
-  return reduzir(criarQuadro(acao.estado), { tipo: 'tique', agora: acao.agora });
+function reduzirComCarga(elenco: Elenco, acao: AcaoInterna): Elenco {
+  return acao.tipo === 'carregado' ? acao.elenco : reduzirElenco(elenco, acao);
 }
 
-/** Estado do quadro, salvo no aparelho e atualizado com o passar do tempo. */
+const serializar = (elenco: Elenco) => JSON.stringify(prepararParaSalvar(elenco));
+
+/** Quadro do personagem ativo, salvo no aparelho e atualizado com o passar do tempo. */
 export function useQuadro() {
   const [agora, definirAgora] = useState(() => Date.now());
-  const [quadro, despachar] = useReducer(reduzirComCarga, agora, (inicio) =>
-    criarQuadro(criarEstadoInicial(inicio)),
+  const [elenco, despachar] = useReducer(reduzirComCarga, agora, (inicio) =>
+    criarElenco(criarEstadoInicial(inicio)),
   );
   const [carregado, definirCarregado] = useState(false);
   const [falhaAoSalvar, definirFalhaAoSalvar] = useState(false);
-  const { estado } = quadro;
 
-  const ultimoSalvo = useRef<Estado | null>(null);
+  /** Comparar o texto evita que duas abas do navegador fiquem se respondendo sem parar. */
+  const ultimoSalvo = useRef<string | null>(null);
   /** Se a leitura falhou, gravar apagaria dados que ainda podem estar lá. */
   const podeSalvar = useRef(false);
-  const estadoAtual = useRef(estado);
+  const elencoAtual = useRef(elenco);
   useEffect(() => {
-    estadoAtual.current = estado;
-  }, [estado]);
+    elencoAtual.current = elenco;
+  }, [elenco]);
 
   const carregar = useCallback(() => {
     const inicio = Date.now();
-    carregarEstado(inicio)
+    carregarElenco(inicio)
       .then((salvo) => {
-        ultimoSalvo.current = salvo;
+        // Se outra aba do navegador salvou, esta continua no personagem em que estava.
+        const { ativo } = elencoAtual.current;
+        const manterAtivo =
+          podeSalvar.current && salvo.personagens.some(({ id }) => id === ativo);
+        const novo = reduzirElenco(manterAtivo ? { ...salvo, ativo } : salvo, {
+          tipo: 'tique',
+          agora: inicio,
+        });
+        ultimoSalvo.current = serializar(novo);
         podeSalvar.current = true;
-        despachar({ tipo: 'carregado', estado: salvo, agora: inicio });
+        despachar({ tipo: 'carregado', elenco: novo });
       })
       .catch(() => definirFalhaAoSalvar(true))
       .finally(() => definirCarregado(true));
   }, []);
 
   const salvarAgora = useCallback(async () => {
-    const paraSalvar = estadoAtual.current;
-    if (!podeSalvar.current || paraSalvar === ultimoSalvo.current) return;
+    if (!podeSalvar.current) return;
+    const texto = serializar(elencoAtual.current);
+    if (texto === ultimoSalvo.current) return;
     try {
-      ultimoSalvo.current = paraSalvar;
-      await salvarEstado(paraSalvar);
+      ultimoSalvo.current = texto;
+      await salvarTexto(texto);
       definirFalhaAoSalvar(false);
     } catch {
       ultimoSalvo.current = null;
@@ -70,7 +86,7 @@ export function useQuadro() {
     if (!carregado) return;
     const espera = setTimeout(() => void salvarAgora(), ESPERA_PARA_SALVAR);
     return () => clearTimeout(espera);
-  }, [carregado, estado, salvarAgora]);
+  }, [carregado, elenco, salvarAgora]);
 
   const executar: Executar = useCallback((acao) => {
     const horario = Date.now();
@@ -91,5 +107,5 @@ export function useQuadro() {
     };
   }, [carregado, executar, salvarAgora]);
 
-  return { ...quadro, agora, carregado, falhaAoSalvar, executar };
+  return { ...personagemAtivo(elenco).quadro, elenco, agora, carregado, falhaAoSalvar, executar };
 }

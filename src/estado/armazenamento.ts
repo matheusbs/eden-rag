@@ -1,25 +1,26 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-import { lerEstadoSalvo } from '../dominio/estado';
-import type { Estado } from '../dominio/tipos';
+import { lerElencoSalvo, type Elenco } from '../dominio/elenco';
 
-export const CHAVE = 'quadro-do-eden:v1';
+export const CHAVE = 'quadro-do-eden:v2';
+/** De quando só existia um personagem. Só é lida, para trazer o que já estava preenchido. */
+export const CHAVE_ANTIGA = 'quadro-do-eden:v1';
 
-/** Lê o que está salvo. Dados ausentes ou corrompidos viram um estado inicial válido. */
-export async function carregarEstado(agora: number): Promise<Estado> {
-  const texto = await AsyncStorage.getItem(CHAVE);
+/** Lê o que está salvo. Dados ausentes ou corrompidos viram um elenco inicial válido. */
+export async function carregarElenco(agora: number): Promise<Elenco> {
+  const texto = (await AsyncStorage.getItem(CHAVE)) ?? (await AsyncStorage.getItem(CHAVE_ANTIGA));
   let salvo: unknown;
   try {
     salvo = texto ? JSON.parse(texto) : undefined;
   } catch {
     salvo = undefined;
   }
-  return lerEstadoSalvo(salvo, agora);
+  return lerElencoSalvo(salvo, agora);
 }
 
-export async function salvarEstado(estado: Estado): Promise<void> {
-  await AsyncStorage.setItem(CHAVE, JSON.stringify(estado));
+export async function salvarTexto(texto: string): Promise<void> {
+  await AsyncStorage.setItem(CHAVE, texto);
 }
 
 /** Na Web, avisa quando outra aba do navegador salva, para uma não sobrescrever a outra. */

@@ -3,6 +3,7 @@ import { ActivityIndicator, SectionList, StyleSheet, View, type SectionListRende
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { itensDaAba } from '../dados/catalogo';
+import { nomeDeExibicao, personagemAtivo } from '../dominio/elenco';
 import { calcularExp } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
 import {
@@ -75,7 +76,8 @@ export function Quadro() {
   const cores = useCores();
   const telaLarga = useTelaLarga();
   const margens = useSafeAreaInsets();
-  const { estado, desfazer, mensagem, agora, carregado, falhaAoSalvar, executar } = useQuadro();
+  const { estado, desfazer, mensagem, elenco, agora, carregado, falhaAoSalvar, executar } =
+    useQuadro();
   const { aba, marcacoes, personagem } = estado;
 
   const [filtros, definirFiltros] = useState<Filtros>(SEM_FILTROS);
@@ -83,11 +85,13 @@ export function Quadro() {
     (mudanca: Partial<Filtros>) => definirFiltros((atuais) => ({ ...atuais, ...mudanca })),
     [],
   );
-  /** Muda a cada reset, para recriar os campos e apagar também o que só estava digitado. */
+  /** Muda a cada reset. Com o personagem, forma a chave para recriar os campos e apagar também o que só estava digitado. */
   const [versao, definirVersao] = useState(0);
-  const [abaDosFiltros, definirAbaDosFiltros] = useState(aba);
-  if (abaDosFiltros !== aba) {
-    definirAbaDosFiltros(aba);
+  const chaveDosCampos = `${elenco.ativo}-${versao}`;
+  const donoDosFiltros = `${elenco.ativo}-${aba}`;
+  const [ultimoDono, definirUltimoDono] = useState(donoDosFiltros);
+  if (ultimoDono !== donoDosFiltros) {
+    definirUltimoDono(donoDosFiltros);
     definirFiltros(SEM_FILTROS);
   }
 
@@ -109,7 +113,7 @@ export function Quadro() {
   useEffect(() => {
     ultimaTocada.current = null;
     lista.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
-  }, [aba]);
+  }, [aba, elenco.ativo]);
 
   const aoMarcar = useCallback(
     (id: string, emIntervalo: boolean) => {
@@ -188,9 +192,9 @@ export function Quadro() {
   return (
     <View style={[estilos.tela, { backgroundColor: cores.fundo }]}>
       <View style={{ backgroundColor: cores.madeira, height: margens.top }} />
-      <Cabecalho key={`topo-${versao}`} estado={estado} executar={executar} />
+      <Cabecalho key={`topo-${chaveDosCampos}`} elenco={elenco} estado={estado} executar={executar} />
       <Resumo
-        key={`resumo-${versao}`}
+        key={`resumo-${chaveDosCampos}`}
         estado={estado}
         agora={agora}
         naLista={idsNaLista.length}
@@ -202,7 +206,11 @@ export function Quadro() {
         }
       />
       <BarraDeFiltros
-        key={`filtros-${versao}`}
+        key={`filtros-${chaveDosCampos}`}
+        nomeDoPersonagem={nomeDeExibicao(
+          personagemAtivo(elenco),
+          elenco.personagens.findIndex(({ id }) => id === elenco.ativo),
+        )}
         aoResetar={resetarTudo}
         estado={estado}
         agora={agora}
@@ -213,7 +221,7 @@ export function Quadro() {
         executar={executar}
       />
       <SectionList
-        key={`lista-${versao}`}
+        key={`lista-${chaveDosCampos}`}
         ref={lista}
         sections={secoes}
         keyExtractor={({ id }) => id}

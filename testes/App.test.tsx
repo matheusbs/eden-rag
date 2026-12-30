@@ -3,7 +3,7 @@ import { setStringAsync } from 'expo-clipboard';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import App from '../App';
-import { CHAVE } from '../src/estado/armazenamento';
+import { CHAVE, CHAVE_ANTIGA } from '../src/estado/armazenamento';
 import { AGORA, criarEstado, horario } from './apoio';
 
 beforeEach(async () => {
@@ -25,7 +25,11 @@ async function abrir() {
 const avancar = (tempo: number) => act(async () => jest.advanceTimersByTime(tempo));
 const tocar = (papel: 'checkbox' | 'button' | 'tab', nome: string | RegExp) =>
   fireEvent.press(screen.getByRole(papel, { name: nome }));
-const salvo = async () => JSON.parse((await AsyncStorage.getItem(CHAVE)) ?? 'null');
+/** O que foi gravado do personagem ativo. */
+const salvo = async () => {
+  const { ativo, personagens } = JSON.parse((await AsyncStorage.getItem(CHAVE)) ?? 'null');
+  return personagens.find(({ id }: { id: string }) => id === ativo).estado;
+};
 
 it('marca uma missão, soma a EXP e salva no aparelho', async () => {
   await abrir();
@@ -35,9 +39,9 @@ it('marca uma missão, soma a EXP e salva no aparelho', async () => {
   expect((await salvo()).marcacoes).toEqual({ '100-filtro-dos-sonhos': 1 });
 });
 
-it('abre com o que estava salvo', async () => {
+it('abre com o que estava salvo antes de existirem vários personagens', async () => {
   const estado = criarEstado({ marcacoes: { '100-filtro-dos-sonhos': 1 } });
-  await AsyncStorage.setItem(CHAVE, JSON.stringify(estado));
+  await AsyncStorage.setItem(CHAVE_ANTIGA, JSON.stringify(estado));
   await abrir();
   expect(screen.getByText(/^1 de 117 missões cumpridas/)).toBeTruthy();
 });
@@ -247,18 +251,57 @@ it('resetar tudo pede confirmação, limpa os campos e salva o quadro vazio', as
   await fireEvent.changeText(screen.getByLabelText('Nível de base'), '165');
   await avancar(600);
   await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await avancar(500);
   await fireEvent.changeText(screen.getByLabelText('Buscar'), 'filtro');
 
   await tocar('button', 'Resetar tudo');
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
-  await tocar('button', 'Cancelar o reset');
+  await tocar('button', 'Cancelar: Resetar tudo');
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
 
   await tocar('button', 'Resetar tudo');
-  await tocar('button', /^Confirmar: apagar tudo/);
+  await tocar('button', 'Confirmar: Apagar tudo de Personagem 1, sem volta');
   expect(await screen.findByText('0 de 117 missões cumpridas · 117 na lista')).toBeTruthy();
   expect(screen.getByLabelText('Nível de base').props.value).toBe('');
   expect(screen.getByLabelText('Buscar').props.value).toBe('');
   await avancar(500);
   expect(await salvo()).toMatchObject({ marcacoes: {}, personagem: { nivel: 0 } });
+});
+
+it('troca de personagem sem perder o que cada um tinha, nem ao reabrir', async () => {
+  await abrir();
+  await fireEvent.changeText(screen.getByLabelText('Nível de base'), '165');
+  await avancar(600);
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await tocar('button', 'Editar o nome do personagem');
+  await fireEvent.changeText(screen.getByLabelText('Nome do personagem'), 'Matador');
+
+  await tocar('button', 'Criar outro personagem');
+  expect(screen.getByLabelText('Nível de base').props.value).toBe('');
+  expect(screen.getByText(/^0 de 117 missões/)).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Nível de base'), '120');
+  await avancar(600);
+
+  await tocar('button', 'Usar o personagem Matador');
+  expect(screen.getByLabelText('Nível de base').props.value).toBe('165');
+  expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
+  await avancar(500);
+
+  await screen.unmount();
+  await abrir();
+  expect(screen.getByText('Matador · 165')).toBeTruthy();
+  expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
+  await tocar('button', 'Usar o personagem Personagem 2');
+  expect(screen.getByLabelText('Nível de base').props.value).toBe('120');
+});
+
+it('excluir um personagem pede confirmação e mantém os outros', async () => {
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await tocar('button', 'Criar outro personagem');
+  await tocar('button', 'Editar o nome do personagem');
+  await tocar('button', 'Excluir personagem');
+  await tocar('button', /^Confirmar: Excluir/);
+  expect(screen.queryByRole('button', { name: 'Usar o personagem Personagem 2' })).toBeNull();
+  expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
 });

@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, MISSOES } from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
+import { personagemAtivo, TAMANHO_DO_NOME, type Elenco } from '../dominio/elenco';
 import { NIVEL_MAXIMO } from '../dominio/estado';
 import { nivelPermite, resumirLiberados } from '../dominio/requisitos';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { BarraDePersonagens } from './BarraDePersonagens';
 import { Botao } from './Botao';
+import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor } from './Seletor';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
@@ -28,10 +31,18 @@ function acessosDoNivel(estado: Estado): string[] {
   return MISSOES_DE_ACESSO.filter((acesso) => uteis.has(acesso));
 }
 
-export function Cabecalho({ estado, executar }: { estado: Estado; executar: Executar }) {
+interface Props {
+  elenco: Elenco;
+  estado: Estado;
+  executar: Executar;
+}
+
+export function Cabecalho({ elenco, estado, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
-  const [painelAberto, definirPainelAberto] = useState(false);
+  const [painel, definirPainel] = useState<'acessos' | 'personagem' | null>(null);
+  const alternarPainel = (qual: 'acessos' | 'personagem') =>
+    definirPainel(painel === qual ? null : qual);
   const { personagem, foraDaLista } = estado;
   const acessos = acessosDoNivel(estado);
   const feitos = acessos.filter((acesso) => personagem.acessos.includes(acesso)).length;
@@ -46,66 +57,102 @@ export function Cabecalho({ estado, executar }: { estado: Estado; executar: Exec
                 Quadro do Éden
               </Texto>
             ) : null}
-            <CampoDeNumero
-              descricao="Nível de base"
-              valor={personagem.nivel}
-              aoConfirmar={(nivel) => executar({ tipo: 'mudarPersonagem', mudanca: { nivel } })}
-              dica="Nv."
-              digitos={3}
-              sobreMadeira
-            />
-            {personagem.nivel > 0 && personagem.nivel < NIVEL_MAXIMO ? (
-              <Botao
-                titulo="+1"
-                descricao="Subir um nível"
-                sobreMadeira
-                aoPressionar={() =>
-                  executar({ tipo: 'mudarPersonagem', mudanca: { nivel: personagem.nivel + 1 } })
-                }
-              />
-            ) : null}
-            <Seletor
-              descricao="Linha da classe"
-              valor={personagem.classe}
-              opcoes={OPCOES_DE_CLASSE}
-              aoEscolher={(classe) => executar({ tipo: 'mudarPersonagem', mudanca: { classe } })}
-              sobreMadeira
-            />
-            <Botao
-              titulo={`Acessos ${feitos}/${acessos.length}`}
-              descricao={`Missões de acesso feitas: ${feitos} de ${acessos.length}`}
-              ligado={painelAberto}
-              sobreMadeira
-              aoPressionar={() => definirPainelAberto(!painelAberto)}
+            <BarraDePersonagens
+              elenco={elenco}
+              editando={painel === 'personagem'}
+              aoEditar={() => alternarPainel('personagem')}
+              executar={executar}
             />
           </View>
-          <ScrollView
-            horizontal
-            role="tablist"
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={estilos.abas}
-          >
-            {ABAS.map(({ id, nome, nomeCurto }) => {
-              const itens = itensDaAba(id).filter((item) => !foraDaLista.includes(item.id));
-              const liberados = personagem.nivel
-                ? ` ${resumirLiberados(itens, personagem.nivel).liberados}`
-                : '';
-              return (
+          <View style={telaLarga ? estilos.linhaInvertida : estilos.coluna}>
+            <View style={estilos.linha}>
+              <CampoDeNumero
+                descricao="Nível de base"
+                valor={personagem.nivel}
+                aoConfirmar={(nivel) => executar({ tipo: 'mudarPersonagem', mudanca: { nivel } })}
+                dica="Nv."
+                digitos={3}
+                sobreMadeira
+              />
+              {personagem.nivel > 0 && personagem.nivel < NIVEL_MAXIMO ? (
                 <Botao
-                  key={id}
-                  papel="tab"
-                  titulo={telaLarga ? `${nome}${liberados}` : nomeCurto}
-                  descricao={nome}
-                  ligado={estado.aba === id}
+                  titulo="+1"
+                  descricao="Subir um nível"
                   sobreMadeira
-                  aoPressionar={() => executar({ tipo: 'mudarAba', aba: id })}
+                  aoPressionar={() =>
+                    executar({ tipo: 'mudarPersonagem', mudanca: { nivel: personagem.nivel + 1 } })
+                  }
                 />
-              );
-            })}
-          </ScrollView>
+              ) : null}
+              <Seletor
+                descricao="Linha da classe"
+                valor={personagem.classe}
+                opcoes={OPCOES_DE_CLASSE}
+                aoEscolher={(classe) => executar({ tipo: 'mudarPersonagem', mudanca: { classe } })}
+                sobreMadeira
+              />
+              <Botao
+                titulo={`Acessos ${feitos}/${acessos.length}`}
+                descricao={`Missões de acesso feitas: ${feitos} de ${acessos.length}`}
+                ligado={painel === 'acessos'}
+                sobreMadeira
+                aoPressionar={() => alternarPainel('acessos')}
+              />
+            </View>
+            <ScrollView
+              horizontal
+              role="tablist"
+              showsHorizontalScrollIndicator={false}
+              style={estilos.listaDeAbas}
+              contentContainerStyle={estilos.abas}
+            >
+              {ABAS.map(({ id, nome, nomeCurto }) => {
+                const itens = itensDaAba(id).filter((item) => !foraDaLista.includes(item.id));
+                const liberados = personagem.nivel
+                  ? ` ${resumirLiberados(itens, personagem.nivel).liberados}`
+                  : '';
+                return (
+                  <Botao
+                    key={id}
+                    papel="tab"
+                    titulo={telaLarga ? `${nome}${liberados}` : nomeCurto}
+                    descricao={nome}
+                    ligado={estado.aba === id}
+                    sobreMadeira
+                    aoPressionar={() => executar({ tipo: 'mudarAba', aba: id })}
+                  />
+                );
+              })}
+            </ScrollView>
+          </View>
         </View>
       </View>
-      {painelAberto ? (
+      {painel === 'personagem' ? (
+        <View style={[estilos.painel, { borderColor: cores.linha }]}>
+          <View style={[estilos.conteudo, estilos.acessos]}>
+            <TextInput
+              aria-label="Nome do personagem"
+              value={personagemAtivo(elenco).nome}
+              onChangeText={(nome) => executar({ tipo: 'renomearPersonagem', nome })}
+              onSubmitEditing={() => definirPainel(null)}
+              placeholder="Nome do personagem"
+              placeholderTextColor={cores.suave}
+              maxLength={TAMANHO_DO_NOME}
+              autoCorrect={false}
+              style={[estilos.nome, { color: cores.texto, borderColor: cores.linha }]}
+            />
+            <Botao titulo="Pronto" aoPressionar={() => definirPainel(null)} />
+            {elenco.personagens.length > 1 ? (
+              <BotaoComConfirmacao
+                titulo="Excluir personagem"
+                confirmacao="Excluir com tudo que ele tem"
+                aoConfirmar={() => executar({ tipo: 'excluirPersonagem' })}
+              />
+            ) : null}
+          </View>
+        </View>
+      ) : null}
+      {painel === 'acessos' ? (
         <ScrollView
           style={[estilos.painel, { borderColor: cores.linha }]}
           contentContainerStyle={[estilos.conteudo, estilos.acessos]}
@@ -137,9 +184,23 @@ const estilos = StyleSheet.create({
     gap: 6,
   },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  titulo: { flex: 1, fontFamily: 'serif' },
+  /** Na tela larga os campos do personagem ficam à direita das abas. */
+  linhaInvertida: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
+  coluna: { gap: 6 },
+  listaDeAbas: { flexGrow: 1, flexShrink: 1 },
+  titulo: { marginRight: 10, fontFamily: 'serif' },
   abas: { gap: 6 },
   painel: { flexGrow: 0, maxHeight: 260, borderBottomWidth: 1 },
   acessos: { flexDirection: 'row', flexWrap: 'wrap', paddingBottom: 12 },
   explicacao: { width: '100%' },
+  nome: {
+    flexGrow: 1,
+    minWidth: 200,
+    maxWidth: 320,
+    minHeight: 40,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderRadius: 8,
+    fontSize: 16,
+  },
 });
