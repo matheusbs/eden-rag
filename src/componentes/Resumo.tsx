@@ -6,6 +6,8 @@ import { estaDisponivel, retornoDaInstancia } from '../dominio/listagem';
 import { diaDoJogo } from '../dominio/tempo';
 import { formatarNumero } from '../dominio/texto';
 import type { Estado } from '../dominio/tipos';
+import type { Executar } from '../estado/useQuadro';
+import { PrevisaoDeNivel } from './PrevisaoDeNivel';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
@@ -69,9 +71,10 @@ interface Props {
   agora: number;
   naLista: number;
   mensagem: string;
+  executar: Executar;
 }
 
-export function Resumo({ estado, agora, naLista, mensagem }: Props) {
+export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
   const { numeros, progresso, descricao } =
@@ -116,6 +119,9 @@ export function Resumo({ estado, agora, naLista, mensagem }: Props) {
             {mensagem}
           </Texto>
         </View>
+        {estado.aba === 'instancias' ? null : (
+          <PrevisaoDeNivel aba={estado.aba} estado={estado} executar={executar} />
+        )}
       </View>
     </View>
   );

@@ -184,6 +184,7 @@ export function Quadro() {
         estado={estado}
         agora={agora}
         naLista={idsNaLista.length}
+        executar={executar}
         mensagem={
           falhaAoSalvar
             ? 'Não consegui salvar neste aparelho.'

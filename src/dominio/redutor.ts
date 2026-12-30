@@ -259,6 +259,8 @@ function apagarRegistro(quadro: Quadro, id: string, horario: number): Quadro {
 function mudarPersonagem(quadro: Quadro, mudanca: Partial<Personagem>): Quadro {
   const { personagem } = quadro.estado;
   const novo = lerPersonagem({ ...personagem, ...mudanca });
+  // A porcentagem era do nível anterior.
+  if (novo.nivel !== personagem.nivel && mudanca.progresso === undefined) novo.progresso = 0;
   // Na primeira vez que a pessoa informa o nível, a lista já passa a segui-lo.
   if (!personagem.nivel && novo.nivel && novo.filtro === 'tudo') novo.filtro = 'nivel';
   return mudar(quadro, { personagem: novo });

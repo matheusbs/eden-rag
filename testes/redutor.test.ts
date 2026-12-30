@@ -309,3 +309,13 @@ it('limpar uma aba de missões só desmarca as dela', () => {
   ]);
   expect(estado.marcacoes).toEqual({ [FILTRO]: 1 });
 });
+
+it('mudar de nível zera a porcentagem de EXP, mas mudar de classe não', () => {
+  const quadro = executarEmNovo([
+    { tipo: 'mudarPersonagem', mudanca: { nivel: 100, progresso: 40 } },
+    { tipo: 'mudarPersonagem', mudanca: { classe: 'Arcano' } },
+  ]);
+  expect(quadro.estado.personagem.progresso).toBe(40);
+  const subiu = executar(quadro, [{ tipo: 'mudarPersonagem', mudanca: { nivel: 101 } }]);
+  expect(subiu.estado.personagem.progresso).toBe(0);
+});

@@ -78,6 +78,8 @@ export type FiltroDePersonagem = 'tudo' | 'nivel' | 'nivelComAcesso';
 export interface Personagem {
   /** 0 = não informado. */
   nivel: number;
+  /** Porcentagem de EXP já juntada no nível atual, de 0 a 99. */
+  progresso: number;
   classe: string;
   acessos: string[];
   filtro: FiltroDePersonagem;

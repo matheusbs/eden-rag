@@ -228,3 +228,16 @@ it('tirar o grupo pode ser desfeito de uma vez', async () => {
   await tocar('button', 'Desfazer');
   expect(screen.getByText(/117 na lista$/)).toBeTruthy();
 });
+
+it('mostra em que nível a pessoa fica com as missões marcadas', async () => {
+  await abrir();
+  expect(screen.getByText(/^Informe seu nível no topo/)).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Nível de base'), '100');
+  await avancar(600);
+  await tocar('checkbox', 'Marcar Nível 100');
+  // 3.730.000 de EXP: 1.354.202 (101) + 1.440.870 (102) + 934.928 de 1.533.085.
+  expect(screen.getByText('nível 102 (60%)')).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Porcentagem de EXP no nível atual'), '90');
+  await avancar(600);
+  expect(screen.getByText('nível 103 (38%)')).toBeTruthy();
+});

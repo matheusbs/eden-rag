@@ -15,6 +15,7 @@ import { Texto } from './Texto';
 
 const REGISTROS_VISIVEIS = 30;
 const WIKI = 'https://browiki.org/wiki/';
+const TABELA_DE_EXP = 'https://ro.gnjoyamericas.com/pt/intro/guide?cate=3-35';
 
 const AJUDA: Record<Aba, string[]> = {
   eden: [
@@ -39,6 +40,7 @@ const AJUDA: Record<Aba, string[]> = {
 const AJUDA_DAS_MISSOES = [
   'Para marcar várias, toque na primeira e segure a última. No computador, também vale Shift + clique.',
   'Manual, servidor e biscoiteira se somam: +100% e +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo.',
+  'Nível final: parte do nível no topo e da EXP atual, então use os valores de antes de entregar as missões. Soma só as marcadas desta aba. Até o nível 99, considera personagem renascido, menos nas classes expandidas.',
 ];
 
 const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {
@@ -224,6 +226,18 @@ export function RodapeDaLista({ estado, executar }: { estado: Estado; executar: 
               {indice ? `, ${nome}` : nome}
             </Texto>
           ))}
+          {aba === 'instancias' ? null : (
+            <>
+              {'. EXP por nível: '}
+              <Texto
+                role="link"
+                onPress={() => void Linking.openURL(TABELA_DE_EXP)}
+                style={{ color: cores.carimbo }}
+              >
+                site oficial
+              </Texto>
+            </>
+          )}
         </Texto>
       </View>
     </View>

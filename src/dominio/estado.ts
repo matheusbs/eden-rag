@@ -36,7 +36,7 @@ export function criarEstadoInicial(agora: number): Estado {
     marcacoes: {},
     bonus: { eden: SEM_BONUS, limite: SEM_BONUS, evento: SEM_BONUS },
     sinoPremium: false,
-    personagem: { nivel: 0, classe: '', acessos: [], filtro: 'tudo' },
+    personagem: { nivel: 0, progresso: 0, classe: '', acessos: [], filtro: 'tudo' },
     foraDaLista: [],
     gruposRecolhidos: [],
     gruposCompletos: [],
@@ -100,6 +100,7 @@ export function lerPersonagem(valor: unknown): Personagem {
   const classe = origem.classe;
   return {
     nivel: lerInteiro(origem.nivel, NIVEL_MAXIMO),
+    progresso: lerInteiro(origem.progresso, 99),
     classe: typeof classe === 'string' && CLASSES.has(classe) ? classe : '',
     acessos: filtrarConhecidos(origem.acessos, MISSOES_DE_ACESSO),
     filtro: FILTROS.find((filtro) => filtro === origem.filtro) ?? 'tudo',

@@ -12,6 +12,8 @@ interface Props {
   dica: string;
   digitos: number;
   sobreMadeira?: boolean;
+  /** Vazio não chama atenção com a borda dourada. */
+  opcional?: boolean;
 }
 
 /** Confirma o número ao sair do campo, no Enter ou meio segundo depois da última tecla. */
@@ -22,6 +24,7 @@ export function CampoDeNumero({
   dica,
   digitos,
   sobreMadeira = false,
+  opcional = false,
 }: Props) {
   const cores = useCores();
   /** Só existe enquanto a pessoa digita; fora disso o campo mostra o valor salvo. */
@@ -59,7 +62,7 @@ export function CampoDeNumero({
         estilos.campo,
         {
           color: sobreMadeira ? cores.textoNaMadeira : cores.texto,
-          borderColor: sobreMadeira ? (valor ? cores.bordaNaMadeira : cores.ouro) : cores.linha,
+          borderColor: sobreMadeira ? (valor || opcional ? cores.bordaNaMadeira : cores.ouro) : cores.linha,
         },
       ]}
     />
