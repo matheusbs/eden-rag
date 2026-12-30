@@ -7,6 +7,7 @@ import type { Bonus, Marcacao, Missao } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
+import { BotaoDeMapa } from './BotaoDeMapa';
 import { CaixaDeMarcar } from './CaixaDeMarcar';
 import { useCores } from './tema';
 import { Texto } from './Texto';
@@ -108,11 +109,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
       ) : (
         <Texto suave={!telaLarga}>{npc ?? 'Acesso livre'}</Texto>
       )}
-      {posicao ? (
-        <Texto tamanho={13} suave>
-          {posicao}
-        </Texto>
-      ) : null}
+      {posicao ? <BotaoDeMapa posicao={posicao} /> : null}
     </View>
   );
 

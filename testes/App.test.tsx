@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { setStringAsync } from 'expo-clipboard';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import App from '../App';
@@ -187,4 +188,22 @@ it('liga a caçada e soma trocas de itens da instância', async () => {
   await fireEvent.press(await screen.findByText(/Trocar itens por moedas \(2\)/));
   await tocar('button', 'Peça Intacta · 1 moeda');
   expect(screen.getByText(/Hoje: 1 de 50 missões, 8 moedas/)).toBeTruthy();
+});
+
+it('tocar no mapa copia o /navi sem marcar a missão', async () => {
+  await abrir();
+  const [mapa] = screen.getAllByRole('button', { name: 'Copiar /navi yuno_fild03 40/150' });
+  await fireEvent.press(mapa);
+  expect(setStringAsync).toHaveBeenCalledWith('/navi yuno_fild03 40/150');
+  expect(screen.getByText('✓ /navi copiado')).toBeTruthy();
+  expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
+  await avancar(2000);
+  expect(screen.queryByText('✓ /navi copiado')).toBeNull();
+});
+
+it('avisa quando o navegador não deixa copiar', async () => {
+  jest.mocked(setStringAsync).mockRejectedValueOnce(new Error('sem permissão'));
+  await abrir();
+  await fireEvent.press(screen.getAllByRole('button', { name: /^Copiar \/navi/ })[0]);
+  expect(screen.getByText('Não consegui copiar')).toBeTruthy();
 });
