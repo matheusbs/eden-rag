@@ -21,6 +21,7 @@ npm run web       # ou: npm run android, npm run ios
 
 | Comando             | O que faz                                           |
 | ------------------- | --------------------------------------------------- |
+| `npm run formatar`  | Formata o código com o Prettier                     |
 | `npm run lint`      | Regras de código, sem tolerar avisos                |
 | `npm run tipos`     | Confere os tipos                                    |
 | `npm test`          | Testes unitários                                    |
@@ -35,6 +36,6 @@ npm run web       # ou: npm run android, npm run ios
 
 ## Publicação
 
-Cada envio para a `main` passa por lint, tipos, testes, auditoria das dependências do app e geração do site. Só se tudo passar, o site vai para o GitHub Pages.
+Cada envio para a `main` passa por formatação, lint, tipos, testes, auditoria das dependências do app e geração do site. Só se tudo passar, o site vai para o GitHub Pages.
 
 Na primeira vez, em **Settings > Pages > Source**, escolha **GitHub Actions**.
