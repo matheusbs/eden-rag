@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { GRUPOS, INSTANCIAS, LIGA } from '../dados/catalogo';
 import { NOMES_DAS_PLACAS } from '../dominio/liga';
-import { ehInstancia } from '../dominio/listagem';
 import { formatarDataEHora } from '../dominio/tempo';
 import { contar, formatarNumero } from '../dominio/texto';
-import type { Aba, Estado } from '../dominio/tipos';
+import type { Aba, Estado, Instancia, Missao } from '../dominio/tipos';
 import type { Acao } from '../dominio/redutor';
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
+import { CabecalhoDeGrupo } from './CabecalhoDeGrupo';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 
@@ -60,10 +60,18 @@ const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {
   ],
 };
 
-function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executar }) {
+interface PropsDoRodape {
+  estado: Estado;
+  executar: Executar;
+  /** A mesma linha da lista, com as mesmas colunas, no lugar de um resumo. */
+  desenharForaDaLista: (item: Missao | Instancia) => ReactNode;
+}
+
+function NaoQueroFazer({ estado, executar, desenharForaDaLista }: PropsDoRodape) {
   const cores = useCores();
   // Começa aberta para a pessoa ver para onde foi o que ela tirou da lista.
   const [aberta, definirAberta] = useState(true);
+  const [recolhidos, definirRecolhidos] = useState<string[]>([]);
   const grupos = GRUPOS[estado.aba]
     .map(({ id, nome, itens }) => ({
       id,
@@ -87,7 +95,7 @@ function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executa
         <>
           <View style={estilos.item}>
             <Texto suave style={estilos.descricao}>
-              Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h.
+              Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h. O + traz de volta.
             </Texto>
             <Botao
               titulo="Adicionar todas"
@@ -95,48 +103,36 @@ function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executa
               aoPressionar={() => executar({ tipo: 'devolverParaLista', ids })}
             />
           </View>
-          {grupos.map(({ id: idDoGrupo, nome, itens }) => (
-            <View key={idDoGrupo}>
-              <View style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
-                <Texto forte style={estilos.descricao}>{`${nome} (${itens.length})`}</Texto>
-                {itens.length > 1 ? (
-                  <Botao
-                    titulo="Adicionar grupo"
-                    descricao={`Adicionar o grupo de volta: ${nome}`}
-                    destaque
-                    aoPressionar={() =>
-                      executar({ tipo: 'devolverParaLista', ids: itens.map(({ id }) => id) })
-                    }
-                  />
-                ) : null}
+          {grupos.map(({ id: idDoGrupo, nome, itens }) => {
+            const recolhido = recolhidos.includes(idDoGrupo);
+            return (
+              <View key={idDoGrupo}>
+                <CabecalhoDeGrupo
+                  foraDaLista
+                  nome={nome}
+                  resumo={
+                    estado.aba === 'instancias'
+                      ? contar(itens.length, 'instância', 'instâncias')
+                      : contar(itens.length, 'missão', 'missões')
+                  }
+                  aberto={!recolhido}
+                  aoAlternar={() =>
+                    definirRecolhidos(
+                      recolhido
+                        ? recolhidos.filter((id) => id !== idDoGrupo)
+                        : [...recolhidos, idDoGrupo],
+                    )
+                  }
+                  aoTirarOuVoltar={() =>
+                    executar({ tipo: 'devolverParaLista', ids: itens.map(({ id }) => id) })
+                  }
+                />
+                {recolhido
+                  ? null
+                  : itens.map((item) => <Fragment key={item.id}>{desenharForaDaLista(item)}</Fragment>)}
               </View>
-              {itens.map((item) => (
-                <View key={item.id} style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
-                  <View style={estilos.descricao}>
-                    <Texto>{item.nome}</Texto>
-                    <Texto tamanho={13} suave>
-                      {[
-                        `Nv. ${item.nivel}`,
-                        ehInstancia(item) ? item.premio : item.local,
-                        !ehInstancia(item) && item.expBase
-                          ? `${formatarNumero(item.expBase)} EXP base`
-                          : undefined,
-                        estado.marcacoes[item.id] ? 'já marcada como feita' : undefined,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </Texto>
-                  </View>
-                  <Botao
-                    titulo="Adicionar"
-                    descricao={`Adicionar de volta: ${item.nome}`}
-                    destaque
-                    aoPressionar={() => executar({ tipo: 'devolverParaLista', ids: [item.id] })}
-                  />
-                </View>
-              ))}
-            </View>
-          ))}
+            );
+          })}
         </>
       ) : null}
     </View>
@@ -204,13 +200,18 @@ function UltimosRegistros({ estado, executar }: { estado: Estado; executar: Exec
   );
 }
 
-export function RodapeDaLista({ estado, executar }: { estado: Estado; executar: Executar }) {
+export function RodapeDaLista({ estado, executar, desenharForaDaLista }: PropsDoRodape) {
   const cores = useCores();
   const { aba } = estado;
   const ajuda = aba === 'instancias' ? AJUDA[aba] : [...AJUDA_DAS_MISSOES, ...AJUDA[aba]];
   return (
     <View style={estilos.rodape}>
-      <NaoQueroFazer key={aba} estado={estado} executar={executar} />
+      <NaoQueroFazer
+        key={aba}
+        estado={estado}
+        executar={executar}
+        desenharForaDaLista={desenharForaDaLista}
+      />
       {aba === 'instancias' ? <UltimosRegistros estado={estado} executar={executar} /> : null}
       <View style={estilos.ajuda}>
         <Texto suave>

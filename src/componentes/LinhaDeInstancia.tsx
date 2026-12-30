@@ -9,6 +9,7 @@ import type { Estado, Instancia, ItemDaLiga, RegistroDeInstancia } from '../domi
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
+import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
 import { FONTES, RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 
@@ -33,6 +34,8 @@ export interface PropsDaLinhaDeInstancia {
   acessoLiberado: boolean;
   nivelDoPersonagem: number;
   foraDoNivel: boolean;
+  /** Está em “Não quero fazer”: mesmas colunas, sem poder marcar. */
+  foraDaLista: boolean;
   telaLarga: boolean;
   executar: Executar;
 }
@@ -47,6 +50,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
   acessoLiberado,
   nivelDoPersonagem,
   foraDoNivel,
+  foraDaLista,
   telaLarga,
   executar,
 }: PropsDaLinhaDeInstancia) {
@@ -111,8 +115,13 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             </Texto>
           ) : null}
         </View>
-        <View style={[estilos.registro, telaLarga && estilos.registroNaColuna]}>
-          {instancia.premioContavel ? (
+        <View
+          style={[
+            estilos.registro,
+            telaLarga ? estilos.registroNaColuna : foraDaLista && estilos.noCanto,
+          ]}
+        >
+          {instancia.premioContavel && !foraDaLista ? (
             <TextInput
               aria-label={`Ganho por vez em ${nome}`}
               value={rascunho ?? (registro?.ultimoGanho ? String(registro.ultimoGanho) : '')}
@@ -129,24 +138,31 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             }]}
             />
           ) : null}
-          <Botao
-            titulo="Registrar"
-            descricao={`Registrar ${nome}`}
-            destaque
-            aoPressionar={registrar}
+          {foraDaLista ? null : (
+            <Botao
+              titulo="Registrar"
+              descricao={`Registrar ${nome}`}
+              destaque
+              aoPressionar={registrar}
+            />
+          )}
+          <BotaoTirarOuVoltar
+            foraDaLista={foraDaLista}
+            descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+            aoPressionar={() =>
+              executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
+            }
           />
-          <Pressable
-            role="button"
-            aria-label={`Não quero fazer: ${nome}`}
-            hitSlop={8}
-            onPress={() => executar({ tipo: 'tirarDaLista', ids: [id] })}
-            style={estilos.tirar}
-          >
-            <Texto suave>✕</Texto>
-          </Pressable>
         </View>
       </View>
-      {cacadas.length ? (
+      {foraDaLista
+        ? cacadas.map((cacada) => (
+            <Texto key={cacada.id} tamanho={13} suave>
+              {descreverCacada(cacada)}
+            </Texto>
+          ))
+        : null}
+      {cacadas.length && !foraDaLista ? (
         <View style={estilos.liga}>
           {cacadas.map((cacada) => (
             <Botao
@@ -159,7 +175,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
           ))}
         </View>
       ) : null}
-      {trocas.length ? (
+      {trocas.length && !foraDaLista ? (
         <View>
           <Pressable
             role="button"
@@ -199,6 +215,8 @@ const estilos = StyleSheet.create({
   coluna: { flex: 1 },
   registro: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   registroNaColuna: { justifyContent: 'flex-end', minWidth: 216 },
+  // No celular, sem o campo e o Registrar, o + sobe para a direita do nome.
+  noCanto: { position: 'absolute', top: 0, right: 0 },
   ganho: {
     width: 84,
     minHeight: 40,
@@ -208,7 +226,6 @@ const estilos = StyleSheet.create({
     fontFamily: FONTES.texto,
     fontSize: 16,
   },
-  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
   liga: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   abrirTrocas: { minHeight: 32, justifyContent: 'center' },
 });

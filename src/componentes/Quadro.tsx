@@ -164,8 +164,9 @@ export function Quadro() {
   };
 
   const hoje = inicioDoDia(diaDoJogo(agora));
-  const desenharItem: SectionListRenderItem<Missao | Instancia, Secao> = ({ item }) => {
+  const desenharLinha = (item: Missao | Instancia, foraDaLista = false) => {
     const comuns = {
+      foraDaLista,
       acessoLiberado: acessoLiberado(item, estado),
       foraDoNivel: !nivelPermite(item, personagem.nivel),
       telaLarga,
@@ -197,6 +198,9 @@ export function Quadro() {
       />
     );
   };
+
+  const desenharItem: SectionListRenderItem<Missao | Instancia, Secao> = ({ item }) =>
+    desenharLinha(item);
 
   const temRegistros =
     Object.values(estado.registros).some(({ vezes }) => vezes) ||
@@ -295,7 +299,7 @@ export function Quadro() {
                       if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
                     }}
                     // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
-                    aoTirarDaLista={() =>
+                    aoTirarOuVoltar={() =>
                       executar({
                         tipo: 'tirarDaLista',
                         ids: section.grupo.itens.map(({ id }) => id),
@@ -335,7 +339,13 @@ export function Quadro() {
               </View>
             }
             ListEmptyComponent={<Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>}
-            ListFooterComponent={<RodapeDaLista estado={estado} executar={executar} />}
+            ListFooterComponent={
+              <RodapeDaLista
+                estado={estado}
+                executar={executar}
+                desenharForaDaLista={(item) => desenharLinha(item, true)}
+              />
+            }
             stickySectionHeadersEnabled
             initialNumToRender={20}
             keyboardShouldPersistTaps="handled"

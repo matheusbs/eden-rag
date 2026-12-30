@@ -8,6 +8,7 @@ import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
 import { BotaoDeMapa } from './BotaoDeMapa';
+import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
 import { CaixaDeMarcar } from './CaixaDeMarcar';
 import { useCores } from './tema';
 import { Texto } from './Texto';
@@ -18,6 +19,8 @@ export interface PropsDaLinhaDeMissao {
   bonus: Bonus;
   acessoLiberado: boolean;
   foraDoNivel: boolean;
+  /** Está em “Não quero fazer”: mesmas colunas, sem poder marcar. */
+  foraDaLista: boolean;
   mostrarPremium: boolean;
   telaLarga: boolean;
   /** `emIntervalo` marca tudo desde a última linha tocada. */
@@ -90,6 +93,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
   bonus,
   acessoLiberado,
   foraDoNivel,
+  foraDaLista,
   mostrarPremium,
   telaLarga,
   aoMarcar,
@@ -129,14 +133,19 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
     >
       <View style={estilos.principal}>
         <Pressable
-          role="checkbox"
+          role={foraDaLista ? undefined : 'checkbox'}
+          disabled={foraDaLista}
           aria-checked={!!marcacao}
           aria-label={`${nome}, nível ${missao.nivel}`}
           onPress={(evento) => aoMarcar(id, segurouShift(evento))}
           onLongPress={() => aoMarcar(id, true)}
           style={estilos.marcavel}
         >
-          <CaixaDeMarcar marcada={!!marcacao} />
+          {foraDaLista && !marcacao ? (
+            <View style={estilos.semCaixa} />
+          ) : (
+            <CaixaDeMarcar marcada={!!marcacao} />
+          )}
           <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
             <View style={coluna}>
               <Texto forte style={marcacao && { color: cores.acento }}>
@@ -166,7 +175,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
         <Experiencia missao={missao} marcacao={marcacao} bonus={bonus} />
       </View>
       <View style={[estilos.acoes, telaLarga && missao.aba === 'eden' && estilos.acoesLargas]}>
-        {missao.temModoHistoria ? (
+        {missao.temModoHistoria && !foraDaLista ? (
           <Botao
             titulo="2×"
             descricao={`EXP em dobro pelo Modo História: ${nome}`}
@@ -175,15 +184,13 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
             style={estilos.dobro}
           />
         ) : null}
-        <Pressable
-          role="button"
-          aria-label={`Não quero fazer: ${nome}`}
-          hitSlop={8}
-          onPress={() => executar({ tipo: 'tirarDaLista', ids: [id] })}
-          style={estilos.tirar}
-        >
-          <Texto suave>✕</Texto>
-        </Pressable>
+        <BotaoTirarOuVoltar
+          foraDaLista={foraDaLista}
+          descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+          aoPressionar={() =>
+            executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
+          }
+        />
       </View>
     </View>
   );
@@ -202,6 +209,8 @@ const estilos = StyleSheet.create({
   },
   principal: { flex: 3 },
   marcavel: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40 },
+  // Guarda o lugar da caixa, para as colunas baterem com as da lista.
+  semCaixa: { width: 22 },
   textos: { flex: 1 },
   emColunas: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   coluna: { flex: 1 },
@@ -212,5 +221,4 @@ const estilos = StyleSheet.create({
   acoes: { alignItems: 'center', gap: 2 },
   acoesLargas: { flexDirection: 'row', width: 82, justifyContent: 'flex-end' },
   dobro: { minHeight: 34, paddingHorizontal: 8 },
-  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
 });

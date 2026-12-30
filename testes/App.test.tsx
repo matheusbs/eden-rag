@@ -105,6 +105,9 @@ it('tira uma missão da lista e adiciona de volta', async () => {
   await tocar('button', 'Não quero fazer: Filtro dos Sonhos');
   expect(screen.getByText(/116 na lista$/)).toBeTruthy();
   expect(screen.getByText(/Não quero fazer \(1\)/)).toBeTruthy();
+  // Continua mostrando os monstros, mas não dá para marcar.
+  expect(screen.getByText('30 Pesadelo Sombrio')).toBeTruthy();
+  expect(screen.queryByRole('checkbox', { name: 'Filtro dos Sonhos, nível 100' })).toBeNull();
   await tocar('button', 'Adicionar de volta: Filtro dos Sonhos');
   expect(screen.getByText(/117 na lista$/)).toBeTruthy();
 });

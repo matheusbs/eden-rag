@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
+import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
 import { CaixaDeMarcar, type SituacaoDaCaixa } from './CaixaDeMarcar';
 import { useCores } from './tema';
 import { Texto } from './Texto';
@@ -10,12 +11,22 @@ interface Props {
   resumo: string;
   aberto: boolean;
   aoAlternar: () => void;
-  aoTirarDaLista: () => void;
-  /** Ausente nos grupos de instâncias, que não têm marcação. */
+  aoTirarOuVoltar: () => void;
+  /** É um grupo de “Não quero fazer”. */
+  foraDaLista?: boolean;
+  /** Ausente nos grupos de instâncias e em “Não quero fazer”, que não têm marcação. */
   marcacao?: { situacao: SituacaoDaCaixa; aoMarcar: () => void };
 }
 
-export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLista, marcacao }: Props) {
+export function CabecalhoDeGrupo({
+  nome,
+  resumo,
+  aberto,
+  aoAlternar,
+  aoTirarOuVoltar,
+  foraDaLista = false,
+  marcacao,
+}: Props) {
   const cores = useCores();
   return (
     <Vidro forte style={[estilos.grupo, { borderColor: cores.borda }]}>
@@ -44,17 +55,12 @@ export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLi
           {resumo}
         </Texto>
       </Pressable>
-      <Pressable
-        role="button"
-        aria-label={`Não quero fazer o grupo inteiro: ${nome}`}
-        hitSlop={6}
-        onPress={aoTirarDaLista}
-        style={estilos.tirar}
-      >
-        <Texto forte style={{ color: cores.texto }}>
-          ✕
-        </Texto>
-      </Pressable>
+      <BotaoTirarOuVoltar
+        foraDaLista={foraDaLista}
+        descricao={`${foraDaLista ? 'Adicionar o grupo de volta' : 'Não quero fazer o grupo inteiro'}: ${nome}`}
+        forte
+        aoPressionar={aoTirarOuVoltar}
+      />
     </Vidro>
   );
 }
@@ -77,6 +83,4 @@ const estilos = StyleSheet.create({
     alignContent: 'center',
     columnGap: 10,
   },
-  // Mesma medida do ✕ das linhas, para ficarem alinhados.
-  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
 });
