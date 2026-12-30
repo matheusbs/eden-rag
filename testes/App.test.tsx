@@ -25,6 +25,10 @@ async function abrir() {
 const avancar = (tempo: number) => act(async () => jest.advanceTimersByTime(tempo));
 const tocar = (papel: 'checkbox' | 'button' | 'tab', nome: string | RegExp) =>
   fireEvent.press(screen.getByRole(papel, { name: nome }));
+async function escolherPersonagem(nome: string) {
+  await tocar('button', /^Personagem: /);
+  await fireEvent.press(screen.getByRole('menuitem', { name: nome }));
+}
 /** O que foi gravado do personagem ativo. */
 const salvo = async () => {
   const { ativo, personagens } = JSON.parse((await AsyncStorage.getItem(CHAVE)) ?? 'null');
@@ -282,16 +286,16 @@ it('troca de personagem sem perder o que cada um tinha, nem ao reabrir', async (
   await fireEvent.changeText(screen.getByLabelText('Nível de base'), '120');
   await avancar(600);
 
-  await tocar('button', 'Usar o personagem Matador');
+  await escolherPersonagem('Matador · 165');
   expect(screen.getByLabelText('Nível de base').props.value).toBe('165');
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
   await avancar(500);
 
   await screen.unmount();
   await abrir();
-  expect(screen.getByText('Matador · 165')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Personagem: Matador · 165' })).toBeTruthy();
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
-  await tocar('button', 'Usar o personagem Personagem 2');
+  await escolherPersonagem('Personagem 2 · 120');
   expect(screen.getByLabelText('Nível de base').props.value).toBe('120');
 });
 
@@ -302,6 +306,7 @@ it('excluir um personagem pede confirmação e mantém os outros', async () => {
   await tocar('button', 'Editar o nome do personagem');
   await tocar('button', 'Excluir personagem');
   await tocar('button', /^Confirmar: Excluir/);
-  expect(screen.queryByRole('button', { name: 'Usar o personagem Personagem 2' })).toBeNull();
+  await tocar('button', 'Personagem: Personagem 1');
+  expect(screen.getAllByRole('menuitem')).toHaveLength(1);
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
 });
