@@ -8,7 +8,7 @@ import { formatarNumero } from '../dominio/texto';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { PrevisaoDeNivel } from './PrevisaoDeNivel';
-import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
+import { useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 interface DadosDoResumo {
@@ -135,8 +135,6 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
 const estilos = StyleSheet.create({
   conteudo: {
     width: '100%',
-    maxWidth: LARGURA_MAXIMA,
-    alignSelf: 'center',
     paddingHorizontal: 16,
     paddingVertical: 8,
     gap: 6,

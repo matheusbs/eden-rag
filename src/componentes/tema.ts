@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react';
 import { useColorScheme, useWindowDimensions } from 'react-native';
 
 const CLARO = {
@@ -33,9 +34,19 @@ export function useCores(): Cores {
 
 const LARGURA_PARA_COLUNAS = 700;
 
-/** Em telas largas a lista vira tabela, com uma coluna para cada informação. */
-export function useTelaLarga(): boolean {
-  return useWindowDimensions().width >= LARGURA_PARA_COLUNAS;
+const LARGURA_PARA_PAINEL = 1200;
+export const LARGURA_DO_PAINEL = 400;
+
+/** Verdadeiro para o que está dentro do painel lateral, que é estreito como um celular. */
+export const DentroDoPainel = createContext(false);
+
+/** Com espaço sobrando dos lados, o topo vira um painel e a lista ganha a altura toda. */
+export function useTemPainel(): boolean {
+  return useWindowDimensions().width >= LARGURA_PARA_PAINEL;
 }
 
-export const LARGURA_MAXIMA = 1080;
+/** Em telas largas a lista vira tabela, com uma coluna para cada informação. */
+export function useTelaLarga(): boolean {
+  const { width } = useWindowDimensions();
+  return !useContext(DentroDoPainel) && width >= LARGURA_PARA_COLUNAS;
+}

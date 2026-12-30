@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useContext, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { GRUPOS, MISSOES } from '../dados/catalogo';
@@ -12,7 +12,7 @@ import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor, type Opcao } from './Seletor';
-import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
+import { DentroDoPainel, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 const FAIXAS: Partial<Record<Aba, { valor: string; nome: string }[]>> = {
@@ -78,9 +78,11 @@ const LOCAIS = Object.fromEntries(
   }),
 ) as Record<AbaDeMissao, Opcao<string>[]>;
 
-/** Quebra em linhas na tela larga; no celular, desliza para o lado. */
+/** Quebra em linhas na tela larga e no painel; no celular, desliza para o lado. */
 function Faixa({ children }: { children: ReactNode }) {
-  if (useTelaLarga()) return <View style={[estilos.faixa, estilos.quebra]}>{children}</View>;
+  const telaLarga = useTelaLarga();
+  const noPainel = useContext(DentroDoPainel);
+  if (telaLarga || noPainel) return <View style={[estilos.faixa, estilos.quebra]}>{children}</View>;
   return (
     <ScrollView
       horizontal
@@ -109,39 +111,45 @@ function FaixaDeBonus({
   const usaOutro = escolheuOutro || !BONUS_DO_SERVIDOR.includes(servidor);
   return (
     <Faixa>
-      <Texto forte>Manual base</Texto>
-      <Seletor
-        descricao="Manual de EXP de base"
-        valor={String(bonus.manualBase)}
-        opcoes={MANUAIS}
-        aoEscolher={(valor) => mudar({ manualBase: Number(valor) })}
-      />
-      <Texto forte>Manual classe</Texto>
-      <Seletor
-        descricao="Manual de EXP de classe"
-        valor={String(bonus.manualClasse)}
-        opcoes={MANUAIS}
-        aoEscolher={(valor) => mudar({ manualClasse: Number(valor) })}
-      />
-      <Texto forte>Freya</Texto>
-      <Seletor
-        descricao="Bônus do servidor Freya"
-        valor={usaOutro ? OUTRO : servidor}
-        opcoes={OPCOES_DO_SERVIDOR}
-        aoEscolher={(valor) => {
-          definirEscolheuOutro(valor === OUTRO);
-          if (valor !== OUTRO) mudar({ servidor: Number(valor) });
-        }}
-      />
-      {usaOutro ? (
-        <CampoDeNumero
-          descricao="Bônus do servidor em porcentagem"
-          valor={bonus.servidor}
-          aoConfirmar={(valor) => mudar({ servidor: valor })}
-          dica="%"
-          digitos={String(BONUS_MAXIMO_DO_SERVIDOR).length}
+      <View style={estilos.campo}>
+        <Texto forte>Manual base</Texto>
+        <Seletor
+          descricao="Manual de EXP de base"
+          valor={String(bonus.manualBase)}
+          opcoes={MANUAIS}
+          aoEscolher={(valor) => mudar({ manualBase: Number(valor) })}
         />
-      ) : null}
+      </View>
+      <View style={estilos.campo}>
+        <Texto forte>Manual classe</Texto>
+        <Seletor
+          descricao="Manual de EXP de classe"
+          valor={String(bonus.manualClasse)}
+          opcoes={MANUAIS}
+          aoEscolher={(valor) => mudar({ manualClasse: Number(valor) })}
+        />
+      </View>
+      <View style={estilos.campo}>
+        <Texto forte>Freya</Texto>
+        <Seletor
+          descricao="Bônus do servidor Freya"
+          valor={usaOutro ? OUTRO : servidor}
+          opcoes={OPCOES_DO_SERVIDOR}
+          aoEscolher={(valor) => {
+            definirEscolheuOutro(valor === OUTRO);
+            if (valor !== OUTRO) mudar({ servidor: Number(valor) });
+          }}
+        />
+        {usaOutro ? (
+          <CampoDeNumero
+            descricao="Bônus do servidor em porcentagem"
+            valor={bonus.servidor}
+            aoConfirmar={(valor) => mudar({ servidor: valor })}
+            dica="%"
+            digitos={String(BONUS_MAXIMO_DO_SERVIDOR).length}
+          />
+        ) : null}
+      </View>
       <Botao
         titulo="Biscoiteira +5%"
         descricao="Kafra dos Biscoitos: +5% de EXP de classe"
@@ -309,13 +317,13 @@ export function BarraDeFiltros({
 const estilos = StyleSheet.create({
   barra: {
     width: '100%',
-    maxWidth: LARGURA_MAXIMA,
-    alignSelf: 'center',
     paddingVertical: 10,
     gap: 8,
     borderBottomWidth: 1,
   },
   faixa: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
+  /** O nome e a caixa dele mudam de linha juntos. */
+  campo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quebra: { flexWrap: 'wrap' },
   deslizante: { flexGrow: 0 },
   busca: {

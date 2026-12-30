@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, TODAS_AS_MISSOES } from '../dados/catalogo';
@@ -13,7 +13,7 @@ import { Botao } from './Botao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { ModalDeConfirmacao } from './ModalDeConfirmacao';
 import { Seletor } from './Seletor';
-import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
+import { DentroDoPainel, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 const OPCOES_DE_CLASSE = [
@@ -42,6 +42,7 @@ interface Props {
 export function Cabecalho({ elenco, estado, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
+  const noPainel = useContext(DentroDoPainel);
   const [excluindo, definirExcluindo] = useState(false);
   const [painel, definirPainel] = useState<Painel | null>(null);
   const alternarPainel = (qual: Painel) =>
@@ -50,16 +51,35 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
   const acessos = acessosDoNivel(estado);
   const feitos = acessos.filter((acesso) => personagem.acessos.includes(acesso)).length;
 
+  const abas = ABAS.map(({ id, nome, nomeCurto }) => {
+    const itens = itensDaAba(id).filter((item) => !foraDaLista.includes(item.id));
+    const liberados = personagem.nivel
+      ? ` ${resumirLiberados(itens, personagem.nivel).liberados}`
+      : '';
+    return (
+      <Botao
+        key={id}
+        papel="tab"
+        titulo={telaLarga || noPainel ? `${nomeCurto}${liberados}` : nomeCurto}
+        descricao={nome}
+        ligado={estado.aba === id}
+        sobreMadeira
+        aoPressionar={() => executar({ tipo: 'mudarAba', aba: id })}
+      />
+    );
+  });
+  const titulo = (
+    <Texto role="heading" tamanho={28} forte style={[estilos.titulo, { color: '#ffffff' }]}>
+      Quadro do Éden
+    </Texto>
+  );
   return (
     <View>
       <View style={{ backgroundColor: cores.madeira }}>
         <View style={estilos.conteudo}>
+          {noPainel ? titulo : null}
           <View style={estilos.linha}>
-            {telaLarga ? (
-              <Texto role="heading" tamanho={28} forte style={[estilos.titulo, { color: '#ffffff' }]}>
-                Quadro do Éden
-              </Texto>
-            ) : null}
+            {telaLarga ? titulo : null}
             <BarraDePersonagens
               elenco={elenco}
               editando={painel === 'personagem'}
@@ -103,31 +123,21 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
                 aoPressionar={() => alternarPainel('acessos')}
               />
             </View>
-            <ScrollView
-              horizontal
-              role="tablist"
-              showsHorizontalScrollIndicator={false}
-              style={estilos.listaDeAbas}
-              contentContainerStyle={estilos.abas}
-            >
-              {ABAS.map(({ id, nome, nomeCurto }) => {
-                const itens = itensDaAba(id).filter((item) => !foraDaLista.includes(item.id));
-                const liberados = personagem.nivel
-                  ? ` ${resumirLiberados(itens, personagem.nivel).liberados}`
-                  : '';
-                return (
-                  <Botao
-                    key={id}
-                    papel="tab"
-                    titulo={telaLarga ? `${nomeCurto}${liberados}` : nomeCurto}
-                    descricao={nome}
-                    ligado={estado.aba === id}
-                    sobreMadeira
-                    aoPressionar={() => executar({ tipo: 'mudarAba', aba: id })}
-                  />
-                );
-              })}
-            </ScrollView>
+            {noPainel ? (
+              <View role="tablist" style={[estilos.abas, estilos.quebra]}>
+                {abas}
+              </View>
+            ) : (
+              <ScrollView
+                horizontal
+                role="tablist"
+                showsHorizontalScrollIndicator={false}
+                style={estilos.listaDeAbas}
+                contentContainerStyle={estilos.abas}
+              >
+                {abas}
+              </ScrollView>
+            )}
           </View>
         </View>
       </View>
@@ -182,8 +192,6 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
 const estilos = StyleSheet.create({
   conteudo: {
     width: '100%',
-    maxWidth: LARGURA_MAXIMA,
-    alignSelf: 'center',
     paddingHorizontal: 16,
     paddingTop: 10,
     gap: 6,
@@ -192,6 +200,7 @@ const estilos = StyleSheet.create({
   /** Na tela larga os campos do personagem ficam à direita das abas. */
   linhaInvertida: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
   coluna: { gap: 6 },
+  quebra: { flexDirection: 'row', flexWrap: 'wrap' },
   listaDeAbas: { flexGrow: 1, flexShrink: 1 },
   titulo: { marginRight: 10, fontFamily: 'serif' },
   abas: { gap: 6 },
