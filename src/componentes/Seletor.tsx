@@ -47,7 +47,13 @@ export function Seletor<T extends string>({
         animationType="fade"
         onRequestClose={() => definirAberto(false)}
       >
-        <Pressable aria-label="Fechar" style={estilos.cortina} onPress={() => definirAberto(false)}>
+        <View style={estilos.tela}>
+          {/* Atrás da lista, e não em volta: em volta, o VoiceOver leria tudo como um botão só. */}
+          <Pressable
+            aria-label="Fechar"
+            style={[StyleSheet.absoluteFill, estilos.cortina]}
+            onPress={() => definirAberto(false)}
+          />
           <View style={[estilos.lista, { backgroundColor: cores.opaco }]}>
             <ScrollView>
               {opcoes.map((opcao) => (
@@ -68,7 +74,7 @@ export function Seletor<T extends string>({
               ))}
             </ScrollView>
           </View>
-        </Pressable>
+        </View>
       </Modal>
     </>
   );
@@ -82,7 +88,8 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     flexShrink: 1,
   },
-  cortina: { flex: 1, backgroundColor: CORTINA, justifyContent: 'center', padding: 24 },
+  tela: { flex: 1, justifyContent: 'center', padding: 24 },
+  cortina: { backgroundColor: CORTINA },
   lista: { maxHeight: '80%', borderRadius: RAIO, overflow: 'hidden' },
   opcao: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 18, borderBottomWidth: 1 },
 });

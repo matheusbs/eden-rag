@@ -10,6 +10,7 @@ import {
 } from '../dados/catalogo';
 import {
   criarEstadoInicial,
+  GANHO_MAXIMO,
   lerBonus,
   lerInteiro,
   lerPersonagem,
@@ -231,7 +232,7 @@ function registrar(quadro: Quadro, id: string, ganhoInformado: number, agora: nu
   const { estado } = quadro;
   const instancia = INSTANCIAS.find((item) => item.id === id);
   if (!instancia) return quadro;
-  const ganho = instancia.premioContavel ? lerInteiro(ganhoInformado, 1e13) : 0;
+  const ganho = instancia.premioContavel ? lerInteiro(ganhoInformado, GANHO_MAXIMO) : 0;
   const registro = estado.registros[id];
   const registros = {
     ...estado.registros,

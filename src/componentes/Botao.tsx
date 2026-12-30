@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
+import { aoTeclarEspaco } from './teclado';
 import { Texto } from './Texto';
 import { RAIO, useAlturaDoControle, useCores } from './tema';
 
@@ -47,6 +48,7 @@ export function Botao({
       }
       disabled={desativado}
       onPress={aoPressionar}
+      {...(ehAba ? aoTeclarEspaco(aoPressionar) : {})}
       style={({ pressed }) => [
         estilos.botao,
         {

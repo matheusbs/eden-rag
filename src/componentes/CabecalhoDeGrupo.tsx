@@ -2,6 +2,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
 import { CaixaDeMarcar, type SituacaoDaCaixa } from './CaixaDeMarcar';
+import { aoTeclarEspaco } from './teclado';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 import { Vidro } from './Vidro';
@@ -37,6 +38,7 @@ export function CabecalhoDeGrupo({
           aria-label={`Marcar ${nome}`}
           hitSlop={10}
           onPress={marcacao.aoMarcar}
+          {...aoTeclarEspaco(marcacao.aoMarcar)}
         >
           <CaixaDeMarcar marcada={marcacao.situacao} />
         </Pressable>

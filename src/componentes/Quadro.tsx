@@ -272,14 +272,14 @@ export function Quadro() {
       <View style={[estilos.tela, temPainel && estilos.ladoALado]}>
         {temPainel ? (
           <DentroDoPainel.Provider value>
-            <Vidro style={[estilos.moldura, estilos.painel]}>
+            <Vidro role="complementary" style={[estilos.moldura, estilos.painel]}>
               <ScrollView keyboardShouldPersistTaps="handled">{topo}</ScrollView>
             </Vidro>
           </DentroDoPainel.Provider>
         ) : (
-          <Vidro>{topo}</Vidro>
+          <Vidro role="banner">{topo}</Vidro>
         )}
-        <Vidro style={[estilos.tela, temPainel && estilos.moldura]}>
+        <Vidro role="main" style={[estilos.tela, temPainel && estilos.moldura]}>
           {temPainel ? (
             <View style={[estilos.barraDaLista, { borderColor: cores.linha }]}>
               <Texto role="heading" aria-level={2} tamanho={22} titulo style={estilos.nomeDaAba}>

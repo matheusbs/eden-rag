@@ -23,7 +23,7 @@ import type {
 export const NIVEL_MAXIMO = 275;
 export const BONUS_MAXIMO_DO_SERVIDOR = 1000;
 export const LIMITE_DO_HISTORICO = 50;
-const GANHO_MAXIMO = 1e13;
+export const GANHO_MAXIMO = 1e13;
 
 const IDS_DE_MISSOES = TODAS_AS_MISSOES.map(({ id }) => id);
 const IDS_DE_INSTANCIAS = INSTANCIAS.map(({ id }) => id);

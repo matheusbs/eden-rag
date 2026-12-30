@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Aba } from '../dominio/tipos';
+import { aoTeclarEspaco } from './teclado';
 import { RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 
@@ -24,6 +25,7 @@ export function AbasDoPainel({ abas, ativa, aoEscolher }: Props) {
             aria-selected={aberta}
             aria-label={nome}
             onPress={() => aoEscolher(id)}
+            {...aoTeclarEspaco(() => aoEscolher(id))}
             style={({ pressed }) => [
               estilos.aba,
               { opacity: pressed ? 0.7 : 1 },

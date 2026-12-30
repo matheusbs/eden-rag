@@ -1,5 +1,12 @@
 import type { ReactNode } from 'react';
-import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  Platform,
+  StyleSheet,
+  View,
+  type Role,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import { useCores } from './tema';
 
@@ -7,6 +14,8 @@ interface Props {
   children?: ReactNode;
   /** Quase opaco, para o que fica por cima de texto rolando. */
   forte?: boolean;
+  /** Parte da página, para quem navega por leitor de tela. */
+  role?: Role;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -16,10 +25,11 @@ const DESFOQUE = Platform.select({
 });
 
 /** Superfície translúcida. Uma por área da tela: desfocar linha por linha pesaria a rolagem. */
-export function Vidro({ children, forte = false, style }: Props) {
+export function Vidro({ children, forte = false, role, style }: Props) {
   const cores = useCores();
   return (
     <View
+      role={role}
       style={[
         estilos.vidro,
         { backgroundColor: forte ? cores.vidroForte : cores.vidro, borderColor: cores.brilho },

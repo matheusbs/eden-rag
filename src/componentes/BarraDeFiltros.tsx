@@ -1,9 +1,7 @@
-import { useContext, useState, type ReactNode } from 'react';
-import { Platform, ScrollView, StyleSheet, TextInput, View, type ViewStyle } from 'react-native';
+import { useContext } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { MISSOES } from '../dados/catalogo';
-import { BONUS_MAXIMO_DO_SERVIDOR } from '../dominio/estado';
-import { percentuaisDeBonus } from '../dominio/experiencia';
 import { NOMES_DAS_PLACAS, resumirLiga, TOTAL_DE_CACADAS } from '../dominio/liga';
 import {
   SEM_FILTROS,
@@ -13,15 +11,16 @@ import {
   type Ordem,
 } from '../dominio/listagem';
 import { contar, formatarNumero } from '../dominio/texto';
-import type { Aba, AbaDeMissao, Bonus, Estado, FiltroDePersonagem } from '../dominio/tipos';
+import type { Aba, AbaDeMissao, Estado, FiltroDePersonagem } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { AcoesDaLista } from './AcoesDaLista';
+import { BonusDeExp } from './BonusDeExp';
 import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
-import { CampoDeNumero } from './CampoDeNumero';
+import { Faixa } from './Faixa';
 import { Secao } from './Secao';
 import { Seletor, type Opcao } from './Seletor';
-import { DentroDoPainel, FONTES, RAIO, useAlturaDoControle, useCores, useTelaLarga } from './tema';
+import { DentroDoPainel, FONTES, RAIO, useAlturaDoControle, useCores } from './tema';
 import { Texto } from './Texto';
 
 const FAIXAS: Partial<Record<Aba, { valor: string; nome: string }[]>> = {
@@ -64,19 +63,6 @@ const FILTROS_DO_PERSONAGEM: Opcao<FiltroDePersonagem>[] = [
   { valor: 'nivel', nome: 'Do meu nível' },
   { valor: 'nivelComAcesso', nome: 'Do meu nível, com acesso' },
 ];
-const MANUAIS = [
-  { valor: '0', nome: 'Não' },
-  { valor: '50', nome: '+50%' },
-  { valor: '100', nome: '+100%' },
-  { valor: '200', nome: '+200%' },
-];
-const OUTRO = 'outro';
-const BONUS_DO_SERVIDOR = ['0', '10', '50', '100', '200', '300'];
-const OPCOES_DO_SERVIDOR = [
-  ...BONUS_DO_SERVIDOR.map((valor) => ({ valor, nome: valor === '0' ? 'Normal' : `+${valor}%` })),
-  { valor: OUTRO, nome: 'Outro' },
-];
-
 const LOCAIS = Object.fromEntries(
   Object.entries(MISSOES).map(([aba, missoes]) => {
     const locais = [...new Set(missoes.flatMap(({ local }) => (local ? [local] : [])))];
@@ -89,102 +75,6 @@ const LOCAIS = Object.fromEntries(
     ];
   }),
 ) as Record<AbaDeMissao, Opcao<string>[]>;
-
-/** Duas colunas no painel, linhas na tela larga; no celular, desliza para o lado. */
-function Faixa({ children }: { children: ReactNode }) {
-  const telaLarga = useTelaLarga();
-  if (useContext(DentroDoPainel)) return <View style={estilos.grade}>{children}</View>;
-  if (telaLarga) return <View style={[estilos.faixa, estilos.quebra]}>{children}</View>;
-  return (
-    <ScrollView
-      horizontal
-      keyboardShouldPersistTaps="handled"
-      showsHorizontalScrollIndicator={false}
-      style={estilos.deslizante}
-      contentContainerStyle={estilos.faixa}
-    >
-      {children}
-    </ScrollView>
-  );
-}
-
-function FaixaDeBonus({
-  aba,
-  bonus,
-  executar,
-}: {
-  aba: AbaDeMissao;
-  bonus: Bonus;
-  executar: Executar;
-}) {
-  const [escolheuOutro, definirEscolheuOutro] = useState(false);
-  const mudar = (mudanca: Partial<Bonus>) => executar({ tipo: 'mudarBonus', aba, mudanca });
-  const servidor = String(bonus.servidor);
-  const usaOutro = escolheuOutro || !BONUS_DO_SERVIDOR.includes(servidor);
-  const noPainel = useContext(DentroDoPainel);
-  const campos = (
-    <>
-      <View style={[estilos.campo, noPainel && estilos.campoDoPainel]}>
-        <Texto forte={!noPainel} style={noPainel && estilos.nomeDoCampo}>
-          Manual base
-        </Texto>
-        <Seletor
-          descricao="Manual de EXP de base"
-          valor={String(bonus.manualBase)}
-          opcoes={MANUAIS}
-          aoEscolher={(valor) => mudar({ manualBase: Number(valor) })}
-        />
-      </View>
-      <View style={[estilos.campo, noPainel && estilos.campoDoPainel]}>
-        <Texto forte={!noPainel} style={noPainel && estilos.nomeDoCampo}>
-          Manual classe
-        </Texto>
-        <Seletor
-          descricao="Manual de EXP de classe"
-          valor={String(bonus.manualClasse)}
-          opcoes={MANUAIS}
-          aoEscolher={(valor) => mudar({ manualClasse: Number(valor) })}
-        />
-      </View>
-      <View style={[estilos.campo, noPainel && estilos.campoDoPainel]}>
-        <Texto forte={!noPainel} style={noPainel && estilos.nomeDoCampo}>
-          {noPainel ? 'Servidor Freya' : 'Freya'}
-        </Texto>
-        <Seletor
-          descricao="Bônus do servidor Freya"
-          valor={usaOutro ? OUTRO : servidor}
-          opcoes={OPCOES_DO_SERVIDOR}
-          aoEscolher={(valor) => {
-            definirEscolheuOutro(valor === OUTRO);
-            if (valor !== OUTRO) mudar({ servidor: Number(valor) });
-          }}
-        />
-        {usaOutro ? (
-          <CampoDeNumero
-            descricao="Bônus do servidor em porcentagem"
-            valor={bonus.servidor}
-            aoConfirmar={(valor) => mudar({ servidor: valor })}
-            dica="%"
-            digitos={String(BONUS_MAXIMO_DO_SERVIDOR).length}
-          />
-        ) : null}
-      </View>
-      <Botao
-        titulo="Biscoiteira +5%"
-        descricao="Kafra dos Biscoitos: +5% de EXP de classe"
-        ligado={bonus.biscoiteira}
-        aoPressionar={() => mudar({ biscoiteira: !bonus.biscoiteira })}
-      />
-    </>
-  );
-  return noPainel ? <View style={estilos.camposDoPainel}>{campos}</View> : <Faixa>{campos}</Faixa>;
-}
-
-/** Diz, com o bloco fechado, o que está valendo. */
-function descreverBonus(bonus: Bonus): string {
-  const { base, classe } = percentuaisDeBonus(bonus);
-  return base || classe ? `+${base}% base, +${classe}% classe` : 'nenhum';
-}
 
 interface Props {
   estado: Estado;
@@ -214,7 +104,6 @@ export function BarraDeFiltros({
   const noPainel = useContext(DentroDoPainel);
   const { aba, personagem } = estado;
   const temMissoes = aba !== 'instancias';
-  const [bonusAberto, definirBonusAberto] = useState(false);
   const faixas = FAIXAS[aba];
   const temFiltro = (Object.keys(SEM_FILTROS) as (keyof Filtros)[]).some(
     (chave) => filtros[chave] !== SEM_FILTROS[chave],
@@ -355,14 +244,7 @@ export function BarraDeFiltros({
         </Faixa>
       </Secao>
       {aba !== 'instancias' ? (
-        <Secao
-          titulo="Bônus de EXP"
-          nota={descreverBonus(estado.bonus[aba])}
-          aberta={bonusAberto}
-          aoAlternar={() => definirBonusAberto(!bonusAberto)}
-        >
-          <FaixaDeBonus key={aba} aba={aba} bonus={estado.bonus[aba]} executar={executar} />
-        </Secao>
+        <BonusDeExp aba={aba} bonus={estado.bonus[aba]} executar={executar} />
       ) : null}
       {liga ? (
         <Secao titulo="Liga dos Desbravadores">
@@ -385,12 +267,6 @@ export function BarraDeFiltros({
   );
 }
 
-/** Só a Web chega à largura do painel fora de tablets; neles, os campos quebram em linhas. */
-const GRADE = Platform.select<ViewStyle>({
-  web: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 } as unknown as ViewStyle,
-  default: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-});
-
 const estilos = StyleSheet.create({
   barra: {
     width: '100%',
@@ -399,15 +275,9 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 1,
   },
   faixa: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
-  /** O nome e a caixa dele mudam de linha juntos. */
-  campo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quebra: { flexWrap: 'wrap' },
-  deslizante: { flexGrow: 0 },
   /** O bloco do painel já tem as margens. */
   semMargem: { paddingHorizontal: 0 },
-  camposDoPainel: { gap: 8 },
-  campoDoPainel: { gap: 12 },
-  nomeDoCampo: { flex: 1 },
   resetar: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -416,7 +286,6 @@ const estilos = StyleSheet.create({
     paddingTop: 4,
     paddingBottom: 12,
   },
-  grade: GRADE,
   busca: {
     flexGrow: 1,
     minWidth: 220,

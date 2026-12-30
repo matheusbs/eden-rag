@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { calcularExp } from '../dominio/experiencia';
 import { contar, formatarNumero } from '../dominio/texto';
@@ -10,6 +10,7 @@ import { BotaoDeAcesso } from './BotaoDeAcesso';
 import { BotaoDeMapa } from './BotaoDeMapa';
 import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
 import { CaixaDeMarcar } from './CaixaDeMarcar';
+import { aoTeclarEspaco, segurouShift } from './teclado';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 
@@ -26,11 +27,6 @@ export interface PropsDaLinhaDeMissao {
   /** `emIntervalo` marca tudo desde a última linha tocada. */
   aoMarcar: (id: string, emIntervalo: boolean) => void;
   executar: Executar;
-}
-
-/** Na Web, o evento de toque traz as teclas pressionadas; no celular, não. */
-function segurouShift(evento: GestureResponderEvent): boolean {
-  return (evento.nativeEvent as { shiftKey?: boolean }).shiftKey === true;
 }
 
 function Recompensas({ missao, mostrarPremium }: { missao: Missao; mostrarPremium: boolean }) {
@@ -124,6 +120,39 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
     </View>
   );
 
+  const conteudo = (
+    <>
+      {foraDaLista && !marcacao ? (
+        <View style={estilos.semCaixa} />
+      ) : (
+        <CaixaDeMarcar marcada={!!marcacao} />
+      )}
+      <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
+        <View style={coluna}>
+          <Texto forte style={marcacao && { color: cores.acento }}>
+            {ehDoEvento ? `Nv. ${missao.nivel} · ${nome}` : nome}
+          </Texto>
+        </View>
+        <View style={coluna}>
+          {objetivos?.map((objetivo) => (
+            <Texto key={objetivo}>{objetivo}</Texto>
+          ))}
+          {detalhe ? (
+            <Texto tamanho={13} suave>
+              {detalhe}
+            </Texto>
+          ) : null}
+          {ehDoEvento ? <Recompensas missao={missao} mostrarPremium={mostrarPremium} /> : null}
+        </View>
+        {ehDoEvento ? null : (
+          <View style={coluna}>
+            <Texto suave={!telaLarga}>{local}</Texto>
+          </View>
+        )}
+      </View>
+    </>
+  );
+
   return (
     <View
       style={[
@@ -136,44 +165,21 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
       ]}
     >
       <View style={estilos.principal}>
-        <Pressable
-          role={foraDaLista ? undefined : 'checkbox'}
-          disabled={foraDaLista}
-          aria-checked={!!marcacao}
-          aria-label={`${nome}, nível ${missao.nivel}`}
-          onPress={(evento) => aoMarcar(id, segurouShift(evento))}
-          onLongPress={() => aoMarcar(id, true)}
-          style={estilos.marcavel}
-        >
-          {foraDaLista && !marcacao ? (
-            <View style={estilos.semCaixa} />
-          ) : (
-            <CaixaDeMarcar marcada={!!marcacao} />
-          )}
-          <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
-            <View style={coluna}>
-              <Texto forte style={marcacao && { color: cores.acento }}>
-                {ehDoEvento ? `Nv. ${missao.nivel} · ${nome}` : nome}
-              </Texto>
-            </View>
-            <View style={coluna}>
-              {objetivos?.map((objetivo) => (
-                <Texto key={objetivo}>{objetivo}</Texto>
-              ))}
-              {detalhe ? (
-                <Texto tamanho={13} suave>
-                  {detalhe}
-                </Texto>
-              ) : null}
-              {ehDoEvento ? <Recompensas missao={missao} mostrarPremium={mostrarPremium} /> : null}
-            </View>
-            {ehDoEvento ? null : (
-              <View style={coluna}>
-                <Texto suave={!telaLarga}>{local}</Texto>
-              </View>
-            )}
-          </View>
-        </Pressable>
+        {foraDaLista ? (
+          <View style={estilos.marcavel}>{conteudo}</View>
+        ) : (
+          <Pressable
+            role="checkbox"
+            aria-checked={!!marcacao}
+            aria-label={`${nome}, nível ${missao.nivel}`}
+            onPress={(evento) => aoMarcar(id, segurouShift(evento))}
+            onLongPress={() => aoMarcar(id, true)}
+            {...aoTeclarEspaco((comShift) => aoMarcar(id, comShift))}
+            style={estilos.marcavel}
+          >
+            {conteudo}
+          </Pressable>
+        )}
         {telaLarga ? null : entrada}
       </View>
       {telaLarga ? entrada : null}

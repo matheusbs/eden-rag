@@ -20,7 +20,11 @@ export function Secao({ titulo, nota, aberta = true, aoAlternar, children }: Pro
   if (!useContext(DentroDoPainel)) return children;
   const cabecalho = (
     <>
-      <Texto role={aoAlternar ? undefined : 'heading'} aria-level={2} forte>
+      <Texto
+        role={aoAlternar ? undefined : 'heading'}
+        aria-level={aoAlternar ? undefined : 2}
+        forte
+      >
         {aoAlternar ? `${aberta ? '▾' : '▸'} ${titulo}` : titulo}
       </Texto>
       {nota ? (

@@ -95,7 +95,11 @@ export function useQuadro() {
 
   useEffect(() => {
     if (!carregado) return;
-    const intervalo = setInterval(() => executar({ tipo: 'tique' }), INTERVALO_DO_TIQUE);
+    const intervalo = setInterval(() => {
+      executar({ tipo: 'tique' });
+      // Só grava de fato se a última gravação falhou; senão o texto é o mesmo.
+      void salvarAgora();
+    }, INTERVALO_DO_TIQUE);
     const assinatura = AppState.addEventListener('change', (situacao) => {
       if (situacao === 'active') executar({ tipo: 'tique' });
       else void salvarAgora();
