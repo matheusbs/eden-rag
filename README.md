@@ -12,6 +12,7 @@ Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 1
 - Liga dos Desbravadores: missões de caça e trocas de itens ligadas a cada instância, com soma de moedas e EXP
 - Missões agrupadas, com grupos que recolhem e expandem
 - Marcação em lote: arrastar pelas caixas, Shift + clique ou a caixa do grupo
+- "Não quero fazer": o ✕ tira uma missão ou instância da lista; ela fica numa listagem separada no fim e pode voltar
 - Busca, filtros por nível e local, e "Só pendentes"
 - Botão 2× para a EXP em dobro da primeira vez pelo Modo História
 - Bônus de EXP: manual de base e de classe (+50%, +100%, +200%), servidor e Kafra dos Biscoitos (+5% de classe), somados entre si

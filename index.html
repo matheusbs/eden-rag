@@ -93,37 +93,40 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
 thead tr,tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) 104px 52px;align-items:center;border-bottom:1px solid var(--line)}
 td,th{border:0;padding:2px 4px}thead tr{border-bottom:2px solid var(--wood)}thead .mo,thead .lo,thead .np,tbody .lo{display:none}
 tbody tr{padding-block:6px}tbody .ck{grid-row:1/4;align-self:stretch;display:grid;place-items:center}
-.mi{grid-area:1/2}.xp{grid-area:1/3/3/4}.db{grid-area:1/4/3/5}tbody .mo{grid-area:2/2}tbody .np{grid-area:3/2/4/5;color:var(--dim)}
+.mi{grid-area:1/2}.xp{grid-area:1/3/3/4}.db{grid-area:1/4/2/5}td.x{grid-area:2/4/3/5}th.x{display:none}tbody .mo{grid-area:2/2}tbody .np{grid-area:3/2/4/5;color:var(--dim)}
 tbody tr.g{padding-block:0}tbody .g .ck{grid-row:1}.gt{grid-column:2/-1}.np:not([data-l=""])::before{content:attr(data-l) " · "}.np .ac{display:inline}}
 @media(min-width:601px) and (max-width:900px){.np small{display:block}}
 footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inherit}
 </style>
-<div id="sc" tabindex="-1"><div class="in"><p id="ind"></p><table class="oe"><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
+<div id="sc" tabindex="-1"><div class="in"><p id="ind"></p><table class="oe"><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th><th class="x">Tirar</th></tr></thead><tbody id="list"></tbody></table>
 <style>
 #tev .nv{width:44px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px}#tev .mi span{display:block}#tev .mi small{white-space:normal}#tev .rw span{display:block}#tev td.xp,#tev th.xp{width:132px}#tev thead th{height:44px}#tev .pr{color:var(--stamp)}
-@media(max-width:600px){#tev thead th{height:auto;padding-block:11px}#tev tr{grid-template-columns:44px 40px minmax(0,1fr) auto}#tev thead .rw{display:none}#tev tbody .nv{grid-area:1/2}#tev .mi{grid-area:1/3}#tev td.xp,#tev th.xp{grid-area:1/4;width:auto}#tev tbody .rw{grid-area:2/3/3/5;color:var(--dim)}#tev thead .ck{grid-area:1/1}#tev thead .nv{grid-area:1/2;color:inherit;font-size:13px}#tev tbody .ck{grid-row:1/3}#tev .g .ck{grid-row:1}}
+@media(max-width:600px){#tev thead th{height:auto;padding-block:11px}#tev tr{grid-template-columns:44px 40px minmax(0,1fr) auto 38px}#tev td.x{grid-area:1/5/3/6}#tev thead .rw{display:none}#tev tbody .nv{grid-area:1/2}#tev .mi{grid-area:1/3}#tev td.xp,#tev th.xp{grid-area:1/4;width:auto}#tev tbody .rw{grid-area:2/3/3/5;color:var(--dim)}#tev thead .ck{grid-area:1/1}#tev thead .nv{grid-area:1/2;color:inherit;font-size:13px}#tev tbody .ck{grid-row:1/3}#tev .g .ck{grid-row:1}}
 #tal td.xp,#tal th.xp{width:124px}#tal .mo small{font-size:13px;color:var(--dim)}
-@media(max-width:600px){#tal tr{grid-template-columns:44px minmax(0,1fr) 128px}#tal td.xp,#tal th.xp{width:auto}#tal .np{grid-area:3/2/4/4}#tal .gt{grid-column:2/-1}}
+@media(max-width:600px){#tal tr{grid-template-columns:44px minmax(0,1fr) 118px 38px}#tal td.x{grid-area:1/4/3/5}#tal td.xp,#tal th.xp{width:auto}#tal .np{grid-area:3/2/4/5}#tal .gt{grid-column:2/-1}}
 </style>
-<table class="oa" id="tal"><thead><tr><th class="ck"><input type="checkbox" id="visal" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Objetivo</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th></tr></thead><tbody id="listal"></tbody></table>
-<table class="ov" id="tev"><thead><tr><th class="ck"><input type="checkbox" id="visev" aria-label="Marcar todas as missões da lista"></th><th class="nv">Nv.</th><th class="mi">Missão</th><th class="rw">Recompensa</th><th class="xp">EXP</th></tr></thead><tbody id="listev"></tbody></table>
+<table class="oa" id="tal"><thead><tr><th class="ck"><input type="checkbox" id="visal" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Objetivo</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="x">Tirar</th></tr></thead><tbody id="listal"></tbody></table>
+<table class="ov" id="tev"><thead><tr><th class="ck"><input type="checkbox" id="visev" aria-label="Marcar todas as missões da lista"></th><th class="nv">Nv.</th><th class="mi">Missão</th><th class="rw">Recompensa</th><th class="xp">EXP</th><th class="x">Tirar</th></tr></thead><tbody id="listev"></tbody></table>
 <style>
-#tin{table-layout:fixed}#tin th{height:44px}#tin .nv{width:44px;color:var(--dim)}#tin .re{width:21%}#tin .pz{width:22%}#tin .fa{width:194px}
+#tin{table-layout:fixed}#tin th{height:44px}#tin .nv{width:44px;color:var(--dim)}#tin .re{width:19%}#tin .pz{width:20%}#tin .fa{width:226px}
 #tin small,#hist small{display:block;font-size:13px;font-weight:400;color:var(--dim);white-space:normal}#tin tr[data-i]{cursor:default}
 #tin .ok .re small{color:var(--stamp);font-weight:600}#tin .wait .mi{color:var(--dim)}
-.fa div{display:flex;gap:6px}.fa input{width:78px;min-height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}.fa button,#hist button{min-height:36px;padding:0 10px;border:1px solid var(--stamp);border-radius:6px;background:var(--bg);color:var(--stamp);font-weight:700;font-size:14px}
+.fa div{display:flex;gap:6px}.fa input{width:78px;min-height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}.fa [data-reg],#hist button,#fora button{min-height:36px;padding:0 10px;border:1px solid var(--stamp);border-radius:6px;background:var(--bg);color:var(--stamp);font-weight:700;font-size:14px}
 #lbar{padding-top:0;align-items:center;justify-content:space-between}#lbar p{margin:0;font-size:14px;flex:1 1 260px}
 #tin tr.has td{border-bottom:0}#tin td.lg{padding:0 6px 10px}.lgs{display:flex;flex-wrap:wrap;gap:6px}#tin tr[data-l]:hover{background:none}#tin tr.wait,#tin tr.wait:hover{background:var(--tint)}
 .lgs button{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px;text-align:left;line-height:1.3}.lgs button[hidden]{display:none}.lgs button b{font-weight:800}
 .lgs button[aria-pressed=true]{background:var(--stamp);border-color:var(--stamp);color:var(--bg)}
 .lg details{margin-top:6px;font-size:13px}.lg summary{cursor:pointer;min-height:32px;padding:5px 0;color:var(--dim);font-weight:600}
+.x{width:34px;text-align:center}th.x{font-size:0;padding:0}@media(min-width:601px) and (max-width:900px){th,td{padding-inline:4px}.ck{padding:0;width:38px}.ck{width:30px}td.xp,th.xp{width:90px}td.xp span{white-space:normal}.dbl{min-width:34px;padding:0 4px}th.db{font-size:12px}.gt button::before{margin-left:4px}}@media(min-width:601px) and (max-width:715px){table.oe .lo{display:none}table.oe .np:not([data-l=""])::before{content:attr(data-l);display:block;font-weight:600}}td.x{padding:0 2px}.tx{width:34px;height:34px;border:1px solid transparent;border-radius:6px;background:none;color:var(--dim);font-size:14px;padding:0;flex:none}.tx:hover{border-color:var(--line);color:var(--ink)}
+#fora{margin-top:22px;border-top:2px solid var(--line);font-size:14px}#fora summary{cursor:pointer;min-height:44px;padding:11px 0;font-weight:800;font-size:15px}#fora p{margin:0 0 8px;color:var(--dim);display:flex;gap:12px;align-items:center;justify-content:space-between}#fora ul{list-style:none;margin:0;padding:0}#fora li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:5px 0}#fora li span{flex:1}#fora small{display:block;font-size:13px;color:var(--dim)}#fora button{flex:none}
 #hist{padding:22px 0 0;font-size:14px}#hist h2{font-size:22px;margin-bottom:6px}#hist li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}#hist ul{list-style:none;margin:0;padding:0}#hist li span{flex:1}#hist button{min-width:40px;border-color:var(--line);color:inherit}
 @media(max-width:600px){#tin tr{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}#tin thead .re,#tin thead .pz,#tin thead .fa{display:none}#tin td{width:auto!important}#tin .nv{grid-area:1/1}#tin .mi{grid-area:1/2/2/4}#tin tbody .re{grid-area:2/2}#tin tbody .pz{grid-area:2/3}#tin tbody .fa{grid-area:3/2/4/4;padding-bottom:6px}#tin .gt{grid-column:1/-1;padding-left:8px}#tin td.lg{grid-column:2/-1}#tin tr.has{border-bottom:0}#lbar{flex-wrap:wrap;gap:6px}#lbar p{flex:1 1 100%!important}#tin thead th{height:auto;padding-block:11px}}
 </style>
 <table class="oi" id="tin"><thead><tr><th class="nv">Nv.</th><th class="mi">Instância</th><th class="re">Retorno</th><th class="pz">Prêmio principal</th><th class="fa">Ganho por vez</th></tr></thead><tbody id="listin"></tbody></table>
+<div id="fora" hidden><details><summary id="fsum"></summary><p><span>Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h.</span><button id="vall">Adicionar todas</button></p><ul id="flist"></ul></details></div>
 <div class="oi" id="hist"><h2>Últimos registros</h2><ul id="log"></ul></div>
 <p id="none" hidden>Nenhuma missão com esse filtro.</p>
-<footer><p class="oe oa ov">Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p class="oe oa ov">Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oi">Ao terminar uma instância, preencha quanto ganhou do prêmio principal (opcional) e clique em Registrar. O campo guarda o último valor para a próxima vez. Para corrigir, use Desfazer ou o × do histórico.</p><p class="oi">Liga dos Desbravadores: os botões abaixo de cada instância são as missões de caça das placas, que reiniciam às 4h. Vermelho quer dizer feita hoje. Com “Somar ao registrar” ligado, registrar a instância marca a missão; quando há mais de uma (Fácil e Difícil), marque você a que fez. Em “Trocar itens”, cada clique soma uma conversão de item em moedas. As moedas somadas são as ganhas, sem descontar o que você gastou.</p><p>Personagem: o filtro usa o nível mínimo e máximo do wiki. Nenhuma dessas missões e instâncias pede classe específica; a classe só indica as Armas de Apoio no Evento de Evolução.</p><p class="oi">As diárias, de 3 dias e semanais voltam às 4h (horário de Brasília), contando do momento do registro. As por hora contam a partir do registro. Os Livros Fantásticos não estão na lista.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. As marcações e os bônus desta aba zeram sozinhos nesse horário; a semanal fica marcada por 7 dias.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">As missões de nível 130 a 190 não têm Modo História. A coluna NPC e mapa mostra a missão ou o NPC que dá acesso ao local.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oi">Dados do <a href="https://browiki.org/wiki/Inst%C3%A2ncias">bROWiki, Instâncias</a> e <a href="https://browiki.org/wiki/Liga_dos_Desbravadores">Liga dos Desbravadores</a>, em 30/12/2026.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h (horário de Brasília). As marcações e os bônus desta aba zeram sozinhos nesse horário.</p></footer></div></div>
+<footer><p class="oe oa ov">Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. Ela vai para “Não quero fazer”, no fim da lista, e dali pode voltar.</p><p class="oe oa ov">Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p class="oe oa ov">Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oi">Para tirar da lista uma instância que você não quer mais fazer, use o ✕ da linha. Ela vai para “Não quero fazer”, no fim da lista, e dali pode voltar.</p><p class="oi">Ao terminar uma instância, preencha quanto ganhou do prêmio principal (opcional) e clique em Registrar. O campo guarda o último valor para a próxima vez. Para corrigir, use Desfazer ou o × do histórico.</p><p class="oi">Liga dos Desbravadores: os botões abaixo de cada instância são as missões de caça das placas, que reiniciam às 4h. Vermelho quer dizer feita hoje. Com “Somar ao registrar” ligado, registrar a instância marca a missão; quando há mais de uma (Fácil e Difícil), marque você a que fez. Em “Trocar itens”, cada clique soma uma conversão de item em moedas. As moedas somadas são as ganhas, sem descontar o que você gastou.</p><p>Personagem: o filtro usa o nível mínimo e máximo do wiki. Nenhuma dessas missões e instâncias pede classe específica; a classe só indica as Armas de Apoio no Evento de Evolução.</p><p class="oi">As diárias, de 3 dias e semanais voltam às 4h (horário de Brasília), contando do momento do registro. As por hora contam a partir do registro. Os Livros Fantásticos não estão na lista.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. As marcações e os bônus desta aba zeram sozinhos nesse horário; a semanal fica marcada por 7 dias.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">As missões de nível 130 a 190 não têm Modo História. A coluna NPC e mapa mostra a missão ou o NPC que dá acesso ao local.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oi">Dados do <a href="https://browiki.org/wiki/Inst%C3%A2ncias">bROWiki, Instâncias</a> e <a href="https://browiki.org/wiki/Liga_dos_Desbravadores">Liga dos Desbravadores</a>, em 30/12/2026.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h (horário de Brasília). As marcações e os bônus desta aba zeram sozinhos nesse horário.</p></footer></div></div>
 </main>
 <script>
 {
@@ -505,6 +508,11 @@ for(const d of AL){d.aba='al';d.g='al'+d.nv;d.t=slug([d.m,d.mon,d.det,d.local,d.
 const TB={eden:{d:D,list:'list',vis:'vis',css:'oe'},al:{d:AL,list:'listal',vis:'visal',css:'oa'},ev:{d:EV,list:'listev',vis:'visev',css:'ov'},in:{d:IN,list:'listin',css:'oi'}};
 const ALL=[...D,...AL,...EV],TK='eden-aba-v1';let tab='eden';try{const x=localStorage.getItem(TK);if(TB[x])tab=x}catch{}
 const mine=()=>TB[tab].d,VIS=()=>$(TB[tab].vis);
+const NM=d=>Array.isArray(d.m)?d.m.join(', '):d.m;
+// NO: o que a pessoa não quer mais fazer
+const NK='eden-fora-v1',cleanN=o=>new Set((Array.isArray(o)?o:[]).filter(i=>ALL.some(d=>d.id===i)||IN.some(d=>d.id===i)));
+let NO=new Set;try{NO=cleanN(JSON.parse(localStorage.getItem(NK)))}catch{}
+const quer=d=>!NO.has(d.id);
 // S: id -> 1 (cumprida) ou 2 (cumprida com EXP em dobro)
 let B,BS,bd=new Set,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],al:[],ev:[],in:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
 const clean=o=>Object.fromEntries(ALL.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
@@ -520,7 +528,7 @@ B=BS[tab];const keepB=()=>{for(const k in BK)try{localStorage.setItem(BK[k],JSON
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 
 const locs=()=>{$('loc').innerHTML='<option value="">Todos os locais</option>'+(tab==='ev'||tab==='in'?'':[...new Set(mine().map(d=>d.local))].filter(Boolean).map(l=>`<option>${l}</option>`).join(''))};locs();
-const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.req?`<button class="ac" data-ac="${d.req}">Requer ${d.req}</button>`:d.npc||'Acesso livre'}${d.pos?` <small>${d.pos}</small>`:''}</td><td class="xp"></td><td class="db">${d.faixa==='130'?'':`<button class="dbl" id="d-${d.id}" aria-label="EXP em dobro pelo Modo História: ${d.m}">2×</button>`}</td></tr>`;
+const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.req?`<button class="ac" data-ac="${d.req}">Requer ${d.req}</button>`:d.npc||'Acesso livre'}${d.pos?` <small>${d.pos}</small>`:''}</td><td class="xp"></td><td class="db">${d.faixa==='130'?'':`<button class="dbl" id="d-${d.id}" aria-label="EXP em dobro pelo Modo História: ${d.m}">2×</button>`}</td><td class="x"><button class="tx" data-tx="${d.id}" title="Não quero fazer" aria-label="Não quero fazer: ${NM(d)}">✕</button></td></tr>`;
 // Grupos: um por nível (n100, n110...)
 const FK='eden-recolhidos-v1',G=[];let F=new Set;try{F=new Set(JSON.parse(localStorage.getItem(FK)))}catch{}
 for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
@@ -545,7 +553,7 @@ const LK='eden-liga-v1',AK='eden-liga-auto-v1',LM=Object.fromEntries(LI.map(l=>[
 const cleanL=o=>Object.fromEntries(LI.filter(l=>o?.[l.id]?.n>0).map(l=>[l.id,{n:pos(o[l.id].n),ts:(Array.isArray(o[l.id].ts)?o[l.id].ts:[]).map(pos).slice(-50)}]));
 let R={},LG={},avail=false,auto=true;try{R=cleanR(JSON.parse(localStorage.getItem(RK)))}catch{}
 try{LG=cleanL(JSON.parse(localStorage.getItem(LK)));auto=localStorage.getItem(AK)!=='0'}catch{}
-const snap=()=>JSON.stringify({R,LG}),hunts=id=>LI.filter(l=>l.p!=='D'&&l.ins.includes(id)),swaps=id=>LI.filter(l=>l.p==='D'&&l.ins.includes(id));
+const snap=()=>JSON.stringify({R,LG,fora:[...NO]}),hunts=id=>LI.filter(l=>l.p!=='D'&&l.ins.includes(id)),swaps=id=>LI.filter(l=>l.p==='D'&&l.ins.includes(id));
 const did=l=>{const a=LG[l.id]?.ts;return !!a?.length&&gd(a[a.length-1])===gd(Date.now())};
 const addL=l=>{const x=LG[l.id]=LG[l.id]||{n:0,ts:[]};x.n++;x.ts=[...x.ts,Date.now()].slice(-50)};
 const delL=(l,t)=>{const x=LG[l.id],i=x?x.ts.lastIndexOf(t):-1;if(i<0)return;x.ts=x.ts.filter((_,j)=>j!==i);if(--x.n<=0)delete LG[l.id]};
@@ -565,15 +573,15 @@ for(const d of IN){const [id,name]=d.nv<100?['in1','Nível 30 a 99']:d.nv<130?['
   let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'in',name,d:[]});g.d.push(d);d.g=id;d.t=slug([d.m,d.pr,d.req,...LI.filter(l=>l.ins.includes(d.id)).map(l=>l.m),d.ep&&'ep'+d.ep,d.modo].join(' '))}
 const ligaRow=d=>{const h=hunts(d.id),s=swaps(d.id);if(!h.length&&!s.length)return '';
   return `<tr data-l="${d.id}"><td class="nv"></td><td class="lg" colspan="4"><div class="lgs">${h.map(l=>`<button data-lg="${l.id}"${l.lv?` data-lv="${l.lv}"`:''}><b>${PL[l.p]}</b> · ${l.m}${l.ob&&!/^Nv/.test(l.ob)?' ('+l.ob+')':''} · ${coin(l.q)} · ${nf(l.x)} EXP${l.lv?' · Nv. '+l.lv+'+':''}</button>`).join('')}</div>${s.length?`<details><summary>Trocar itens por moedas (${s.length})</summary><div class="lgs">${s.map(l=>`<button data-cv="${l.id}">${l.m} · ${coin(l.q)}<b></b></button>`).join('')}</div></details>`:''}</td></tr>`};
-$('listin').innerHTML=G.filter(g=>g.aba==='in').map(g=>`<tr class="g lv" data-g="${g.id}"><td class="gt" colspan="5"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(d=>`<tr data-i="${d.id}"><td class="nv">${d.nv}</td><td class="mi">${d.m}<small>${[d.ep&&'EP '+d.ep,d.modo==='Solo'?'Solo':d.modo==='2+'?'2 ou mais':'',need(d)?'':d.req&&'Requer '+d.req].filter(Boolean).join(' · ')}</small>${need(d)?`<button class="ac" data-ac="${d.req}">Requer ${d.req}</button>`:''}</td><td class="re">${retn(d.ret)}<small></small></td><td class="pz">${d.pr}<small></small></td><td class="fa"><div>${noq(d)?'':`<input id="q-${d.id}" type="number" min="0" inputmode="numeric" placeholder="${d.pr==='EXP'?'EXP':'Qtd.'}" aria-label="Ganho por vez em ${d.m}">`}<button data-reg id="r-${d.id}" aria-label="Registrar ${d.m}">Registrar</button></div></td></tr>`+ligaRow(d)).join('')).join('');
+$('listin').innerHTML=G.filter(g=>g.aba==='in').map(g=>`<tr class="g lv" data-g="${g.id}"><td class="gt" colspan="5"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(d=>`<tr data-i="${d.id}"><td class="nv">${d.nv}</td><td class="mi">${d.m}<small>${[d.ep&&'EP '+d.ep,d.modo==='Solo'?'Solo':d.modo==='2+'?'2 ou mais':'',need(d)?'':d.req&&'Requer '+d.req].filter(Boolean).join(' · ')}</small>${need(d)?`<button class="ac" data-ac="${d.req}">Requer ${d.req}</button>`:''}</td><td class="re">${retn(d.ret)}<small></small></td><td class="pz">${d.pr}<small></small></td><td class="fa"><div>${noq(d)?'':`<input id="q-${d.id}" type="number" min="0" inputmode="numeric" placeholder="${d.pr==='EXP'?'EXP':'Qtd.'}" aria-label="Ganho por vez em ${d.m}">`}<button data-reg id="r-${d.id}" aria-label="Registrar ${d.m}">Registrar</button><button class="tx" data-tx="${d.id}" title="Não quero fazer" aria-label="Não quero fazer: ${NM(d)}">✕</button></div></td></tr>`+ligaRow(d)).join('')).join('');
 const lrow=Object.fromEntries([...document.querySelectorAll('tr[data-l]')].map(e=>[e.dataset.l,e]));for(const k in lrow)lrow[k].previousElementSibling.classList.add('has');
 const irow=Object.fromEntries([...document.querySelectorAll('tr[data-i]')].map(e=>[e.dataset.i,e])),IM=Object.fromEntries(IN.map(d=>[d.id,d]));
 function drawIn(){
   const w=slug($('q').value.trim()),rf=$('ret').value,lf=$('lig').value,today=gd(Date.now());let n=0,td=0,av=0,wt=0,shown=0,log=[];
   for(const d of IN){const e=irow[d.id],r=R[d.id],x=back(d);
     if(r){n+=r.n;for(const a of r.ts){if(gd(a.t)===today)td++;log.push({...a,d})}}
-    const lv=lvOK(d);if(!x&&lv)av++;if(x)wt++;
-    const kind=d.ret==='D'||d.ret==='3'?d.ret:d.ret[0]==='h'?'h':'s',ok=!((w&&!d.t.includes(w))||(rf&&kind!==rf)||(avail&&(x||!lv))||!fits(d)||(lf&&!(lf==='p'?hunts(d.id).some(l=>!did(l)&&P.nv*1>=l.lv*(P.nv?1:0)):LI.some(l=>l.p===lf&&l.ins.includes(d.id)))));
+    const lv=lvOK(d);if(quer(d)){if(!x&&lv)av++;if(x)wt++}
+    const kind=d.ret==='D'||d.ret==='3'?d.ret:d.ret[0]==='h'?'h':'s',ok=!(!quer(d)||(w&&!d.t.includes(w))||(rf&&kind!==rf)||(avail&&(x||!lv))||!fits(d)||(lf&&!(lf==='p'?hunts(d.id).some(l=>!did(l)&&P.nv*1>=l.lv*(P.nv?1:0)):LI.some(l=>l.p===lf&&l.ins.includes(d.id)))));
     e.hidden=!ok||(!w&&F.has(d.g));e.dataset.ok=ok?1:'';if(ok)shown++;
     e.className=(x?'wait':lv?'ok':'off')+(lrow[d.id]?' has':'');const lr=lrow[d.id];if(lr){lr.hidden=e.hidden;lr.className=x?'wait':'';
       lr.querySelectorAll('[data-lg]').forEach(b=>{b.setAttribute('aria-pressed',did(LM[b.dataset.lg]));b.disabled=!!P.nv&&P.nv<LM[b.dataset.lg].lv});
@@ -583,12 +591,12 @@ function drawIn(){
     const i=e.querySelector('input');if(i&&document.activeElement!==i)i.value=r?.g||''}
   for(const g of mineG()){const e=heads[g.id];e.hidden=!g.d.some(d=>irow[d.id].dataset.ok);
     e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
-    e.querySelector('span').textContent=`${g.d.filter(d=>!back(d)&&lvOK(d)).length} de ${g.d.length} disponíveis · ${nf(g.d.reduce((a,d)=>a+(R[d.id]?.n||0),0))} registros`}
+    e.querySelector('span').textContent=`${g.d.filter(d=>quer(d)&&!back(d)&&lvOK(d)).length} de ${g.d.filter(quer).length} disponíveis · ${nf(g.d.reduce((a,d)=>a+(R[d.id]?.n||0),0))} registros`}
   let lh=0,lc=0,lx=0,lt=0;for(const l of LI){const a=LG[l.id];if(!a)continue;lt+=a.n*l.q;const k=a.ts.filter(t=>gd(t)===today).length;lc+=k*l.q;lx+=k*l.x;if(l.p!=='D'&&k)lh++;for(const t of a.ts)log.push({t,l})}
   $('lsum').textContent=`Hoje: ${lh} de 50 missões, ${coin(lc)} e ${nf(lx)} EXP · Total: ${nf(lt)} ${lt===1?'moeda':'moedas'}`;$('auto').setAttribute('aria-pressed',auto);
   $('lb').textContent='Vezes registradas';$('lc').textContent='Hoje';$('lm').textContent='Disponíveis';
   $('xb').textContent=nf(n);$('xc').textContent=nf(td);$('moe').textContent=av;
-  $('fill').style.width=wt/IN.length*100+'%';$('prog').textContent=`${wt} de ${IN.length} em espera · ${shown} na lista`;
+  $('fill').style.width=wt/(IN.filter(quer).length||1)*100+'%';$('prog').textContent=`${wt} de ${IN.filter(quer).length} em espera · ${shown} na lista`;
   $('none').hidden=!!shown;$('undo').disabled=!undos.in.length;$('clr').disabled=!n&&!lt;
   $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
   log.sort((a,b)=>b.t-a.t);
@@ -598,17 +606,22 @@ function openAt(d,n){const ok=d.filter(x=>lvOK(x,n)).length,nx=Math.min(...d.fil
 function showP(){
   $('perf').textContent=P.nv?'Nv. '+P.nv+(P.cl?' · '+P.cl:''):'Informar personagem';$('fit').hidden=!P.nv;$('fit').value=P.fit==='a'&&tab!=='in'&&tab!=='eden'?'n':P.fit;
   if(!P.nv){$('ind').textContent='Toque em “Informar personagem” para ver só o conteúdo do seu nível.';return}
-  const d=mine(),o=openAt(d,P.nv),un=tab==='in'?'instâncias':'missões';let x=o.ok?`${o.ok} de ${d.length} ${un} no seu nível.`:`Nada liberado no nível ${P.nv} ainda.`;
+  const d=mine().filter(quer),o=openAt(d,P.nv),un=tab==='in'?'instâncias':'missões';let x=o.ok?`${o.ok} de ${d.length} ${un} no seu nível.`:`Nada liberado no nível ${P.nv} ainda.`;
   if(o.nx)x+=` No nível ${o.nx} ${o.more>1?'abrem '+(o.ok?'mais ':'')+o.more:'abre '+(o.ok?'mais ':'')+'1'}.`;
   if(tab==='in'){const k=d.filter(i=>lvOK(i)&&!back(i)),c=i=>hunts(i.id).filter(l=>!did(l)&&P.nv>=l.lv).reduce((a,l)=>Math.max(a,l.q),0),b=k.filter(acOK).sort((a,b)=>c(b)-c(a)||b.nv-a.nv)[0],f=k.filter(i=>!acOK(i)).length;
     if(b)x+=` Sugestão: ${b.m}`+(c(b)?` (${coin(c(b))} na Liga).`:'.');if(f)x+=` ${f} ${f>1?'pedem uma missão':'pede uma missão'} de acesso: toque em “Requer” se já fez.`}
   else{const b=d.filter(i=>lvOK(i)&&acOK(i)&&!S[i.id]&&i.b).sort((a,b)=>b.b-a.b)[0];if(b)x+=` Maior EXP pendente: ${Array.isArray(b.m)?b.m.join(', '):b.m} (${nf(b.b)} base).`;const f=d.filter(i=>lvOK(i)&&!acOK(i)).length;if(f)x+=` ${f} ${f>1?'pedem uma missão':'pede uma missão'} de acesso: toque em “Requer” se já fez.`}
   if(tab==='ev'&&P.cl){const w=CL[P.cl];x+=` Armas de Apoio de ${P.cl}: ${w[0]} ou ${w[1]}. Manopla Sombria de Apoio ${w[2]}.`}
   $('ind').textContent=x}
+function keepN(){try{localStorage.setItem(NK,JSON.stringify([...NO]))}catch{}bd.add('fora');draw();clearTimeout(timer);timer=setTimeout(save,500)}
+function setN(fn){if(tab==='in')pushU();else{const u=undos[tab];u.push({fora:[...NO]});if(u.length>50)u.shift()}fn();keepN()}
+function drawN(){const l=mine().filter(d=>!quer(d));$('fora').hidden=!l.length;$('fsum').textContent=`Não quero fazer (${l.length})`;
+  $('flist').innerHTML=l.map(d=>`<li><span>${NM(d)}<small>Nv. ${d.nv}${d.local?' · '+d.local:''}${d.b?' · '+nf(d.b)+' EXP base':''}${d.pr&&tab==='in'?' · '+d.pr:''}${S[d.id]?' · já marcada como feita':''}</small></span><button data-vx="${d.id}" aria-label="Adicionar de volta: ${NM(d)}">Adicionar</button></li>`).join('')}
+$('vall').onclick=()=>{setN(()=>mine().forEach(d=>NO.delete(d.id)));$('msg').textContent='Tudo voltou para a lista.'};
 function keepP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch{}bd.add('perfil');draw();clearTimeout(timer);timer=setTimeout(save,500)}
 let dac=[];
 function prev(){const n=Math.min(275,+$('pn').value||0);
-  $('res').innerHTML=Object.keys(TN).map(k=>{const d=TB[k].d,o=openAt(d,n);return `<li><span>${TN[k]}</span><b>${!n?'–':o.ok?o.ok+' de '+d.length:'A partir do nível '+o.nx}</b></li>`}).join('');
+  $('res').innerHTML=Object.keys(TN).map(k=>{const d=TB[k].d.filter(quer),o=openAt(d,n);return `<li><span>${TN[k]}</span><b>${!n?'–':o.ok?o.ok+' de '+d.length:'A partir do nível '+o.nx}</b></li>`}).join('');
   const v=[...IN,...D].filter(d=>need(d)&&(!n||lvOK(d,n))).map(need),s=new Set(v);
   $('acs').innerHTML=ACS.filter(a=>s.has(a)).map(a=>`<button type="button" data-pa="${a}" aria-pressed="${dac.includes(a)}">${a}</button>`).join('')||'<p>Nenhuma no seu nível.</p>';$('nac').textContent=`(${ACS.filter(a=>s.has(a)&&dac.includes(a)).length} de ${s.size})`}
 function openP(){dac=[...P.ac];$('pn').value=P.nv||'';$('pc').value=P.cl;prev();if(!$('dlg').open)$('dlg').showModal()}
@@ -625,10 +638,10 @@ function changeR(id,fn){pushU();const r=R[id]=R[id]||{n:0,q:0,g:0,ts:[]};fn(r);k
 function reg(id){const h=hunts(id),hl=h.filter(l=>!P.nv||P.nv>=l.lv),one=hl.length===1&&!did(hl[0])?hl[0]:null,g=pos($('q-'+id)?.value);changeR(id,r=>{r.n++;r.q+=g;r.g=g;r.ts=[...r.ts,{t:Date.now(),g}].slice(-50);if(auto&&one)addL(one)});
   $('msg').textContent=IM[id].m+' registrada'+(auto&&one?', +'+coin(one.q)+' da Liga.':auto&&h.length>1&&h.some(l=>!did(l))?'. Marque a missão da Liga que você fez.':'.')}
 const mineG=()=>G.filter(g=>g.aba===tab);
-const rowal=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc} <small>${d.pos}</small></td><td class="xp"></td></tr>`;
-const rowev=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="Nível ${d.nv}: ${d.m.join(', ')}"></td><td class="nv">${d.nv}</td><td class="mi">${d.m.map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="rw"></td><td class="xp"></td></tr>`;
+const rowal=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc} <small>${d.pos}</small></td><td class="xp"></td><td class="x"><button class="tx" data-tx="${d.id}" title="Não quero fazer" aria-label="Não quero fazer: ${NM(d)}">✕</button></td></tr>`;
+const rowev=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="Nível ${d.nv}: ${d.m.join(', ')}"></td><td class="nv">${d.nv}</td><td class="mi">${d.m.map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="rw"></td><td class="xp"></td><td class="x"><button class="tx" data-tx="${d.id}" title="Não quero fazer" aria-label="Não quero fazer: ${NM(d)}">✕</button></td></tr>`;
 const html=(aba,cols,fn)=>G.filter(g=>g.aba===aba).map(g=>`<tr class="g lv" data-g="${g.id}"><td class="ck"><input type="checkbox" id="g-${g.id}" aria-label="Marcar ${g.name}"></td><td class="gt" colspan="${cols}"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(fn).join('')).join('');
-$('list').innerHTML=html('eden',6,row);$('listal').innerHTML=html('al',5,rowal);$('listev').innerHTML=html('ev',4,rowev);
+$('list').innerHTML=html('eden',7,row);$('listal').innerHTML=html('al',6,rowal);$('listev').innerHTML=html('ev',5,rowev);
 const heads=Object.fromEntries([...document.querySelectorAll('tr.g')].map(e=>[e.dataset.g,e])),match={};
 const folds=()=>{try{localStorage.setItem(FK,JSON.stringify([...F]))}catch{}draw()};
 const rows=Object.fromEntries([...document.querySelectorAll('tr[data-m]')].map(e=>[e.dataset.m,e]));
@@ -639,7 +652,7 @@ function draw(){
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
   document.querySelectorAll('.oe,.oa,.ov,.oi').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
   document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
-  showP();if(tab==='in')return drawIn();
+  showP();drawN();if(tab==='in')return drawIn();
   for(const d of ALL){const s=S[d.id]||0,e=rows[d.id],k=s||1,ev=tab==='ev';if(d.aba!==tab){match[d.id]=false;continue}
     const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
     if(s){b+=eb;c+=ec;q+=d.q;n++}
@@ -650,17 +663,17 @@ function draw(){
       e.querySelector('.xp').innerHTML=d.b?nf(eb)+(d.c?`<small>classe ${nf(ec)}</small>`:'<small>só base</small>'):'<small>sem EXP</small>'}
     else e.querySelector('.dbl')?.setAttribute('aria-pressed',s===2),e.querySelector('.ac')?.setAttribute('aria-pressed',acOK(d)),
     e.querySelector('.xp').innerHTML=nf(eb)+'<small>'+(eb===ec?'':'<span>classe '+nf(ec)+'</span> ')+'<span>'+d.q+(d.q>1?' moedas':' moeda')+'</span></small>';
-    if(!drag){match[d.id]=!((tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||!fits(d)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
+    if(!drag){match[d.id]=!(!quer(d)||(tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||!fits(d)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
     if(match[d.id]){shown++;if(s)on++}}
-  box(VIS(),on,shown);const N=mine().length;
-  for(const g of G){if(g.aba==='in')continue;const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
+  box(VIS(),on,shown);const N=mine().filter(d=>quer(d)||S[d.id]).length;
+  for(const g of G){if(g.aba==='in')continue;const e=heads[g.id],m=g.d.filter(d=>match[d.id]),tot=g.d.filter(d=>quer(d)||S[d.id]).length,k=g.d.filter(d=>S[d.id]).length;
     box(e.querySelector('input'),m.filter(d=>S[d.id]).length,m.length);
     if(!drag)e.hidden=!m.length;
     e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
-    e.querySelector('span').textContent=`${k} de ${g.d.length}`+(g.d.some(d=>d.b)?` · ${nf(g.d.reduce((t,d)=>t+calc(d.b*(S[d.id]||0),PB),0))} de EXP base`:'')}
+    e.querySelector('span').textContent=`${k} de ${tot}`+(g.d.some(d=>d.b)?` · ${nf(g.d.reduce((t,d)=>t+calc(d.b*(S[d.id]||0),PB),0))} de EXP base`:'')}
   $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
   $('lb').textContent='EXP base'+(PB>100?' (+'+(PB-100)+'%)':'');$('lc').textContent='EXP classe'+(PC>100?' (+'+(PC-100)+'%)':'');$('xb').textContent=nf(b);$('xc').textContent=nf(c);$('moe').textContent=nf(q);$('lm').textContent=tab==='ev'?'Certificados':'Moedas do Éden';
-  $('fill').style.width=n/N*100+'%';$('prog').textContent=`${n} de ${N} missões cumpridas · ${shown} na lista`;
+  $('fill').style.width=n/(N||1)*100+'%';$('prog').textContent=`${n} de ${N} missões cumpridas · ${shown} na lista`;
   $('none').hidden=!!shown;$('undo').disabled=!undos[tab].length;$('clr').disabled=!n;
 }
 function local(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -687,7 +700,7 @@ function change(ch){virada();const old={};for(const k in ch)old[k]=S[k]||0;const
 async function save(){
   if(!ref||!ready||busy||!(bd.size||Object.keys(dirty).length))return;
   busy=true;const sent=dirty,sb=bd;dirty={};bd=new Set;
-  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al},inst:JSON.parse(JSON.stringify(R)),liga:JSON.parse(JSON.stringify(LG)),perfil:{...P},dia:DIA,semana:SEM});$('msg').textContent='Marcações salvas na sua conta.'}
+  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al},inst:JSON.parse(JSON.stringify(R)),liga:JSON.parse(JSON.stringify(LG)),perfil:{...P},fora:[...NO],dia:DIA,semana:SEM});$('msg').textContent='Marcações salvas na sua conta.'}
   catch{dirty={...sent,...dirty};bd=new Set([...bd,...sb]);$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
   busy=false;if(bd.size||Object.keys(dirty).length)save();
 }
@@ -709,6 +722,8 @@ function drop(ok){if(!drag)return;const g=drag,now=S;S={...g.was};drag=null;
 addEventListener('pointerup',()=>drop(true));addEventListener('pointercancel',()=>drop(false));
 let px=0,py=0;$('sc').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY;if(e.shiftKey)e.preventDefault()});
 $('sc').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){changeR(x.dataset.del,r=>{const i=r.ts.findIndex(a=>a.t===+x.dataset.t);if(i<0)return;r.q=Math.max(0,r.q-r.ts[i].g);r.n=Math.max(0,r.n-1);r.ts=r.ts.filter((_,j)=>j!==i)});return}
+  const tx=e.target.closest('[data-tx]');if(tx){const id=tx.dataset.tx;setN(()=>NO.add(id));$('msg').textContent='Foi para “Não quero fazer”, no fim da lista.';return}
+  const vx=e.target.closest('[data-vx]');if(vx){const id=vx.dataset.vx;setN(()=>NO.delete(id));$('msg').textContent='Voltou para a lista.';return}
   const y=e.target.closest('[data-dl]');if(y){changeL(()=>delL(LM[y.dataset.dl],+y.dataset.t));return}
   const h=e.target.closest('[data-lg]');if(h){const l=LM[h.dataset.lg];changeL(()=>{if(did(l)){const a=LG[l.id].ts;delL(l,a[a.length-1])}else addL(l)});$('msg').textContent=did(l)?'+'+coin(l.q)+' da Liga.':'Missão da Liga desmarcada.';return}
   const ac=e.target.closest('[data-ac]');if(ac){const a=ac.dataset.ac;P.ac=P.ac.includes(a)?P.ac.filter(x=>x!==a):[...P.ac,a];keepP();$('msg').textContent=P.ac.includes(a)?'Acesso marcado: '+a+'.':'Acesso desmarcado: '+a+'.';return}
@@ -744,7 +759,7 @@ document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{if(tab===e.dat
 $('mb').onchange=e=>setB({mb:e.target.value});$('mc').onchange=e=>setB({mc:e.target.value});$('bis').onclick=()=>setB({bis:!B.bis});
 $('srv').onchange=e=>{other=e.target.value==='x';if(other){draw();$('srvn').select()}else setB({srv:e.target.value})};
 $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
-$('undo').onclick=()=>{if(tab==='in'){const s=undos.in.pop();if(s){({R,LG}=JSON.parse(s));keepR();$('msg').textContent='Alteração desfeita.'}return}const o=undos[tab].pop();if(o)put(o)};
+$('undo').onclick=()=>{if(tab==='in'){const s=undos.in.pop();if(s){const o=JSON.parse(s);R=o.R;LG=o.LG;NO=new Set(o.fora);keepN();keepR();$('msg').textContent='Alteração desfeita.'}return}const o=undos[tab].pop();if(o?.fora){NO=new Set(o.fora);keepN()}else if(o)put(o)};
 $('clr').onclick=()=>{if(tab==='in'){pushU();R={};LG={};keepR();$('msg').textContent='Registros apagados. Use Desfazer para voltar.';return}change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
 virada();draw();
 let visto=false;try{visto=!!localStorage.getItem(PV)}catch{}if(!P.nv&&!visto)openP();
@@ -762,6 +777,7 @@ let visto=false;try{visto=!!localStorage.getItem(PV)}catch{}if(!P.nv&&!visto)ope
         if(!bd.has('bonus')){if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);B=BS[tab];keepB()}
         if(!bd.has('inst')){if(x.inst){R=cleanR(x.inst);ls(RK,R)}if(x.liga){LG=cleanL(x.liga);ls(LK,LG)}}
         if(!bd.has('perfil')&&x.perfil?.nv){P=cleanP(x.perfil);ls(PK,P);if($('dlg').open&&!$('pn').value)$('dlg').close()}
+        if(!bd.has('fora')&&x.fora){NO=cleanN(x.fora);ls(NK,[...NO])}
         S={...clean(x.feitas)};if(!(WID in dirty))SEM=x.semana||(S[WID]?gd(Date.now()):0);
         const meu={...dirty};DIA=x.dia||gd(Date.now());if(!ready&&DIA<gd(Date.now())){dirty={};virada();bd.add('dia')}else virada();
         for(const k in meu){dirty[k]=meu[k];if(meu[k])S[k]=meu[k];else delete S[k]}
