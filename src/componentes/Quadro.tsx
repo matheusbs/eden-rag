@@ -3,7 +3,7 @@ import { ActivityIndicator, SectionList, StyleSheet, View, type SectionListRende
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { itensDaAba } from '../dados/catalogo';
-import { nomeDeExibicao, personagemAtivo } from '../dominio/elenco';
+import { nomeDoAtivo } from '../dominio/elenco';
 import { calcularExp } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
 import {
@@ -207,10 +207,7 @@ export function Quadro() {
       />
       <BarraDeFiltros
         key={`filtros-${chaveDosCampos}`}
-        nomeDoPersonagem={nomeDeExibicao(
-          personagemAtivo(elenco),
-          elenco.personagens.findIndex(({ id }) => id === elenco.ativo),
-        )}
+        nomeDoPersonagem={nomeDoAtivo(elenco)}
         aoResetar={resetarTudo}
         estado={estado}
         agora={agora}

@@ -48,6 +48,11 @@ export function nomeDeExibicao({ nome, quadro }: PersonagemDoElenco, posicao: nu
   return nome.trim() || quadro.estado.personagem.classe || `Personagem ${posicao + 1}`;
 }
 
+export function nomeDoAtivo(elenco: Elenco): string {
+  const ativo = personagemAtivo(elenco);
+  return nomeDeExibicao(ativo, elenco.personagens.indexOf(ativo));
+}
+
 export function prepararParaSalvar({ ativo, personagens }: Elenco): ElencoSalvo {
   return {
     ativo,

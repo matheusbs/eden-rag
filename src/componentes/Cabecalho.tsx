@@ -3,14 +3,13 @@ import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, MISSOES } from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
-import { personagemAtivo, TAMANHO_DO_NOME, type Elenco } from '../dominio/elenco';
+import { nomeDoAtivo, personagemAtivo, TAMANHO_DO_NOME, type Elenco } from '../dominio/elenco';
 import { NIVEL_MAXIMO } from '../dominio/estado';
 import { nivelPermite, resumirLiberados } from '../dominio/requisitos';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { BarraDePersonagens } from './BarraDePersonagens';
 import { Botao } from './Botao';
-import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor } from './Seletor';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
@@ -31,6 +30,8 @@ function acessosDoNivel(estado: Estado): string[] {
   return MISSOES_DE_ACESSO.filter((acesso) => uteis.has(acesso));
 }
 
+type Painel = 'acessos' | 'personagem' | 'excluir';
+
 interface Props {
   elenco: Elenco;
   estado: Estado;
@@ -40,8 +41,8 @@ interface Props {
 export function Cabecalho({ elenco, estado, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
-  const [painel, definirPainel] = useState<'acessos' | 'personagem' | null>(null);
-  const alternarPainel = (qual: 'acessos' | 'personagem') =>
+  const [painel, definirPainel] = useState<Painel | null>(null);
+  const alternarPainel = (qual: Painel) =>
     definirPainel(painel === qual ? null : qual);
   const { personagem, foraDaLista } = estado;
   const acessos = acessosDoNivel(estado);
@@ -59,7 +60,8 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
             ) : null}
             <BarraDePersonagens
               elenco={elenco}
-              editando={painel === 'personagem'}
+              painel={painel === 'acessos' ? null : painel}
+              aoExcluir={() => alternarPainel('excluir')}
               aoEditar={() => alternarPainel('personagem')}
               executar={executar}
             />
@@ -142,13 +144,21 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
               style={[estilos.nome, { color: cores.texto, borderColor: cores.linha }]}
             />
             <Botao titulo="Pronto" aoPressionar={() => definirPainel(null)} />
-            {elenco.personagens.length > 1 ? (
-              <BotaoComConfirmacao
-                titulo="Excluir personagem"
-                confirmacao="Excluir com tudo que ele tem"
-                aoConfirmar={() => executar({ tipo: 'excluirPersonagem' })}
-              />
-            ) : null}
+          </View>
+        </View>
+      ) : null}
+      {painel === 'excluir' ? (
+        <View style={[estilos.painel, { borderColor: cores.linha }]}>
+          <View style={[estilos.conteudo, estilos.acessos]}>
+            <Texto style={estilos.explicacao}>
+              {`Excluir ${nomeDoAtivo(elenco)}? As marcações, os registros e tudo mais dele serão apagados, sem volta.`}
+            </Texto>
+            <Botao titulo="Cancelar" aoPressionar={() => definirPainel(null)} />
+            <Botao
+              titulo="Excluir personagem"
+              destaque
+              aoPressionar={() => executar({ tipo: 'excluirPersonagem' })}
+            />
           </View>
         </View>
       ) : null}
