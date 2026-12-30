@@ -14,11 +14,7 @@ export const MISSOES = {
 };
 export const TODAS_AS_MISSOES: Missao[] = Object.values(MISSOES).flat();
 /** O evento é o único que não volta. */
-export const MISSOES_QUE_VOLTAM: Missao[] = [
-  ...MISSOES.eden,
-  ...MISSOES.limite,
-  ...MISSOES.ilusao,
-];
+export const MISSOES_QUE_VOLTAM: Missao[] = [...MISSOES.eden, ...MISSOES.limite, ...MISSOES.ilusao];
 export const INSTANCIAS = instancias as Instancia[];
 export const LIGA = liga as ItemDaLiga[];
 
@@ -39,7 +35,9 @@ export function itensDaAba(aba: Aba): (Missao | Instancia)[] {
 }
 
 export const MISSOES_DE_ACESSO: string[] = [
-  ...new Set([...INSTANCIAS, ...TODAS_AS_MISSOES].flatMap(({ acesso }) => (acesso ? [acesso] : []))),
+  ...new Set(
+    [...INSTANCIAS, ...TODAS_AS_MISSOES].flatMap(({ acesso }) => (acesso ? [acesso] : [])),
+  ),
 ];
 
 /** Itens da Liga por instância, para não varrer a Liga inteira a cada linha. */

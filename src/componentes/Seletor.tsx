@@ -39,10 +39,7 @@ export function Seletor<T extends string>({
           { minHeight: altura, borderColor: cores.borda, backgroundColor: cores.campo },
         ]}
       >
-        <Texto
-          forte
-          numberOfLines={1}
-        >{`${escolhida?.nome ?? descricao} ▾`}</Texto>
+        <Texto forte numberOfLines={1}>{`${escolhida?.nome ?? descricao} ▾`}</Texto>
       </Pressable>
       <Modal
         visible={aberto}
@@ -50,11 +47,7 @@ export function Seletor<T extends string>({
         animationType="fade"
         onRequestClose={() => definirAberto(false)}
       >
-        <Pressable
-          aria-label="Fechar"
-          style={estilos.cortina}
-          onPress={() => definirAberto(false)}
-        >
+        <Pressable aria-label="Fechar" style={estilos.cortina} onPress={() => definirAberto(false)}>
           <View style={[estilos.lista, { backgroundColor: cores.opaco }]}>
             <ScrollView>
               {opcoes.map((opcao) => (

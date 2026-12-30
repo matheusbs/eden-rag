@@ -102,7 +102,11 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
         </View>
         <View style={telaLarga && estilos.coluna}>
           <Texto>{descreverRetorno(instancia)}</Texto>
-          <Texto tamanho={13} forte={disponivel} style={{ color: disponivel ? cores.acento : cores.suave }}>
+          <Texto
+            tamanho={13}
+            forte={disponivel}
+            style={{ color: disponivel ? cores.acento : cores.suave }}
+          >
             {situacao}
           </Texto>
         </View>
@@ -131,11 +135,14 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
               placeholderTextColor={cores.suave}
               keyboardType="number-pad"
               maxLength={12}
-              style={[estilos.ganho, {
-              color: cores.texto,
-              borderColor: cores.borda,
-              backgroundColor: cores.campo,
-            }]}
+              style={[
+                estilos.ganho,
+                {
+                  color: cores.texto,
+                  borderColor: cores.borda,
+                  backgroundColor: cores.campo,
+                },
+              ]}
             />
           ) : null}
           {foraDaLista ? null : (

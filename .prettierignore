@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+.expo
+package-lock.json
+# Dados gerados a partir do wiki
+src/dados/*.json

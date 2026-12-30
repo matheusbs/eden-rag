@@ -62,7 +62,10 @@ export function prepararParaSalvar({ ativo, personagens }: Elenco): ElencoSalvo 
 
 /** Aceita também o formato antigo, de um personagem só. Nada do que vem salvo é confiável. */
 export function lerElencoSalvo(valor: unknown, agora: number): Elenco {
-  const origem = (typeof valor === 'object' && valor !== null ? valor : {}) as Record<string, unknown>;
+  const origem = (typeof valor === 'object' && valor !== null ? valor : {}) as Record<
+    string,
+    unknown
+  >;
   if (!Array.isArray(origem.personagens)) return criarElenco(lerEstadoSalvo(valor, agora));
 
   const personagens = new Map<string, PersonagemDoElenco>();

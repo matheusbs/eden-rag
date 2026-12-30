@@ -95,12 +95,17 @@ function instanciaPassa(
 }
 
 export function retornoDaInstancia(instancia: Instancia, estado: Estado, agora: number): number {
-  return calcularRetorno(instancia, estado.registros[instancia.id]?.historico.at(-1)?.horario, agora);
+  return calcularRetorno(
+    instancia,
+    estado.registros[instancia.id]?.historico.at(-1)?.horario,
+    agora,
+  );
 }
 
 export function estaDisponivel(instancia: Instancia, estado: Estado, agora: number): boolean {
   return (
-    nivelPermite(instancia, estado.personagem.nivel) && !retornoDaInstancia(instancia, estado, agora)
+    nivelPermite(instancia, estado.personagem.nivel) &&
+    !retornoDaInstancia(instancia, estado, agora)
   );
 }
 

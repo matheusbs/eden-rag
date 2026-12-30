@@ -9,7 +9,14 @@ interface Props extends TextProps {
   titulo?: boolean;
 }
 
-export function Texto({ tamanho = 14, forte = false, suave = false, titulo = false, style, ...resto }: Props) {
+export function Texto({
+  tamanho = 14,
+  forte = false,
+  suave = false,
+  titulo = false,
+  style,
+  ...resto
+}: Props) {
   const cores = useCores();
   return (
     <Text

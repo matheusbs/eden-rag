@@ -45,7 +45,12 @@ describe('somarMissoes', () => {
     ['evento', 35, 3_476_061_853, 338_015, 37],
   ])('com tudo marcado, %s bate com o wiki', (aba, cumpridas, base, classe, moedas) => {
     const tudo = Object.fromEntries(MISSOES[aba].map(({ id }) => [id, 1 as Marcacao]));
-    expect(somarMissoes(MISSOES[aba], tudo, SEM_BONUS)).toEqual({ cumpridas, base, classe, moedas });
+    expect(somarMissoes(MISSOES[aba], tudo, SEM_BONUS)).toEqual({
+      cumpridas,
+      base,
+      classe,
+      moedas,
+    });
   });
 });
 

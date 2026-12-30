@@ -48,7 +48,9 @@ export function PrevisaoDeNivel({
     <View style={estilos.linha}>
       <View style={estilos.resultado}>
         <Texto style={{ color: cores.texto }}>
-          {ganhos.length ? 'Com as marcadas, você fica no ' : 'Marque missões para ver o nível final. Agora: '}
+          {ganhos.length
+            ? 'Com as marcadas, você fica no '
+            : 'Marque missões para ver o nível final. Agora: '}
           <Texto forte style={{ color: cores.ouro }}>
             {chegouAoFim ? `nível ${ULTIMO_NIVEL_DA_TABELA} ou mais` : descrever(somada)}
           </Texto>

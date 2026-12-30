@@ -95,7 +95,8 @@ function NaoQueroFazer({ estado, executar, desenharForaDaLista }: PropsDoRodape)
         <>
           <View style={estilos.item}>
             <Texto suave style={estilos.descricao}>
-              Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h. O + traz de volta.
+              Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h. O + traz de
+              volta.
             </Texto>
             <Botao
               titulo="Adicionar todas"
@@ -129,7 +130,9 @@ function NaoQueroFazer({ estado, executar, desenharForaDaLista }: PropsDoRodape)
                 />
                 {recolhido
                   ? null
-                  : itens.map((item) => <Fragment key={item.id}>{desenharForaDaLista(item)}</Fragment>)}
+                  : itens.map((item) => (
+                      <Fragment key={item.id}>{desenharForaDaLista(item)}</Fragment>
+                    ))}
               </View>
             );
           })}
@@ -193,7 +196,11 @@ function UltimosRegistros({ estado, executar }: { estado: Estado; executar: Exec
               {[formatarDataEHora(horario), detalhe].filter(Boolean).join(' · ')}
             </Texto>
           </View>
-          <Botao titulo="×" descricao={`Apagar registro: ${titulo}`} aoPressionar={() => executar(apagar)} />
+          <Botao
+            titulo="×"
+            descricao={`Apagar registro: ${titulo}`}
+            aoPressionar={() => executar(apagar)}
+          />
         </View>
       ))}
     </View>
@@ -215,8 +222,8 @@ export function RodapeDaLista({ estado, executar, desenharForaDaLista }: PropsDo
       {aba === 'instancias' ? <UltimosRegistros estado={estado} executar={executar} /> : null}
       <View style={estilos.ajuda}>
         <Texto suave>
-          Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. O ✕ do título tira
-          o grupo inteiro.
+          Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. O ✕ do título tira o
+          grupo inteiro.
         </Texto>
         {ajuda.map((paragrafo) => (
           <Texto key={paragrafo} suave>

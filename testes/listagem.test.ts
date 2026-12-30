@@ -6,7 +6,14 @@ import type { Estado } from '../src/dominio/tipos';
 import { AGORA, criarEstado } from './apoio';
 
 const personagem = (nivel: number, mudancas: Partial<Estado['personagem']> = {}) => ({
-  personagem: { nivel, progresso: 0, classe: '', acessos: [], filtro: 'nivel' as const, ...mudancas },
+  personagem: {
+    nivel,
+    progresso: 0,
+    classe: '',
+    acessos: [],
+    filtro: 'nivel' as const,
+    ...mudancas,
+  },
 });
 
 function listar(estado: Partial<Estado> = {}, filtros: Partial<Filtros> = {}) {

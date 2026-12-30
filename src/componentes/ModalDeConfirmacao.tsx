@@ -58,5 +58,11 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   cortina: { backgroundColor: CORTINA },
   caixa: { width: '100%', maxWidth: 420, gap: 12, padding: 20, borderWidth: 1, borderRadius: RAIO },
-  botoes: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8, paddingTop: 4 },
+  botoes: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+    paddingTop: 4,
+  },
 });

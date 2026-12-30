@@ -13,7 +13,13 @@ describe('lerEstadoSalvo', () => {
     const estado = criarEstado({
       aba: 'instancias',
       marcacoes: { '100-filtro-dos-sonhos': 2 },
-      personagem: { nivel: 165, progresso: 42, classe: 'Arcano', acessos: ['Ilusión'], filtro: 'nivel' },
+      personagem: {
+        nivel: 165,
+        progresso: 42,
+        classe: 'Arcano',
+        acessos: ['Ilusión'],
+        filtro: 'nivel',
+      },
       foraDaLista: ['100-pobre-palhaco'],
       gruposRecolhidos: ['n100'],
       registros: {
@@ -40,7 +46,13 @@ describe('lerEstadoSalvo', () => {
     });
     expect(estado.aba).toBe('eden');
     expect(estado.marcacoes).toEqual({ '100-pobre-palhaco': 1 });
-    expect(estado.personagem).toEqual({ nivel: 100, progresso: 0, classe: '', acessos: [], filtro: 'tudo' });
+    expect(estado.personagem).toEqual({
+      nivel: 100,
+      progresso: 0,
+      classe: '',
+      acessos: [],
+      filtro: 'tudo',
+    });
     expect(estado.foraDaLista).toEqual([]);
     expect(estado.gruposRecolhidos).toEqual([]);
   });

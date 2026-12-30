@@ -49,8 +49,7 @@ export function useQuadro() {
       .then((salvo) => {
         // Se outra aba do navegador salvou, esta continua no personagem em que estava.
         const { ativo } = elencoAtual.current;
-        const manterAtivo =
-          podeSalvar.current && salvo.personagens.some(({ id }) => id === ativo);
+        const manterAtivo = podeSalvar.current && salvo.personagens.some(({ id }) => id === ativo);
         const novo = reduzirElenco(manterAtivo ? { ...salvo, ativo } : salvo, {
           tipo: 'tique',
           agora: inicio,

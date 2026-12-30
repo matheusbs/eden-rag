@@ -42,7 +42,9 @@ export function Botao({
       aria-disabled={desativado}
       aria-selected={papel === 'tab' ? !!ligado : undefined}
       aria-pressed={papel === 'button' ? ligado : undefined}
-      accessibilityState={papel === 'button' && ligado !== undefined ? { selected: ligado } : undefined}
+      accessibilityState={
+        papel === 'button' && ligado !== undefined ? { selected: ligado } : undefined
+      }
       disabled={desativado}
       onPress={aoPressionar}
       style={({ pressed }) => [

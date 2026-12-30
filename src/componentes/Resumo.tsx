@@ -117,7 +117,10 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
           style={[estilos.barra, { backgroundColor: cores.linha }]}
         >
           <View
-            style={[estilos.preenchido, { backgroundColor: cores.ouro, width: `${progresso * 100}%` }]}
+            style={[
+              estilos.preenchido,
+              { backgroundColor: cores.ouro, width: `${progresso * 100}%` },
+            ]}
           />
         </View>
         <View style={estilos.situacao}>
@@ -148,5 +151,10 @@ const estilos = StyleSheet.create({
   numeros: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   barra: { height: 4, overflow: 'hidden' },
   preenchido: { height: '100%' },
-  situacao: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 16 },
+  situacao: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    columnGap: 16,
+  },
 });

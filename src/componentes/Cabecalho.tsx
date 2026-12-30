@@ -1,7 +1,13 @@
 import { useContext, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, TODAS_AS_MISSOES } from '../dados/catalogo';
+import {
+  ABAS,
+  itensDaAba,
+  MISSOES_DE_ACESSO,
+  INSTANCIAS,
+  TODAS_AS_MISSOES,
+} from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
 import { nomeDoAtivo, personagemAtivo, TAMANHO_DO_NOME, type Elenco } from '../dominio/elenco';
 import { NIVEL_MAXIMO } from '../dominio/estado';
@@ -47,8 +53,7 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
   const noPainel = useContext(DentroDoPainel);
   const [excluindo, definirExcluindo] = useState(false);
   const [painel, definirPainel] = useState<Painel | null>(null);
-  const alternarPainel = (qual: Painel) =>
-    definirPainel(painel === qual ? null : qual);
+  const alternarPainel = (qual: Painel) => definirPainel(painel === qual ? null : qual);
   const { personagem, foraDaLista } = estado;
   const acessos = acessosDoNivel(estado);
   const feitos = acessos.filter((acesso) => personagem.acessos.includes(acesso)).length;
@@ -57,9 +62,7 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
     const itens = itensDaAba(aba.id).filter((item) => !foraDaLista.includes(item.id));
     return {
       ...aba,
-      liberados: personagem.nivel
-        ? resumirLiberados(itens, personagem.nivel).liberados
-        : undefined,
+      liberados: personagem.nivel ? resumirLiberados(itens, personagem.nivel).liberados : undefined,
     };
   });
   const mudarAba = (aba: Aba) => executar({ tipo: 'mudarAba', aba });
@@ -123,11 +126,14 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
               placeholderTextColor={cores.suave}
               maxLength={TAMANHO_DO_NOME}
               autoCorrect={false}
-              style={[estilos.nome, {
-              color: cores.texto,
-              borderColor: cores.borda,
-              backgroundColor: cores.campo,
-            }]}
+              style={[
+                estilos.nome,
+                {
+                  color: cores.texto,
+                  borderColor: cores.borda,
+                  backgroundColor: cores.campo,
+                },
+              ]}
             />
             <Botao titulo="Pronto" aoPressionar={() => definirPainel(null)} />
           </View>
@@ -200,7 +206,9 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
               <Botao
                 key={id}
                 papel="tab"
-                titulo={telaLarga && liberados !== undefined ? `${nomeCurto} ${liberados}` : nomeCurto}
+                titulo={
+                  telaLarga && liberados !== undefined ? `${nomeCurto} ${liberados}` : nomeCurto
+                }
                 descricao={nome}
                 ligado={estado.aba === id}
                 aoPressionar={() => mudarAba(id)}

@@ -19,12 +19,12 @@ npm ci
 npm run web       # ou: npm run android, npm run ios
 ```
 
-| Comando             | O que faz                                              |
-| ------------------- | ------------------------------------------------------ |
-| `npm run lint`      | Regras de código, sem tolerar avisos                   |
-| `npm run tipos`     | Confere os tipos                                       |
-| `npm test`          | Testes unitários                                       |
-| `npm run build:web` | Gera o site em `dist/`, com a política de segurança    |
+| Comando             | O que faz                                           |
+| ------------------- | --------------------------------------------------- |
+| `npm run lint`      | Regras de código, sem tolerar avisos                |
+| `npm run tipos`     | Confere os tipos                                    |
+| `npm test`          | Testes unitários                                    |
+| `npm run build:web` | Gera o site em `dist/`, com a política de segurança |
 
 ## Organização
 

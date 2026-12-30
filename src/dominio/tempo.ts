@@ -34,7 +34,9 @@ export function calcularRetorno(
   let volta: number;
   if (retorno.tipo === 'fimDeSemana') {
     const primeiroDiaPossivel = ultimoRegistro ? diaDoJogo(ultimoRegistro) + 1 : 0;
-    volta = inicioDoDia(proximoDiaEntre(retorno.dias, Math.max(diaDoJogo(agora), primeiroDiaPossivel)));
+    volta = inicioDoDia(
+      proximoDiaEntre(retorno.dias, Math.max(diaDoJogo(agora), primeiroDiaPossivel)),
+    );
   } else if (!ultimoRegistro) {
     return 0;
   } else {

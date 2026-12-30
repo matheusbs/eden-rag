@@ -45,7 +45,10 @@ export type Acao =
   | { tipo: 'resetarTudo' }
   | { tipo: 'desfazer' };
 
-type ParteReversivel = Pick<Estado, 'marcacoes' | 'foraDaLista' | 'registros' | 'liga' | 'diasDasSemanais'>;
+type ParteReversivel = Pick<
+  Estado,
+  'marcacoes' | 'foraDaLista' | 'registros' | 'liga' | 'diasDasSemanais'
+>;
 
 export interface Quadro {
   estado: Estado;
@@ -58,7 +61,11 @@ const LIMITE_DE_DESFAZER = 50;
 const DIAS_DA_SEMANAL = 7;
 
 export function criarQuadro(estado: Estado): Quadro {
-  return { estado, desfazer: { eden: [], limite: [], ilusao: [], evento: [], instancias: [] }, mensagem: '' };
+  return {
+    estado,
+    desfazer: { eden: [], limite: [], ilusao: [], evento: [], instancias: [] },
+    mensagem: '',
+  };
 }
 
 /** Às 4h zera as diárias e os bônus das abas delas. O evento, as instâncias e o resto ficam. */

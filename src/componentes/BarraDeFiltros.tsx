@@ -82,7 +82,10 @@ const LOCAIS = Object.fromEntries(
     const locais = [...new Set(missoes.flatMap(({ local }) => (local ? [local] : [])))];
     return [
       aba,
-      [{ valor: '', nome: 'Todos os locais' }, ...locais.map((local) => ({ valor: local, nome: local }))],
+      [
+        { valor: '', nome: 'Todos os locais' },
+        ...locais.map((local) => ({ valor: local, nome: local })),
+      ],
     ];
   }),
 ) as Record<AbaDeMissao, Opcao<string>[]>;

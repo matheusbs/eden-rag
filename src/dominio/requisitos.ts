@@ -9,8 +9,7 @@ const idPorNomeDaInstancia = new Map(INSTANCIAS.map(({ nome, id }) => [nome, id]
 export function nivelPermite(item: ComRequisitos, nivelDoPersonagem: number): boolean {
   if (!nivelDoPersonagem) return true;
   return (
-    nivelDoPersonagem >= item.nivel &&
-    (!item.nivelMaximo || nivelDoPersonagem <= item.nivelMaximo)
+    nivelDoPersonagem >= item.nivel && (!item.nivelMaximo || nivelDoPersonagem <= item.nivelMaximo)
   );
 }
 

@@ -57,7 +57,11 @@ function Recompensas({ missao, mostrarPremium }: { missao: Missao; mostrarPremiu
   );
 }
 
-function Experiencia({ missao, marcacao = 1, bonus }: Pick<PropsDaLinhaDeMissao, 'missao' | 'marcacao' | 'bonus'>) {
+function Experiencia({
+  missao,
+  marcacao = 1,
+  bonus,
+}: Pick<PropsDaLinhaDeMissao, 'missao' | 'marcacao' | 'bonus'>) {
   if (!missao.expBase) {
     return (
       <Texto tamanho={13} suave>
@@ -153,7 +157,9 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
               </Texto>
             </View>
             <View style={coluna}>
-              {objetivos?.map((objetivo) => <Texto key={objetivo}>{objetivo}</Texto>)}
+              {objetivos?.map((objetivo) => (
+                <Texto key={objetivo}>{objetivo}</Texto>
+              ))}
               {detalhe ? (
                 <Texto tamanho={13} suave>
                   {detalhe}

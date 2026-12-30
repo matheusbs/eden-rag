@@ -85,7 +85,9 @@ export function preverNivel(
   const total = ganhos.reduce((soma, ganho) => soma + ganho, 0);
   return {
     // Sem missão nenhuma, mostra o que a pessoa informou, sem perda por arredondamento.
-    somada: total ? resumir(receber(inicio, total, classe, Infinity)) : { nivel, porcentagem: progresso },
+    somada: total
+      ? resumir(receber(inicio, total, classe, Infinity))
+      : { nivel, porcentagem: progresso },
     umNivelPorMissao: total
       ? resumir(ganhos.reduce((posicao, ganho) => receber(posicao, ganho, classe, 1), inicio))
       : { nivel, porcentagem: progresso },

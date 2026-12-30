@@ -1,6 +1,12 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, ScrollView,
-  SectionList, StyleSheet, View, type SectionListRenderItem } from 'react-native';
+import {
+  ActivityIndicator,
+  ScrollView,
+  SectionList,
+  StyleSheet,
+  View,
+  type SectionListRenderItem,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ABAS, itensDaAba } from '../dados/catalogo';
@@ -61,7 +67,10 @@ function resumirGrupo({ grupo }: Secao, estado: Estado, agora: number): string {
   if (grupo.aba === 'instancias') {
     const instancias = considerados.filter(ehInstancia);
     const disponiveis = instancias.filter((i) => estaDisponivel(i, estado, agora)).length;
-    const vezes = grupo.itens.reduce((soma, { id }) => soma + (estado.registros[id]?.vezes ?? 0), 0);
+    const vezes = grupo.itens.reduce(
+      (soma, { id }) => soma + (estado.registros[id]?.vezes ?? 0),
+      0,
+    );
     return `${disponiveis} de ${instancias.length} disponíveis · ${formatarNumero(vezes)} registros`;
   }
   const bonus = estado.bonus[grupo.aba];
@@ -132,7 +141,9 @@ export function Quadro() {
 
   const aoMarcar = useCallback(
     (id: string, emIntervalo: boolean) => {
-      const visiveis = situacaoAtual.current.secoes.flatMap(({ data }) => data.map((item) => item.id));
+      const visiveis = situacaoAtual.current.secoes.flatMap(({ data }) =>
+        data.map((item) => item.id),
+      );
       const inicio = ultimaTocada.current ? visiveis.indexOf(ultimaTocada.current) : -1;
       const fim = visiveis.indexOf(id);
       const ids =
@@ -222,7 +233,12 @@ export function Quadro() {
 
   const topo = (
     <>
-      <Cabecalho key={`topo-${chaveDosCampos}`} elenco={elenco} estado={estado} executar={executar} />
+      <Cabecalho
+        key={`topo-${chaveDosCampos}`}
+        elenco={elenco}
+        estado={estado}
+        executar={executar}
+      />
       <Resumo
         key={`resumo-${chaveDosCampos}`}
         estado={estado}
@@ -338,7 +354,9 @@ export function Quadro() {
                 ) : null}
               </View>
             }
-            ListEmptyComponent={<Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>}
+            ListEmptyComponent={
+              <Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>
+            }
             ListFooterComponent={
               <RodapeDaLista
                 estado={estado}
@@ -375,8 +393,20 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 1,
   },
   nomeDaAba: { flex: 1 },
-  indicacao: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 10 },
+  indicacao: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 10,
+  },
   frase: { flex: 1, minWidth: 240 },
-  agencia: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
+  agencia: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 8,
+  },
   vazia: { paddingVertical: 24, textAlign: 'center' },
 });

@@ -54,5 +54,10 @@ export function Secao({ titulo, nota, aberta = true, aoAlternar, children }: Pro
 const estilos = StyleSheet.create({
   secao: { gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderTopWidth: 1 },
   nota: { flexShrink: 1, textAlign: 'right' },
-  cabecalho: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 },
+  cabecalho: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
+    gap: 12,
+  },
 });

@@ -95,9 +95,7 @@ describe('personagens', () => {
   it('mostra o nome, depois a classe e, sem nenhum dos dois, a posição', () => {
     const [vazio] = novo().personagens;
     expect(nomeDeExibicao(vazio, 0)).toBe('Personagem 1');
-    const comClasse = executar(novo(), [
-      { tipo: 'mudarPersonagem', mudanca: { classe: 'Shura' } },
-    ]);
+    const comClasse = executar(novo(), [{ tipo: 'mudarPersonagem', mudanca: { classe: 'Shura' } }]);
     expect(nomeDeExibicao(comClasse.personagens[0], 0)).toBe('Shura');
     const comNome = executar(comClasse, [{ tipo: 'renomearPersonagem', nome: 'x'.repeat(99) }]);
     expect(nomeDeExibicao(comNome.personagens[0], 0)).toBe('x'.repeat(24));
@@ -130,7 +128,13 @@ describe('lerElencoSalvo', () => {
 
   it('descarta ids repetidos e corrige o ativo inexistente', () => {
     const elenco = lerElencoSalvo(
-      { ativo: 'p9', personagens: [{ id: 'p2', nome: 7 }, { id: 'p2', nome: 'b' }] },
+      {
+        ativo: 'p9',
+        personagens: [
+          { id: 'p2', nome: 7 },
+          { id: 'p2', nome: 'b' },
+        ],
+      },
       AGORA,
     );
     expect(elenco).toMatchObject({ ativo: 'p2', personagens: [{ id: 'p2', nome: '' }] });
