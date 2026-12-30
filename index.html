@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadro do Éden</title>
+<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1a12,#f3e9e2);--dim:light-dark(#6d574b,#bba598);--line:light-dark(#e4d9d2,#3d2c24);--wood:light-dark(#5d3520,#3a2115);--stamp:light-dark(#c02a1c,#ff7a68);--tint:light-dark(#fbeeec,#33201b);--gold:#ffd25e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2{font-family:Almendra,Georgia,serif;line-height:1.05;margin:0}
+.in{width:100%;max-width:1080px;margin-inline:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--wood);color:#fff;padding:12px 0 2px;flex:none}
+header h1{font-size:clamp(24px,4vw,34px)}
+.sum{flex:none;background:var(--wood);color:#fff;padding:8px 0 10px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:4px 20px}
+.nums div{display:flex;flex-direction:column}.nums span{font-size:14px;color:#f0ddd0}
+.nums b{font-size:clamp(19px,4.4vw,32px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#moe{color:var(--gold)}
+.bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
+</style>
+<header><div class="in"><h1>Quadro do Éden</h1></div></header>
+<div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div><span>Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
+.ctl button,.ctl select{min-height:40px;font-size:14px;padding:0 11px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:600}
+.ctl button[aria-pressed=true]{background:var(--wood);color:#fff;border-color:var(--wood)}
+.ctl button:disabled{opacity:.45;cursor:default}
+#q{flex:1 1 200px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none}
+
+.bon{padding-top:0;align-items:center}.bon label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}
+.bon select{padding:0 4px 0 8px}.bon select.act,.bon button[aria-pressed=true]{background:var(--tint);border-color:var(--stamp);color:var(--stamp)}.bon option{background:var(--bg);color:var(--ink)}
+#srvn{width:84px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:none}
+</style>
+<main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro, NPC ou local" aria-label="Buscar">
+<button data-f="" aria-pressed="true">Todas</button><button data-f="100" aria-pressed="false">Nv. 100 a 110</button><button data-f="120" aria-pressed="false">Nv. 120 a 140</button>
+<select id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
+<button id="pend" aria-pressed="false">Só pendentes</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
+<div class="ctl in bon" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
+<label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
+<button id="bis" aria-pressed="false" title="Kafra dos Biscoitos: +5% de EXP de classe por 30 minutos">Biscoiteira +5%</button></div>
+
+<style>
+main{flex:1;min-height:0;display:flex;flex-direction:column}#sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
+thead{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 2px var(--wood)}
+@media(max-width:600px){.ctl{flex-wrap:nowrap;overflow-x:auto}.ctl>*{flex:none!important}#q{width:210px}.nums span{font-size:13px}header{padding-top:8px}header h1{font-size:22px}}
+@media(max-height:520px){header{display:none}}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+th{text-align:left;font-size:13px;border-bottom:2px solid var(--wood);padding:0 6px}
+th button{border:0;background:none;padding:0;min-height:44px;font-weight:800;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:5px 6px}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--tint)}
+.ck{width:44px;padding:0;text-align:center;touch-action:none;user-select:none}
+.ck input{appearance:none;width:22px;height:22px;margin:0;border:2px solid var(--dim);border-radius:5px;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.ck input:checked,.ck input:indeterminate{background:var(--stamp);border-color:var(--stamp)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.ck input:indeterminate::after{content:"";width:10px;height:3px;background:var(--bg)}
+.mi{font-weight:800}.mi small,.np small{font-size:13px;font-weight:400;color:var(--dim);white-space:nowrap}
+.mo span{display:block}.xp{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.xp small{font-size:13px;font-weight:400;display:block;white-space:normal;color:var(--dim)}th.xp,td.xp{width:104px}.xp span{white-space:nowrap}th.xp button{width:100%;text-align:right}
+.dbl{min-width:44px;min-height:32px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:13px;font-weight:800}
+.dbl[aria-pressed=true]{background:var(--stamp);border-color:var(--stamp);color:var(--bg)}
+.on{background:var(--tint)}.on .mi,.on .xp{color:var(--stamp)}
+.gt{padding:0 6px 0 0}.gt button{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;width:100%;min-height:40px;padding:4px 0;border:0;background:none;text-align:left;font-weight:800;font-size:15px}
+.gt button::before{content:"";width:8px;height:8px;margin:0 3px 0 6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.gt button[aria-expanded=false]::before{transform:rotate(-45deg)}
+.gt span{font-size:13px;font-weight:400;color:var(--dim)}
+.lv td{border-bottom:3px solid var(--bg)}tbody .lv,tbody .lv:hover{background:var(--wood);color:#fff}.lv .gt button{font-size:18px;min-height:46px}.lv .gt span{color:#f0ddd0}
+.lv .ck input{border-color:#f0ddd0}.lv .ck input:checked,.lv .ck input:indeterminate{background:var(--stamp);border-color:var(--stamp)}.lv :focus-visible{outline-color:var(--gold)}
+@media(max-width:600px){
+thead tr,tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) 104px 52px;align-items:center;border-bottom:1px solid var(--line)}
+td,th{border:0;padding:2px 4px}thead tr{border-bottom:2px solid var(--wood)}thead .mo,thead .lo,thead .np,tbody .lo{display:none}
+tbody tr{padding-block:6px}tbody .ck{grid-row:1/4;align-self:stretch;display:grid;place-items:center}
+.mi{grid-area:1/2}.xp{grid-area:1/3/3/4}.db{grid-area:1/4/3/5}tbody .mo{grid-area:2/2}tbody .np{grid-area:3/2/4/5;color:var(--dim)}
+tbody tr.g{padding-block:0}tbody .g .ck{grid-row:1}.gt{grid-column:2/-1}.np::before{content:attr(data-l) " · "}}
+@media(min-width:601px) and (max-width:900px){.np small{display:block}}
+footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inherit}
+</style>
+<div id="sc" tabindex="-1"><div class="in"><table><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
+<p id="none" hidden>Nenhuma missão com esse filtro.</p>
+<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um nível marca o nível todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p>Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p>Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</footer></div></div>
+</main>
+<script>
+{
+const D=[
+{"faixa": "100", "local": "Caverna de Magma", "npc": "Guarda do Museu", "pos": "yuno_fild03 40, 150", "m": "Filtro dos Sonhos", "nv": 100, "obj": ["Caçar 30 Pesadelo Sombrio"], "b": 160000, "c": 160000, "q": 1},
+{"faixa": "100", "local": "Caverna de Magma", "npc": "Guarda do Museu", "pos": "yuno_fild03 40, 150", "m": "Dragões de Fogo", "nv": 100, "obj": ["Caçar 30 Exterminador", "Caçar 30 Deletério"], "b": 160000, "c": 160000, "q": 2},
+{"faixa": "100", "local": "Caverna de Magma", "npc": "Guarda do Museu", "pos": "yuno_fild03 40, 150", "m": "Estudo Geológico", "nv": 100, "obj": ["Coletar 10 Pedra Pome"], "b": 160000, "c": 160000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Padre Lúcifer", "pos": "glast_01 213, 294", "m": "Pobre Palhaço", "nv": 100, "obj": ["Caçar 30 Carat"], "b": 160000, "c": 160000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Padre Lúcifer", "pos": "glast_01 213, 294", "m": "O MVP mais Forte", "nv": 100, "obj": ["Caçar 30 Arclouse"], "b": 160000, "c": 160000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Padre Lúcifer", "pos": "glast_01 213, 294", "m": "Limpeza de Esgoto", "nv": 100, "obj": ["Caçar 30 Anolian"], "b": 200000, "c": 200000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Padre Lúcifer", "pos": "glast_01 213, 294", "m": "Mão Inimiga", "nv": 100, "obj": ["Caçar 30 Sting"], "b": 200000, "c": 200000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Padre Lúcifer", "pos": "glast_01 213, 294", "m": "Touro Valente", "nv": 100, "obj": ["Caçar 30 Majoruros"], "b": 260000, "c": 260000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Thiago", "pos": "glast_01 67, 193", "m": "Armadura Vazia", "nv": 110, "obj": ["Caçar 30 Raydric"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Thiago", "pos": "glast_01 67, 193", "m": "Ajeite a Postura", "nv": 110, "obj": ["Caçar 30 Khalitzburg"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Thiago", "pos": "glast_01 67, 193", "m": "Viajante sem Rumo", "nv": 110, "obj": ["Caçar 30 Andarilho"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Glastheim", "npc": "Thiago", "pos": "glast_01 67, 193", "m": "Inimigo à Altura", "nv": 110, "obj": ["Caçar 10 Cavaleiro do Abismo"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Menina das Flores", "nv": 100, "obj": ["Caçar 30 Pinguicula"], "b": 160000, "c": 160000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Brilho Fatal", "nv": 100, "obj": ["Caçar 30 Vespa Vagalume"], "b": 200000, "c": 200000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Rei do Novo Mundo", "nv": 100, "obj": ["Caçar 1 Leão de Vinhas"], "b": 260000, "c": 260000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Menina Veneno", "nv": 110, "obj": ["Caçar 30 Pinguicula Sombria"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Marcador de Páginas", "nv": 110, "obj": ["Caçar 30 Nepenthes"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Belos Músculos!", "nv": 110, "obj": ["Caçar 30 Naga"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Conto de Fadas", "nv": 110, "obj": ["Caçar 30 Cornus"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Espinhos Perigosos", "nv": 110, "obj": ["Caçar 20 Larva de Centopéia"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Ash Vacuum", "npc": "Zeca", "pos": "mid_camp 271, 244", "m": "Poder do Chifre", "nv": 110, "obj": ["Coletar 20 Chifre Místico"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Caçador Harim", "pos": "ra_fild08 274, 352", "m": "Vilarejo dos Kobolds", "nv": 100, "obj": ["Caçar 20 Kobold Machado", "Caçar 20 Kobold Martelo", "Caçar 20 Kobold Maça"], "b": 250000, "c": 250000, "q": 2},
+{"faixa": "100", "local": "Império Sacro", "npc": "Caçador Harim", "pos": "ra_fild08 274, 352", "m": "Vila da Colina", "nv": 100, "obj": ["Caçar 30 Vento da Colina"], "b": 150000, "c": 150000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Caçador Sarim", "pos": "ra_fild01 225, 325", "m": "Alcateia no Deserto", "nv": 100, "obj": ["Caçar 30 Lobo do Deserto"], "b": 150000, "c": 150000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Fazendeiro Cheda", "pos": "rachel 247, 120", "m": "Pelos de Cachorro", "nv": 100, "obj": ["Coletar 20 Cabelo Azul"], "b": 100000, "c": 100000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Jardineira", "pos": "veins 183, 91", "m": "Guerra contra as Plantas", "nv": 100, "obj": ["Caçar 30 Muscipular", "Caçar 30 Drosera"], "b": 300000, "c": 300000, "q": 2},
+{"faixa": "100", "local": "Império Sacro", "npc": "Vigia de Veins", "pos": "veins 157, 29", "m": "Mutação Vulcânica", "nv": 100, "obj": ["Caçar 30 Magmaring"], "b": 150000, "c": 150000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Barista", "pos": "rachel 91, 134", "m": "Minhas Bebidas Geladas", "nv": 100, "obj": ["Coletar 20 Coração Glacial"], "b": 100000, "c": 100000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Amigo do Mago", "pos": "ice_dun01 149, 168", "m": "Monstro das Neves", "nv": 100, "obj": ["Caçar 30 Yeti"], "b": 150000, "c": 150000, "q": 1},
+{"faixa": "100", "local": "Império Sacro", "npc": "Amigo do Mago", "pos": "ice_dun01 149, 168", "m": "Cristais são Duros?", "nv": 100, "obj": ["Caçar 10 Gazeti", "Caçar 30 Titã de Gelo"], "b": 300000, "c": 300000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Uma Caixa Viva", "nv": 110, "obj": ["Caçar 30 Mímico Antigo"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Palavras ao Vento", "nv": 110, "obj": ["Caçar 30 Palavra Morta"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Barão do Reino", "nv": 110, "obj": ["Caçar 20 Barão Coruja"], "b": 500000, "c": 500000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Páginas de um Livro", "nv": 110, "obj": ["Coletar 10 Página Sangrenta"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Manuscritos Mágicos", "nv": 110, "obj": ["Coletar 10 Pergaminho Antigo"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "100", "local": "Torre de Thanatos", "npc": "Felícia", "pos": "tha_t01 160, 84", "m": "Aula de Reciclagem", "nv": 110, "obj": ["Coletar 30 Farrapos"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "100", "local": "Juperos", "npc": "Membro Ernesto", "pos": "yuno_fild07 232, 176", "m": "Formigas de Aço", "nv": 110, "obj": ["Caçar 20 Venatu Verde", "Caçar 20 Venatu Laranja"], "b": 300000, "c": 250000, "q": 1},
+{"faixa": "100", "local": "Juperos", "npc": "Membro Ernesto", "pos": "yuno_fild07 232, 176", "m": "Formigas de Ferro", "nv": 110, "obj": ["Caçar 20 Venatu Azul", "Caçar 20 Venatu Vermelho"], "b": 300000, "c": 250000, "q": 1},
+{"faixa": "100", "local": "Juperos", "npc": "Líder Maximus", "pos": "yuno_fild07 228, 172", "m": "Robôs Coloridos", "nv": 110, "obj": ["Caçar 10 Dimik Azul", "Caçar 10 Dimik Laranja"], "b": 300000, "c": 250000, "q": 1},
+{"faixa": "100", "local": "Juperos", "npc": "Líder Maximus", "pos": "yuno_fild07 228, 172", "m": "Robôs Multicoloridos", "nv": 110, "obj": ["Caçar 10 Dimik Verde", "Caçar 10 Dimik Vermelho"], "b": 300000, "c": 250000, "q": 1},
+{"faixa": "120", "local": "Templo de Odin", "npc": "Morband", "pos": "hugel 198, 105", "m": "Menina Gótica", "nv": 120, "obj": ["Caçar 20 Skogul"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Templo de Odin", "npc": "Morband", "pos": "hugel 198, 105", "m": "Purificar o Mal", "nv": 120, "obj": ["Caçar 20 Frus"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Templo de Odin", "npc": "Morband", "pos": "hugel 198, 105", "m": "Seres Gelatinosos", "nv": 120, "obj": ["Caçar 5 Skeggiold Azul", "Caçar 5 Skeggiold Marrom"], "b": 600000, "c": 600000, "q": 2},
+{"faixa": "120", "local": "Lago do Abismo", "npc": "Missão Regional de Hugel", "pos": "", "m": "Dragões do Lago", "nv": 120, "obj": ["Caçar 30 Ferus Verde", "Caçar 30 Ferus Escarlate"], "b": 500000, "c": 500000, "q": 2},
+{"faixa": "120", "local": "Lago do Abismo", "npc": "Missão Regional de Hugel", "pos": "", "m": "Dragões do Subsolo", "nv": 120, "obj": ["Caçar 30 Acidus Azul", "Caçar 30 Acidus Dourado"], "b": 500000, "c": 500000, "q": 2},
+{"faixa": "120", "local": "Lago do Abismo", "npc": "Missão Regional de Hugel", "pos": "", "m": "Dragão do Tesouro", "nv": 120, "obj": ["Caçar 1 Hydrolancer"], "b": 500000, "c": 500000, "q": 1},
+{"faixa": "120", "local": "Torre de Thanatos", "npc": "Talita", "pos": "tha_t01 162, 84", "m": "Punição Angelical", "nv": 120, "obj": ["Caçar 30 Retribuição"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Torre de Thanatos", "npc": "Talita", "pos": "tha_t01 162, 84", "m": "Som Angelical", "nv": 120, "obj": ["Caçar 30 Conforto"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Torre de Thanatos", "npc": "Talita", "pos": "tha_t01 162, 84", "m": "Decanso Angelical", "nv": 120, "obj": ["Caçar 30 Abrigo"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Torre de Thanatos", "npc": "Talita", "pos": "tha_t01 162, 84", "m": "Vigia Angelical", "nv": 120, "obj": ["Caçar 30 Observação"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Alerta Venenoso", "nv": 120, "obj": ["Caçar 30 Centopéia"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Animal Pateta", "nv": 120, "obj": ["Caçar 30 Tatacho"], "b": 600000, "c": 600000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Parece uma Joia", "nv": 130, "obj": ["Caçar 30 Dolomedes"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Um Único Chifre", "nv": 130, "obj": ["Caçar 30 Scaraba Chifre"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "São Dois Chifres", "nv": 130, "obj": ["Caçar 30 Chifres Duplos"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Chifres de Galho", "nv": 130, "obj": ["Caçar 30 Scaraba Galhado"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Chifres de Pinça", "nv": 130, "obj": ["Caçar 30 Scaraba Ancinho"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Animais de Fogo", "nv": 140, "obj": ["Caçar 15 Condor de Fogo", "Caçar 15 Frilldora de Fogo"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Ash Vacuum", "npc": "Teo", "pos": "mid_camp 273, 242", "m": "Criaturas de Fogo", "nv": 140, "obj": ["Caçar 15 Golem de Fogo", "Caçar 15 Areonoso de Fogo"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Ilha Esquecida", "npc": "Rotert", "pos": "nameless_n 243, 237", "m": "Irmãos Zumbis", "nv": 120, "obj": ["Caçar 30 Massacre", "Caçar 30 Zumbi Dilacerado"], "b": 1000000, "c": 600000, "q": 2},
+{"faixa": "120", "local": "Ilha Esquecida", "npc": "Rotert", "pos": "nameless_n 243, 237", "m": "Gritos e mais Gritos", "nv": 120, "obj": ["Caçar 30 Banshee"], "b": 500000, "c": 300000, "q": 1},
+{"faixa": "120", "local": "Ilha Esquecida", "npc": "Rotert", "pos": "nameless_n 243, 237", "m": "Controle dos Mortos", "nv": 120, "obj": ["Caçar 20 Necromante"], "b": 600000, "c": 500000, "q": 1},
+{"faixa": "120", "local": "Santuário de Rachel", "npc": "Noviça Thelma", "pos": "rachel 161, 243", "m": "Limpe a Ala Oeste", "nv": 120, "obj": ["Caçar 20 Isilla", "Caçar 20 Vanberk"], "b": 500000, "c": 500000, "q": 1},
+{"faixa": "120", "local": "Santuário de Rachel", "npc": "Noviça Thelma", "pos": "rachel 161, 243", "m": "Limpe a Ala Leste", "nv": 120, "obj": ["Caçar 30 Hodremlin"], "b": 500000, "c": 500000, "q": 1},
+{"faixa": "120", "local": "Santuário de Rachel", "npc": "Noviça Thelma", "pos": "rachel 161, 243", "m": "Limpe a Ala Sul", "nv": 120, "obj": ["Caçar 20 Agav", "Caçar 20 Echio"], "b": 500000, "c": 500000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Espadachim", "nv": 130, "obj": ["Caçar 30 Egnigem Cenia"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Mercadora", "nv": 130, "obj": ["Caçar 30 Armeyer Dinze"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Gatuna", "nv": 130, "obj": ["Caçar 30 Wickebine Tres"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Arqueiro", "nv": 130, "obj": ["Caçar 30 Kavach Icarus"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Noviço", "nv": 130, "obj": ["Caçar 30 Errende Ebecee"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Mago", "nv": 130, "obj": ["Caçar 30 Laurell Weinder"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Atiradora", "nv": 140, "obj": ["Caçar 2 Cecil Damon"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Arquimaga", "nv": 140, "obj": ["Caçar 2 Kathryne Keyron"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Sacerdotisa", "nv": 140, "obj": ["Caçar 2 Margaretha Sorin"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Lorde", "nv": 140, "obj": ["Caçar 2 Seyren Windsor"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Algoz", "nv": 140, "obj": ["Caçar 2 Eremes Guile"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Biolaboratório", "npc": "Vestígios", "pos": "lighthalzen 328, 202", "m": "Cobaia Ferreiro", "nv": 140, "obj": ["Caçar 2 Howard Alteisen"], "b": 1000000, "c": 1000000, "q": 1},
+{"faixa": "120", "local": "Fenda Dimensional", "npc": "Lartal", "pos": "morocc 228, 104", "m": "Forma de Anjo", "nv": 130, "obj": ["Caçar 30 Sombra da Inveja"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Fenda Dimensional", "npc": "Lartal", "pos": "morocc 228, 104", "m": "Forma de Lama", "nv": 130, "obj": ["Caçar 30 Sombra da Gula"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Fenda Dimensional", "npc": "Lartal", "pos": "morocc 228, 104", "m": "Forma Humana", "nv": 130, "obj": ["Caçar 30 Sombra da Vaidade"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Fenda Dimensional", "npc": "Lartal", "pos": "morocc 228, 104", "m": "Forma Fantasma", "nv": 130, "obj": ["Caçar 30 Sombra da Ira"], "b": 800000, "c": 800000, "q": 1},
+{"faixa": "120", "local": "Outros", "npc": "Mingmin", "pos": "geffen 129, 46", "m": "Demônios dos Sonhos", "nv": 120, "obj": ["Caçar 5 Incubus", "Caçar 5 Succubus"], "b": 400000, "c": 400000, "q": 1},
+{"faixa": "120", "local": "Outros", "npc": "Lulu", "pos": "mora 101, 53", "m": "Carinha Felpudo", "nv": 130, "obj": ["Caçar 20 Plagiador"], "b": 850000, "c": 850000, "q": 1},
+{"faixa": "120", "local": "Outros", "npc": "Lulu", "pos": "mora 101, 53", "m": "Fada Travessa", "nv": 130, "obj": ["Caçar 20 Pequeno Fatum"], "b": 850000, "c": 850000, "q": 1}
+];
+const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('pt-BR'),KEY='eden-missoes-v1';
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const d of D){d.id=d.faixa+'-'+slug(d.m).replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');d.t=slug([d.m,d.local,d.npc,d.pos,...d.obj].join(' '))}
+for(const d of D)d.mon=d.obj.map(o=>o.replace(/^(Caçar|Coletar) (\d+) (.*)$/,(_,v,n,x)=>n+' '+x+(v==='Coletar'?' (item)':''))).join('\n');
+// S: id -> 1 (cumprida) ou 2 (cumprida com EXP em dobro)
+let B={mb:0,mc:0,srv:0,bis:0},bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,pend=false,undo=[],dirty={},ref=null,ready=false,busy=false,timer;
+const clean=o=>Object.fromEntries(D.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
+const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK='eden-bonus-v1';
+const cleanB=o=>({mb:num(o?.mb,200),mc:num(o?.mc,200),srv:num(o?.srv,1000),bis:o?.bis?1:0});
+const pb=()=>100+B.srv+B.mb,pc=()=>100+B.srv+B.mc+(B.bis?5:0),calc=(v,p)=>Math.floor(v*p/100);
+let other=false;
+function showB(){const s=$('srv'),std=[...s.options].some(o=>o.value===String(B.srv));if(!std)other=true;
+  $('mb').value=B.mb;$('mc').value=B.mc;s.value=other?'x':B.srv;$('srvl').hidden=!other;if(document.activeElement!==$('srvn'))$('srvn').value=B.srv;
+  $('bis').setAttribute('aria-pressed',!!B.bis);for(const [i,v] of [['mb',B.mb],['mc',B.mc],['srv',B.srv]])$(i).classList.toggle('act',v>0)}
+try{B=cleanB(JSON.parse(localStorage.getItem(BK)))}catch{}
+try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
+
+$('loc').insertAdjacentHTML('beforeend',[...new Set(D.map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''));
+const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc}${d.pos?` <small>${d.pos}</small>`:''}</td><td class="xp"></td><td class="db"><button class="dbl" id="d-${d.id}" aria-label="EXP em dobro pelo Modo História: ${d.m}">2×</button></td></tr>`;
+// Grupos: um por nível (n100, n110...)
+const FK='eden-recolhidos-v1',G=[];let F=new Set;try{F=new Set(JSON.parse(localStorage.getItem(FK)))}catch{}
+for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
+  const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,name:'Nível '+d.nv,d:[]});g.d.push(d)}
+$('list').innerHTML=G.map(g=>`<tr class="g lv" data-g="${g.id}"><td class="ck"><input type="checkbox" id="g-${g.id}" aria-label="Marcar ${g.name}"></td><td class="gt" colspan="6"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(row).join('')).join('');
+const heads=Object.fromEntries([...document.querySelectorAll('tr.g')].map(e=>[e.dataset.g,e])),match={};
+const folds=()=>{try{localStorage.setItem(FK,JSON.stringify([...F]))}catch{}draw()};
+const rows=Object.fromEntries([...document.querySelectorAll('tr[data-m]')].map(e=>[e.dataset.m,e]));
+const seen=()=>[...$('list').rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
+const box=(i,on,all)=>{i.checked=all>0&&on===all;i.indeterminate=on>0&&on<all;i.disabled=!all};
+
+function draw(){
+  let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
+  for(const d of D){const s=S[d.id]||0,e=rows[d.id],k=s||1;
+    const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
+    if(s){b+=eb;c+=ec;q+=d.q;n++}
+    e.classList.toggle('on',!!s);e.querySelector('input').checked=!!s;
+    e.querySelector('.dbl').setAttribute('aria-pressed',s===2);
+    e.querySelector('.xp').innerHTML=nf(eb)+'<small>'+(eb===ec?'':'<span>classe '+nf(ec)+'</span> ')+'<span>'+d.q+(d.q>1?' moedas':' moeda')+'</span></small>';
+    if(!drag){match[d.id]=!((f&&d.faixa!==f)||(l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
+    if(match[d.id]){shown++;if(s)on++}}
+  box($('vis'),on,shown);
+  for(const g of G){const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
+    box(e.querySelector('input'),m.filter(d=>S[d.id]).length,m.length);
+    if(!drag)e.hidden=!m.length;
+    e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
+    e.querySelector('span').textContent=`${k} de ${g.d.length} · ${nf(g.d.reduce((t,d)=>t+calc(d.b*(S[d.id]||0),PB),0))} de EXP base`}
+  $('fold').textContent=G.some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
+  $('lb').textContent='EXP base'+(PB>100?' (+'+(PB-100)+'%)':'');$('lc').textContent='EXP classe'+(PC>100?' (+'+(PC-100)+'%)':'');$('xb').textContent=nf(b);$('xc').textContent=nf(c);$('moe').textContent=nf(q);
+  $('fill').style.width=n/D.length*100+'%';$('prog').textContent=`${n} de ${D.length} missões cumpridas · ${shown} na lista`;
+  $('none').hidden=!!shown;$('undo').disabled=!undo.length;$('clr').disabled=!n;
+}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function put(ch){for(const k in ch){if(ch[k])S[k]=ch[k];else delete S[k];dirty[k]=ch[k]}local();draw();clearTimeout(timer);timer=setTimeout(save,500)}
+function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;undo.push(old);if(undo.length>50)undo.shift();put(ch)}
+async function save(){
+  if(!ref||!ready||busy||!(bd||Object.keys(dirty).length))return;
+  busy=true;const sent=dirty,sb=bd;dirty={};bd=false;
+  try{await ref.set({feitas:{...S},bonus:{...B}});$('msg').textContent='Marcações salvas na sua conta.'}
+  catch{dirty={...sent,...dirty};bd=bd||sb;$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
+  busy=false;if(bd||Object.keys(dirty).length)save();
+}
+const setTo=(ids,v)=>Object.fromEntries(ids.filter(k=>!!S[k]!==v).map(k=>[k,v?1:0]));
+const apply=ch=>{if(Object.keys(ch).length)change(ch)};
+function pick(k,shift){const v=!S[k],ids=seen(),a=ids.indexOf(anchor),z=ids.indexOf(k);
+  apply(setTo(shift&&a>=0?ids.slice(Math.min(a,z),Math.max(a,z)+1):[k],v));anchor=k}
+// Arrastar pela coluna das caixas marca (ou desmarca) todas as linhas do caminho
+$('list').addEventListener('pointerdown',e=>{const c=e.target.closest('.ck');if(!c||!c.parentNode.dataset.m||e.button||e.shiftKey)return;
+  const k=c.parentNode.dataset.m,ids=seen();drag={ids,a:ids.indexOf(k),z:-1,v:!S[k],was:{...S},pid:e.pointerId};paint(drag.a)});
+function paint(z){if(z<0||z===drag.z)return;drag.z=z;const lo=Math.min(drag.a,z),hi=Math.max(drag.a,z);
+  S={...drag.was};drag.ids.forEach((k,i)=>{if(i>=lo&&i<=hi){if(!drag.v)delete S[k];else S[k]=S[k]||1}});draw()}
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;
+  const r=document.elementFromPoint(document.body.clientWidth/2,e.clientY)?.closest('tbody tr');if(r)paint(drag.ids.indexOf(r.dataset.m));
+  const b=$('sc').getBoundingClientRect();if(e.clientY>b.bottom-40)$('sc').scrollTop+=14;else if(e.clientY<b.top+70)$('sc').scrollTop-=14});
+function drop(ok){if(!drag)return;const g=drag,now=S;S={...g.was};drag=null;
+  const ch={};if(ok)for(const k of g.ids)if((now[k]||0)!==(S[k]||0))ch[k]=now[k]||0;
+  if(ok)anchor=g.ids[g.a];if(Object.keys(ch).length)change(ch);else draw()}
+addEventListener('pointerup',()=>drop(true));addEventListener('pointercancel',()=>drop(false));
+let px=0,py=0;$('list').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY;if(e.shiftKey)e.preventDefault()});
+$('list').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;const k=r.dataset.m;
+  if(r.dataset.g){const id=r.dataset.g,g=G.find(g=>g.id===id);
+    if(e.target.closest('.ck')){const ids=g.d.map(d=>d.id).filter(x=>match[x]);if(ids.length)apply(setTo(ids,!ids.every(x=>S[x])));setTimeout(draw)}
+    else if(!$('q').value.trim()){F.has(id)?F.delete(id):F.add(id);folds()}
+    return}
+  if(e.target.closest('.dbl')){change({[k]:S[k]===2?1:2});return}
+  if(e.target.closest('.ck')){
+    if(!e.detail){if(e.target.matches('input'))setTimeout(()=>pick(k,e.shiftKey));return}
+    e.preventDefault();if(e.shiftKey)pick(k,true);setTimeout(draw);return}
+  if(!e.shiftKey&&Math.hypot(e.clientX-px,e.clientY-py)>6)return;pick(k,e.shiftKey)});
+$('fold').onclick=()=>{if(G.some(g=>!F.has(g.id)))G.forEach(g=>F.add(g.id));else F.clear();folds()};
+$('vis').onclick=()=>{const ids=D.map(d=>d.id).filter(x=>match[x]),full=ids.every(k=>S[k]);apply(setTo(ids,!full));setTimeout(draw)};
+$('loc').onchange=()=>draw();
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;dir=sort===s?-dir:s==='b'?-1:1;sort=s;
+  document.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');
+  const v=d=>s==='mon'?d.mon.replace(/^\d+ /,''):d[s];
+  const cmp=(x,y)=>dir*(s==='b'?x.b-y.b:v(x).localeCompare(v(y),'pt-BR'));
+  for(const g of G)heads[g.id].after(...[...g.d].sort(cmp).map(d=>rows[d.id]))});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('pend').onclick=()=>{pend=!pend;$('pend').setAttribute('aria-pressed',pend);draw()};
+$('q').oninput=draw;
+function setB(o){B=cleanB({...B,...o});bd=true;try{localStorage.setItem(BK,JSON.stringify(B))}catch{}draw();clearTimeout(timer);timer=setTimeout(save,500)}
+$('mb').onchange=e=>setB({mb:e.target.value});$('mc').onchange=e=>setB({mc:e.target.value});$('bis').onclick=()=>setB({bis:!B.bis});
+$('srv').onchange=e=>{other=e.target.value==='x';if(other){draw();$('srvn').select()}else setB({srv:e.target.value})};
+$('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
+$('undo').onclick=()=>{const o=undo.pop();if(o)put(o)};
+$('clr').onclick=()=>{change(Object.fromEntries(Object.keys(S).map(k=>[k,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
+draw();
+(async()=>{
+  try{
+    const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    const id=user&&await user.id();
+    if(!db||!id){$('msg').textContent='Marcações salvas só neste navegador.';return}
+    ref=db.doc('data/users/'+id+'/progresso');
+    ref.onSnapshot(s=>{
+      if(s.metadata?.fromCache||busy||drag)return;
+      if(s.exists){if(!bd&&s.data().bonus){B=cleanB(s.data().bonus);try{localStorage.setItem(BK,JSON.stringify(B))}catch{}}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
+      if(!ready){ready=true;$('msg').textContent='Marcações salvas na sua conta.';save()}
+    },()=>{$('msg').textContent='Marcações salvas só neste navegador.'});
+  }catch{$('msg').textContent='Marcações salvas só neste navegador.'}
+})();
+}
+</script></body></html>
