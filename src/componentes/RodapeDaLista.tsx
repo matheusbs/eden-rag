@@ -55,7 +55,8 @@ const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {
 
 function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executar }) {
   const cores = useCores();
-  const [aberta, definirAberta] = useState(false);
+  // Começa aberta para a pessoa ver para onde foi o que ela tirou da lista.
+  const [aberta, definirAberta] = useState(true);
   const grupos = GRUPOS[estado.aba]
     .map(({ id, nome, itens }) => ({
       id,

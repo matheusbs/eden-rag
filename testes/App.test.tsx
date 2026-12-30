@@ -96,7 +96,7 @@ it('tira uma missão da lista e adiciona de volta', async () => {
   await abrir();
   await tocar('button', 'Não quero fazer: Filtro dos Sonhos');
   expect(screen.getByText(/116 na lista$/)).toBeTruthy();
-  await tocar('button', /Não quero fazer \(1\)/);
+  expect(screen.getByText(/Não quero fazer \(1\)/)).toBeTruthy();
   await tocar('button', 'Adicionar de volta: Filtro dos Sonhos');
   expect(screen.getByText(/117 na lista$/)).toBeTruthy();
 });
@@ -216,7 +216,7 @@ it('tira um grupo inteiro, mesmo com itens filtrados, e adiciona de volta', asyn
   await fireEvent.changeText(screen.getByLabelText('Buscar'), '');
   expect(await screen.findByText(/97 na lista$/)).toBeTruthy();
   expect(screen.queryByRole('checkbox', { name: 'Marcar Nível 100' })).toBeNull();
-  await tocar('button', /Não quero fazer \(20\)/);
+  expect(screen.getByText(/Não quero fazer \(20\)/)).toBeTruthy();
   await tocar('button', 'Adicionar o grupo de volta: Nível 100');
   expect(await screen.findByText(/117 na lista$/)).toBeTruthy();
 });
