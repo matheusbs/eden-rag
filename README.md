@@ -18,6 +18,8 @@ Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 1
 
 ## Como funciona
 
+Às 4h (horário de Brasília) as marcações e os bônus do Grupo do Éden e do Além do Limite zeram sozinhos. Continuam salvos: o personagem, o Evento de Evolução, os registros de instâncias e da Liga, e a missão semanal, que zera após 7 dias.
+
 Tudo está em `index.html`, sem dependências nem build: basta abrir o arquivo no navegador. As marcações ficam salvas no próprio navegador (`localStorage`) e não passam de um aparelho para outro.
 
 ## Fonte dos dados
