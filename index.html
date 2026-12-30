@@ -16,8 +16,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--wood);color:#fff;padding:12px 0 2px;flex:none}
-header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px;order:1}#perf{order:2;min-height:40px;padding:0 12px;border:1px dashed #ffffff88;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}@media(max-width:1000px){nav{order:3;width:100%}}
-nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav i{font-style:normal}nav small{font-weight:400;font-size:13px}@media(max-width:860px){nav{width:100%;overflow-x:auto}}@media(max-width:600px){nav{width:100%}nav button{flex:1 0 auto;white-space:nowrap;padding:0 8px}nav small,nav i{display:none}}nav :focus-visible{outline-color:var(--gold)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px;order:1}#per{order:2;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}#per label{display:flex;align-items:center;gap:6px}#per input,#per select,#per button{min-height:40px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff14;color:#fff;font-size:16px;padding:0 8px}#per input{width:62px;text-align:center;font-weight:800;appearance:textfield}#per input::-webkit-inner-spin-button{display:none}#per input::placeholder{color:#f0ddd0}#per select{width:150px;font-size:14px}#per option{background:var(--bg);color:var(--ink)}#per button{font-size:14px;font-weight:600;white-space:nowrap}#per :focus-visible{outline-color:var(--gold)}#per.novo input{border-color:var(--gold);border-width:2px}
+#acp{flex:none;background:var(--bg);border-bottom:1px solid var(--line);max-height:34vh;overflow:auto;padding-block:12px}#acp p{margin:0 0 8px;font-size:14px;color:var(--dim)}
+nav small{margin-left:3px}
+nav{order:3;width:100%;overflow-x:auto}
+nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav i{font-style:normal}nav small{font-weight:400;font-size:13px}@media(max-width:860px){nav{width:100%;overflow-x:auto}}@media(max-width:600px){nav{width:100%}nav button{flex:1 0 auto;white-space:nowrap;padding:0 8px}nav small,nav i{display:none}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#per{width:100%;order:0;gap:5px}#per label span{display:none}#per input{width:54px}#per select{flex:1;width:auto;padding:0 2px 0 6px}#per button{padding:0 7px;font-size:13px}}nav :focus-visible{outline-color:var(--gold)}
 header h1{font-size:clamp(24px,4vw,34px)}
 .sum{flex:none;background:var(--wood);color:#fff;padding:8px 0 10px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:4px 20px}
@@ -27,7 +30,7 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
 </style>
-<header><div class="in"><h1>Quadro do Éden</h1><button id="perf">Informar personagem</button><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al" aria-label="Além do Limite"><i>Além do </i>Limite</button><button data-tab="in">Instâncias</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
+<header><div class="in"><h1>Quadro do Éden</h1><div id="per" role="group" aria-label="Seu personagem"><label><span>Nível</span><input id="pn" aria-label="Nível de base" type="number" min="1" max="275" inputmode="numeric" placeholder="Nv." autocomplete="off"></label><button id="up" title="Subi de nível" aria-label="Subir um nível">+1</button><select id="pc" aria-label="Linha da classe"><option value="">Classe</option></select><button id="acb" aria-expanded="false" aria-controls="acp">Acessos</button></div><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden <small data-n="eden"></small></button><button data-tab="al" aria-label="Além do Limite"><i>Além do </i>Limite <small data-n="al"></small></button><button data-tab="in">Instâncias <small data-n="in"></small></button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small> <small data-n="ev"></small></button></nav></div></header>
 <div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div id="tm"><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
@@ -40,6 +43,7 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bon select{padding:0 4px 0 8px}.bon select.act,.bon button[aria-pressed=true],#auto[aria-pressed=true]{background:var(--tint);border-color:var(--stamp);color:var(--stamp)}.bon option{background:var(--bg);color:var(--ink)}
 #srvn{width:84px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:none}
 </style>
+<div id="acp" hidden><div class="in"><p>Missões de acesso que você já fez. Aparecem só as que o seu nível permite.</p><div class="lgs" id="acs"></div></div></div>
 <main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro ou item" aria-label="Buscar">
 <button class="oe" data-f="" aria-pressed="true">Todas</button><button class="oe" data-f="100" aria-pressed="false">Nv. 100 a 110</button><button class="oe" data-f="120" aria-pressed="false">Nv. 120 a 140</button><button class="oe" data-f="130" aria-pressed="false">Nv. 130 a 190</button>
 <select class="oe oa" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
@@ -50,23 +54,14 @@ header h1{font-size:clamp(24px,4vw,34px)}
 <label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
 <button id="bis" aria-pressed="false" title="Kafra dos Biscoitos: +5% de EXP de classe por 30 minutos">Biscoiteira +5%</button></div>
 
-<dialog id="dlg" aria-labelledby="dt"><form id="pf"><h2 id="dt">Seu personagem</h2><p>O quadro mostra o que dá para fazer no seu nível. Você pode mudar isso quando quiser.</p>
-<div class="two"><label>Nível de base<input id="pn" type="number" min="1" max="275" inputmode="numeric" required></label><label>Linha da classe<select id="pc"><option value="">Escolher depois</option></select></label></div>
-<ul id="res" aria-live="polite"></ul>
-<details><summary>Missões de acesso que você já fez <span id="nac"></span></summary><p>Algumas instâncias e missões do Éden exigem uma missão antes. Aparecem aqui as do seu nível.</p><div class="lgs" id="acs"></div></details>
-<div class="bt"><button type="button" id="skip">Agora não</button><button id="okp">Salvar</button></div></form></dialog>
 <style>
-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:12px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1b1310b3}
-dialog p{margin:6px 0 14px;font-size:14px;color:var(--dim)}.two{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px}.two label{font-size:14px;font-weight:600}.two input,.two select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
-#res{list-style:none;margin:16px 0;padding:0;border-top:2px solid var(--wood)}#res li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}#res b{font-weight:800}
-dialog summary{cursor:pointer;min-height:40px;padding:8px 0;font-weight:600;font-size:14px}.bt{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.bt button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600}#okp{background:var(--wood);color:#fff;border-color:var(--wood)}
 #ind{margin:0;padding:10px 0;font-size:14px}.off .mi,.off .xp,.off .mo,.off .pz,.off .re{opacity:.55}
 .ac{display:block;border:0;background:none;padding:2px 0;font-size:13px;text-align:left;color:var(--dim);text-decoration:underline dotted;min-height:24px}.ac[aria-pressed=true]{color:var(--ink);text-decoration:none}.ac[aria-pressed=true]::before{content:"✓ "}
 .lgs button:disabled{opacity:.5;cursor:default}
 main{flex:1;min-height:0;display:flex;flex-direction:column}#sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
 thead{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 2px var(--wood)}
 @media(max-width:600px){.ctl{flex-wrap:nowrap;overflow-x:auto}.ctl>*{flex:none!important}#q{width:210px}.nums span{font-size:13px}header{padding-top:8px}header h1{font-size:22px}}
-@media(max-height:520px){header{display:none}}
+@media(max-height:560px){header{padding-top:6px}.sum{padding-block:4px 6px}.nums div{flex-direction:row;align-items:baseline;gap:8px}.nums b{font-size:20px}.bar{margin-top:4px;height:5px}}
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
 th{text-align:left;font-size:13px;border-bottom:2px solid var(--wood);padding:0 6px}
 th button{border:0;background:none;padding:0;min-height:44px;font-weight:800;white-space:nowrap}
@@ -537,7 +532,7 @@ for(const d of AL){let g=G.find(g=>g.id===d.g);if(!g)G.push(g={id:d.g,aba:'al',n
 for(const d of EV){let g=G.find(g=>g.id===d.gid);if(!g)G.push(g={id:d.gid,aba:'ev',name:d.gn,d:[]});g.d.push(d)}
 // Personagem: nível, linha da classe, missões de acesso feitas e filtro
 const CL={'Arcano':['Báculo de Apoio Místico','Báculo de Apoio Mágico','Arcano'],'Arcebispo':['Cajado de Apoio Exorcista','Maça de Apoio Divino','Divino'],'Bioquímico':['Clava de Apoio Químico','Espada de Apoio Botânico','Químico'],'Cavaleiro Rúnico':['Espada de Apoio Crítico','Lança de Apoio Draconiano','Rúnico'],'Ceifador de Almas':['Bastão de Apoio Ceifeiro','Bastão de Apoio Necromante','Xamânico'],'Feiticeiro':['Livro de Apoio Mágico','Cetro de Apoio Elemental','Mágico'],'Guardião Real':['Lança de Apoio Hoplita','Espada de Apoio Divino','Real'],'Insurgente':['Revólver de Apoio','Gatling de Apoio','Rebelde'],'Invocador (Doram)':['Cauda de Gato de Apoio Florestal','Cauda de Gato de Apoio Animal','Doram'],'Kagerou':['Huuma de Apoio Ninpou','Huuma de Apoio Togatana','Ninja'],'Mecânico':['Machado de Apoio Corporal','Maça de Apoio Mecânico','Mecânico'],'Mestre Estelar':['Grimório de Apoio Lunar','Grimório de Apoio Solar','Estelar'],'Musa':['Chicote de Apoio Temporal','Chicote de Apoio Musical','Musical'],'Oboro':['Huuma de Apoio Ninpou','Huuma de Apoio Togatana','Ninja'],'Renegado':['Arco de Apoio Triplo','Adaga de Apoio Versátil','Sinistro'],'Sentinela':['Arco de Apoio de Elite','Arco de Apoio Certeiro','Certeiro'],'Shura':['Soqueira de Apoio Espiritual','Punho de Apoio Corporal','Corporal'],'Sicário':['Katar de Apoio Crítico','Katar de Apoio Corporal','Mortal'],'Superaprendiz':['Varinha de Apoio','Espadim de Apoio','Aprendiz'],'Trovador':['Violino de Apoio Temporal','Violino de Apoio Musical','Musical']};
-const PK='eden-perfil-v1',PV='eden-perfil-visto-v1',need=d=>d.req&&!/^\d/.test(d.req)?d.req:'',ACS=[...new Set([...IN,...D].map(need).filter(Boolean))];
+const PK='eden-perfil-v1',need=d=>d.req&&!/^\d/.test(d.req)?d.req:'',ACS=[...new Set([...IN,...D].map(need).filter(Boolean))];
 const cleanP=o=>({nv:Math.min(275,Math.max(0,Math.floor(+o?.nv)||0)),cl:CL[o?.cl]?o.cl:'',ac:ACS.filter(a=>o?.ac?.includes?.(a)),fit:['n','a'].includes(o?.fit)?o.fit:''});
 let P=cleanP();try{P=cleanP(JSON.parse(localStorage.getItem(PK)))}catch{}
 const lvOK=(d,n=P.nv)=>!n||(n>=d.nv&&(!d.max||n<=d.max));
@@ -601,11 +596,12 @@ function drawIn(){
   $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
   log.sort((a,b)=>b.t-a.t);
   $('log').innerHTML=log.slice(0,30).map(a=>a.l?`<li><span>${PL[a.l.p]}: ${a.l.m}<small>${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${coin(a.l.q)}${a.l.x?' · '+nf(a.l.x)+' EXP':''}</small></span><button data-dl="${a.l.id}" data-t="${a.t}" aria-label="Apagar ${a.l.m}">×</button></li>`:`<li><span>${a.d.m}<small>${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.g?' · '+nf(a.g)+' '+a.d.pr:''}</small></span><button data-del="${a.d.id}" data-t="${a.t}" aria-label="Apagar registro de ${a.d.m}">×</button></li>`).join('')||'<li>Nenhum registro ainda.</li>'}
-const TN={eden:'Grupo do Éden',al:'Além do Limite',in:'Instâncias',ev:'Evento de Evolução'};
 function openAt(d,n){const ok=d.filter(x=>lvOK(x,n)).length,nx=Math.min(...d.filter(x=>x.nv>n).map(x=>x.nv));return {ok,nx:nx<999?nx:0,more:d.filter(x=>x.nv===nx).length}}
 function showP(){
-  $('perf').textContent=P.nv?'Nv. '+P.nv+(P.cl?' · '+P.cl:''):'Informar personagem';$('fit').hidden=!P.nv;$('fit').value=P.fit==='a'&&tab!=='in'&&tab!=='eden'?'n':P.fit;
-  if(!P.nv){$('ind').textContent='Toque em “Informar personagem” para ver só o conteúdo do seu nível.';return}
+  if(document.activeElement!==$('pn'))$('pn').value=P.nv||'';$('pc').value=P.cl;$('per').classList.toggle('novo',!P.nv);$('up').hidden=!P.nv;drawA();
+  for(const k in TB){const d=TB[k].d.filter(quer),e=document.querySelector(`[data-n=${k}]`);e.textContent=P.nv?openAt(d,P.nv).ok:'';e.title=P.nv?'Liberadas no seu nível':''}
+  $('fit').hidden=!P.nv;$('fit').value=P.fit==='a'&&tab!=='in'&&tab!=='eden'?'n':P.fit;
+  if(!P.nv){$('ind').textContent='Informe o nível e a classe no topo para ver só o que dá para fazer com o seu personagem.';return}
   const d=mine().filter(quer),o=openAt(d,P.nv),un=tab==='in'?'instâncias':'missões';let x=o.ok?`${o.ok} de ${d.length} ${un} no seu nível.`:`Nada liberado no nível ${P.nv} ainda.`;
   if(o.nx)x+=` No nível ${o.nx} ${o.more>1?'abrem '+(o.ok?'mais ':'')+o.more:'abre '+(o.ok?'mais ':'')+'1'}.`;
   if(tab==='in'){const k=d.filter(i=>lvOK(i)&&!back(i)),c=i=>hunts(i.id).filter(l=>!did(l)&&P.nv>=l.lv).reduce((a,l)=>Math.max(a,l.q),0),b=k.filter(acOK).sort((a,b)=>c(b)-c(a)||b.nv-a.nv)[0],f=k.filter(i=>!acOK(i)).length;
@@ -619,17 +615,17 @@ function drawN(){const l=mine().filter(d=>!quer(d));$('fora').hidden=!l.length;$
   $('flist').innerHTML=l.map(d=>`<li><span>${NM(d)}<small>Nv. ${d.nv}${d.local?' · '+d.local:''}${d.b?' · '+nf(d.b)+' EXP base':''}${d.pr&&tab==='in'?' · '+d.pr:''}${S[d.id]?' · já marcada como feita':''}</small></span><button data-vx="${d.id}" aria-label="Adicionar de volta: ${NM(d)}">Adicionar</button></li>`).join('')}
 $('vall').onclick=()=>{setN(()=>mine().forEach(d=>NO.delete(d.id)));$('msg').textContent='Tudo voltou para a lista.'};
 function keepP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch{}bd.add('perfil');draw();clearTimeout(timer);timer=setTimeout(save,500)}
-let dac=[];
-function prev(){const n=Math.min(275,+$('pn').value||0);
-  $('res').innerHTML=Object.keys(TN).map(k=>{const d=TB[k].d.filter(quer),o=openAt(d,n);return `<li><span>${TN[k]}</span><b>${!n?'–':o.ok?o.ok+' de '+d.length:'A partir do nível '+o.nx}</b></li>`}).join('');
-  const v=[...IN,...D].filter(d=>need(d)&&(!n||lvOK(d,n))).map(need),s=new Set(v);
-  $('acs').innerHTML=ACS.filter(a=>s.has(a)).map(a=>`<button type="button" data-pa="${a}" aria-pressed="${dac.includes(a)}">${a}</button>`).join('')||'<p>Nenhuma no seu nível.</p>';$('nac').textContent=`(${ACS.filter(a=>s.has(a)&&dac.includes(a)).length} de ${s.size})`}
-function openP(){dac=[...P.ac];$('pn').value=P.nv||'';$('pc').value=P.cl;prev();if(!$('dlg').open)$('dlg').showModal()}
+function drawA(){const s=new Set([...IN,...D].filter(d=>need(d)&&quer(d)&&lvOK(d)).map(need)),l=ACS.filter(a=>s.has(a));
+  $('acb').textContent=`Acessos ${l.filter(a=>P.ac.includes(a)).length}/${l.length}`;
+  $('acs').innerHTML=l.map(a=>`<button data-pa="${a}" aria-pressed="${P.ac.includes(a)}">${a}</button>`).join('')||'<p>Nenhuma no seu nível.</p>'}
 $('pc').insertAdjacentHTML('beforeend',Object.keys(CL).map(c=>`<option>${c}</option>`).join(''));
-const seenP=()=>{try{localStorage.setItem(PV,'1')}catch{}};
-$('perf').onclick=openP;$('pn').oninput=prev;$('skip').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',seenP);
-$('acs').onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;dac=dac.includes(a)?dac.filter(x=>x!==a):[...dac,a];prev();$('acs').querySelector(`[data-pa="${a}"]`)?.focus()};
-$('pf').onsubmit=e=>{e.preventDefault();const first=!P.nv;P=cleanP({nv:$('pn').value,cl:$('pc').value,ac:dac,fit:first?'n':P.fit});$('dlg').close();keepP()};
+let tn;const setNv=v=>{clearTimeout(tn);const n=cleanP({nv:v}).nv;if(n===P.nv)return;if(!P.nv&&n)P.fit='n';P.nv=n;keepP()};
+$('pn').oninput=()=>{clearTimeout(tn);tn=setTimeout(()=>setNv($('pn').value),500)};$('pn').onchange=()=>setNv($('pn').value);$('pn').onblur=()=>showP();
+$('pn').onkeydown=e=>{if(e.key==='Enter')$('pn').blur()};
+$('up').onclick=()=>setNv(P.nv+1);
+$('pc').onchange=e=>{P.cl=cleanP({cl:e.target.value}).cl;keepP()};
+$('acb').onclick=()=>{const h=$('acp').hidden=!$('acp').hidden;$('acb').setAttribute('aria-expanded',!h)};
+$('acs').onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;P.ac=P.ac.includes(a)?P.ac.filter(x=>x!==a):[...P.ac,a];keepP();$('acs').querySelector(`[data-pa="${a}"]`)?.focus()};
 $('fit').onchange=e=>{P.fit=e.target.value;keepP()};
 function keepR(){try{localStorage.setItem(RK,JSON.stringify(R));localStorage.setItem(LK,JSON.stringify(LG))}catch{}bd.add('inst');draw();clearTimeout(timer);timer=setTimeout(save,500)}
 const pushU=()=>{undos.in.push(snap());if(undos.in.length>50)undos.in.shift()};
@@ -762,7 +758,6 @@ $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
 $('undo').onclick=()=>{if(tab==='in'){const s=undos.in.pop();if(s){const o=JSON.parse(s);R=o.R;LG=o.LG;NO=new Set(o.fora);keepN();keepR();$('msg').textContent='Alteração desfeita.'}return}const o=undos[tab].pop();if(o?.fora){NO=new Set(o.fora);keepN()}else if(o)put(o)};
 $('clr').onclick=()=>{if(tab==='in'){pushU();R={};LG={};keepR();$('msg').textContent='Registros apagados. Use Desfazer para voltar.';return}change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
 virada();draw();
-let visto=false;try{visto=!!localStorage.getItem(PV)}catch{}if(!P.nv&&!visto)openP();
 (async()=>{
   try{
     const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
@@ -776,7 +771,7 @@ let visto=false;try{visto=!!localStorage.getItem(PV)}catch{}if(!P.nv&&!visto)ope
         // Só troca pelo que está na conta a parte que não foi mudada aqui e ainda não foi salva
         if(!bd.has('bonus')){if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);B=BS[tab];keepB()}
         if(!bd.has('inst')){if(x.inst){R=cleanR(x.inst);ls(RK,R)}if(x.liga){LG=cleanL(x.liga);ls(LK,LG)}}
-        if(!bd.has('perfil')&&x.perfil?.nv){P=cleanP(x.perfil);ls(PK,P);if($('dlg').open&&!$('pn').value)$('dlg').close()}
+        if(!bd.has('perfil')&&x.perfil?.nv){P=cleanP(x.perfil);ls(PK,P)}
         if(!bd.has('fora')&&x.fora){NO=cleanN(x.fora);ls(NK,[...NO])}
         S={...clean(x.feitas)};if(!(WID in dirty))SEM=x.semana||(S[WID]?gd(Date.now()):0);
         const meu={...dirty};DIA=x.dia||gd(Date.now());if(!ready&&DIA<gd(Date.now())){dirty={};virada();bd.add('dia')}else virada();
