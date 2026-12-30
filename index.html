@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadro do Éden</title>
-<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e, em outras abas, das missões Além do Limite (nível 175+) e do Evento de Evolução, e registro do farm de instâncias com tempo de retorno e moedas da Liga dos Desbravadores. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
+<meta name="claude:search" content="Checklist de missões e farm de Ragnarök Online LATAM. A pessoa informa nível e classe do personagem e vê o conteúdo liberado: Grupo do Éden, Além do Limite, Evento de Evolução e instâncias com tempo de retorno e Liga dos Desbravadores. Marca o que fez e vê o total de EXP e moedas, com bônus de manual e servidor. Tabelas compactas sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1a12,#f3e9e2);--dim:light-dark(#6d574b,#bba598);--line:light-dark(#e4d9d2,#3d2c24);--wood:light-dark(#5d3520,#3a2115);--stamp:light-dark(#c02a1c,#ff7a68);--tint:light-dark(#fbeeec,#33201b);--gold:#ffd25e}
@@ -16,7 +16,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--wood);color:#fff;padding:12px 0 2px;flex:none}
-header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px}nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav i{font-style:normal}nav small{font-weight:400;font-size:13px}@media(max-width:860px){nav{width:100%;overflow-x:auto}}@media(max-width:600px){nav{width:100%}nav button{flex:1 0 auto;white-space:nowrap;padding:0 8px}nav small,nav i{display:none}}nav :focus-visible{outline-color:var(--gold)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px;order:1}#perf{order:2;min-height:40px;padding:0 12px;border:1px dashed #ffffff88;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}@media(max-width:1000px){nav{order:3;width:100%}}
+nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav i{font-style:normal}nav small{font-weight:400;font-size:13px}@media(max-width:860px){nav{width:100%;overflow-x:auto}}@media(max-width:600px){nav{width:100%}nav button{flex:1 0 auto;white-space:nowrap;padding:0 8px}nav small,nav i{display:none}}nav :focus-visible{outline-color:var(--gold)}
 header h1{font-size:clamp(24px,4vw,34px)}
 .sum{flex:none;background:var(--wood);color:#fff;padding:8px 0 10px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:4px 20px}
@@ -26,7 +27,7 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
 </style>
-<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al" aria-label="Além do Limite"><i>Além do </i>Limite</button><button data-tab="in">Instâncias</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
+<header><div class="in"><h1>Quadro do Éden</h1><button id="perf">Informar personagem</button><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al" aria-label="Além do Limite"><i>Além do </i>Limite</button><button data-tab="in">Instâncias</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
 <div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div id="tm"><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
@@ -43,13 +44,25 @@ header h1{font-size:clamp(24px,4vw,34px)}
 <button class="oe" data-f="" aria-pressed="true">Todas</button><button class="oe" data-f="100" aria-pressed="false">Nv. 100 a 110</button><button class="oe" data-f="120" aria-pressed="false">Nv. 120 a 140</button>
 <select class="oe oa" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
 <select class="oi" id="ret" aria-label="Retorno"><option value="">Todos os retornos</option><option value="D">Diário</option><option value="3">3 dias</option><option value="s">Semanal</option><option value="h">Por hora</option></select><select class="oi" id="lig" aria-label="Liga dos Desbravadores"><option value="">Liga: tudo</option><option value="p">Liga pendente hoje</option><option value="A">Missões A</option><option value="B">Missões B</option><option value="C">Missões C</option><option value="F">Missões Fáceis</option><option value="X">Missões Difíceis</option><option value="D">Missões D (trocas)</option></select><button class="oi" id="avail" aria-pressed="false">Só disponíveis</button>
-<button class="oe oa ov" id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
+<select id="fit" aria-label="Filtrar pelo personagem"><option value="">Todos os níveis</option><option value="n">Do meu nível</option><option class="oi" value="a">Do meu nível, com acesso</option></select><button class="oe oa ov" id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
 <div class="ctl in oi" id="lbar"><p><b>Liga dos Desbravadores</b> <span id="lsum"></span></p><button id="auto" aria-pressed="true" title="Ao registrar uma instância, marca também a missão de caça dela na Liga">Somar ao registrar</button></div>
 <div class="ctl in bon oe oa ov" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
 <label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
 <button id="bis" aria-pressed="false" title="Kafra dos Biscoitos: +5% de EXP de classe por 30 minutos">Biscoiteira +5%</button></div>
 
+<dialog id="dlg" aria-labelledby="dt"><form id="pf"><h2 id="dt">Seu personagem</h2><p>O quadro mostra o que dá para fazer no seu nível. Você pode mudar isso quando quiser.</p>
+<div class="two"><label>Nível de base<input id="pn" type="number" min="1" max="275" inputmode="numeric" required></label><label>Linha da classe<select id="pc"><option value="">Escolher depois</option></select></label></div>
+<ul id="res" aria-live="polite"></ul>
+<details><summary>Missões de acesso que você já fez <span id="nac"></span></summary><p>Algumas instâncias exigem uma missão antes. Aparecem aqui as do seu nível.</p><div class="lgs" id="acs"></div></details>
+<div class="bt"><button type="button" id="skip">Agora não</button><button id="okp">Salvar</button></div></form></dialog>
 <style>
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:12px;padding:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1b1310b3}
+dialog p{margin:6px 0 14px;font-size:14px;color:var(--dim)}.two{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px}.two label{font-size:14px;font-weight:600}.two input,.two select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+#res{list-style:none;margin:16px 0;padding:0;border-top:2px solid var(--wood)}#res li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}#res b{font-weight:800}
+dialog summary{cursor:pointer;min-height:40px;padding:8px 0;font-weight:600;font-size:14px}.bt{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.bt button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600}#okp{background:var(--wood);color:#fff;border-color:var(--wood)}
+#ind{margin:0;padding:10px 0;font-size:14px}.off .mi,.off .xp,.off .mo,.off .pz,.off .re{opacity:.55}
+.ac{display:block;border:0;background:none;padding:2px 0;font-size:13px;text-align:left;color:var(--dim);text-decoration:underline dotted;min-height:24px}.ac[aria-pressed=true]{color:var(--ink);text-decoration:none}.ac[aria-pressed=true]::before{content:"✓ "}
+.lgs button:disabled{opacity:.5;cursor:default}
 main{flex:1;min-height:0;display:flex;flex-direction:column}#sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--line)}
 thead{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 2px var(--wood)}
 @media(max-width:600px){.ctl{flex-wrap:nowrap;overflow-x:auto}.ctl>*{flex:none!important}#q{width:210px}.nums span{font-size:13px}header{padding-top:8px}header h1{font-size:22px}}
@@ -85,7 +98,7 @@ tbody tr.g{padding-block:0}tbody .g .ck{grid-row:1}.gt{grid-column:2/-1}.np::bef
 @media(min-width:601px) and (max-width:900px){.np small{display:block}}
 footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inherit}
 </style>
-<div id="sc" tabindex="-1"><div class="in"><table class="oe"><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
+<div id="sc" tabindex="-1"><div class="in"><p id="ind"></p><table class="oe"><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
 <style>
 #tev .nv{width:44px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px}#tev .mi span{display:block}#tev .mi small{white-space:normal}#tev .rw span{display:block}#tev td.xp,#tev th.xp{width:132px}#tev thead th{height:44px}#tev .pr{color:var(--stamp)}
 @media(max-width:600px){#tev thead th{height:auto;padding-block:11px}#tev tr{grid-template-columns:44px 40px minmax(0,1fr) auto}#tev thead .rw{display:none}#tev tbody .nv{grid-area:1/2}#tev .mi{grid-area:1/3}#tev td.xp,#tev th.xp{grid-area:1/4;width:auto}#tev tbody .rw{grid-area:2/3/3/5;color:var(--dim)}#tev thead .ck{grid-area:1/1}#tev thead .nv{grid-area:1/2;color:inherit;font-size:13px}#tev tbody .ck{grid-row:1/3}#tev .g .ck{grid-row:1}}
@@ -100,8 +113,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inheri
 #tin .ok .re small{color:var(--stamp);font-weight:600}#tin .wait .mi{color:var(--dim)}
 .fa div{display:flex;gap:6px}.fa input{width:78px;min-height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}.fa button,#hist button{min-height:36px;padding:0 10px;border:1px solid var(--stamp);border-radius:6px;background:var(--bg);color:var(--stamp);font-weight:700;font-size:14px}
 #lbar{padding-top:0;align-items:center;justify-content:space-between}#lbar p{margin:0;font-size:14px;flex:1 1 260px}
-#tin tr.has td{border-bottom:0}#tin td.lg{padding:0 6px 10px}#tin .lgs{display:flex;flex-wrap:wrap;gap:6px}#tin tr[data-l]:hover{background:none}#tin tr.wait,#tin tr.wait:hover{background:var(--tint)}
-.lgs button{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px;text-align:left;line-height:1.3}.lgs button b{font-weight:800}
+#tin tr.has td{border-bottom:0}#tin td.lg{padding:0 6px 10px}.lgs{display:flex;flex-wrap:wrap;gap:6px}#tin tr[data-l]:hover{background:none}#tin tr.wait,#tin tr.wait:hover{background:var(--tint)}
+.lgs button{min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:13px;text-align:left;line-height:1.3}.lgs button[hidden]{display:none}.lgs button b{font-weight:800}
 .lgs button[aria-pressed=true]{background:var(--stamp);border-color:var(--stamp);color:var(--bg)}
 .lg details{margin-top:6px;font-size:13px}.lg summary{cursor:pointer;min-height:32px;padding:5px 0;color:var(--dim);font-weight:600}
 #hist{padding:22px 0 0;font-size:14px}#hist h2{font-size:22px;margin-bottom:6px}#hist li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}#hist ul{list-style:none;margin:0;padding:0}#hist li span{flex:1}#hist button{min-width:40px;border-color:var(--line);color:inherit}
@@ -110,7 +123,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inheri
 <table class="oi" id="tin"><thead><tr><th class="nv">Nv.</th><th class="mi">Instância</th><th class="re">Retorno</th><th class="pz">Prêmio principal</th><th class="fa">Ganho por vez</th></tr></thead><tbody id="listin"></tbody></table>
 <div class="oi" id="hist"><h2>Últimos registros</h2><ul id="log"></ul></div>
 <p id="none" hidden>Nenhuma missão com esse filtro.</p>
-<footer><p class="oe oa ov">Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p class="oe oa ov">Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oi">Ao terminar uma instância, preencha quanto ganhou do prêmio principal (opcional) e clique em Registrar. O campo guarda o último valor para a próxima vez. Para corrigir, use Desfazer ou o × do histórico.</p><p class="oi">Liga dos Desbravadores: os botões abaixo de cada instância são as missões de caça das placas, que reiniciam às 4h. Vermelho quer dizer feita hoje. Com “Somar ao registrar” ligado, registrar a instância marca a missão; quando há mais de uma (Fácil e Difícil), marque você a que fez. Em “Trocar itens”, cada clique soma uma conversão de item em moedas. As moedas somadas são as ganhas, sem descontar o que você gastou.</p><p class="oi">As diárias, de 3 dias e semanais voltam às 4h (horário de Brasília), contando do momento do registro. As por hora contam a partir do registro. Os Livros Fantásticos não estão na lista.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. Use “Limpar tudo” para começar outra contagem.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oi">Dados do <a href="https://browiki.org/wiki/Inst%C3%A2ncias">bROWiki, Instâncias</a> e <a href="https://browiki.org/wiki/Liga_dos_Desbravadores">Liga dos Desbravadores</a>, em 30/12/2026.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
+<footer><p class="oe oa ov">Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p class="oe oa ov">Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oi">Ao terminar uma instância, preencha quanto ganhou do prêmio principal (opcional) e clique em Registrar. O campo guarda o último valor para a próxima vez. Para corrigir, use Desfazer ou o × do histórico.</p><p class="oi">Liga dos Desbravadores: os botões abaixo de cada instância são as missões de caça das placas, que reiniciam às 4h. Vermelho quer dizer feita hoje. Com “Somar ao registrar” ligado, registrar a instância marca a missão; quando há mais de uma (Fácil e Difícil), marque você a que fez. Em “Trocar itens”, cada clique soma uma conversão de item em moedas. As moedas somadas são as ganhas, sem descontar o que você gastou.</p><p>Personagem: o filtro usa o nível mínimo e máximo do wiki. Nenhuma dessas missões e instâncias pede classe específica; a classe só indica as Armas de Apoio no Evento de Evolução.</p><p class="oi">As diárias, de 3 dias e semanais voltam às 4h (horário de Brasília), contando do momento do registro. As por hora contam a partir do registro. Os Livros Fantásticos não estão na lista.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. Use “Limpar tudo” para começar outra contagem.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oi">Dados do <a href="https://browiki.org/wiki/Inst%C3%A2ncias">bROWiki, Instâncias</a> e <a href="https://browiki.org/wiki/Liga_dos_Desbravadores">Liga dos Desbravadores</a>, em 30/12/2026.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
 </main>
 <script>
 {
@@ -282,117 +295,117 @@ const AL=[
 {"id": "al-240-uma-peca-longa-semanal", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Uma Peça Longa (semanal)", "mon": "1.500 monstros no Teatro", "det": "", "b": 2247522000, "c": 1567800750, "q": 0}
 ];
 const IN=[
-{"id": "in-vila-dos-porings", "nv": 30, "m": "Vila dos Porings", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Vegetal"},
-{"id": "in-torre-submersa", "nv": 40, "m": "Torre Submersa", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "EXP"},
-{"id": "in-batalha-dos-orcs", "nv": 60, "m": "Batalha dos Orcs", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Anel dos Orcs"},
-{"id": "in-cripta", "nv": 60, "m": "Cripta", "ep": "", "modo": "1+", "ret": "fds", "req": "", "pr": "Embalagem de Poções"},
-{"id": "in-glastheim-infantil", "nv": 65, "m": "Glastheim Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Mana Coagulada"},
-{"id": "in-fabrica-infantil", "nv": 70, "m": "Fábrica Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Moeda Sangrenta"},
-{"id": "in-ninho-de-nidhogg", "nv": 70, "m": "Ninho de Nidhogg", "ep": "13.1", "modo": "1+", "ret": "3", "req": "Guardiã de Yggdrasil", "pr": "EXP"},
-{"id": "in-altar-do-selo", "nv": 75, "m": "Altar do Selo", "ep": "", "modo": "2+", "ret": "h12", "req": "", "pr": "Chifres Místicos de Bafomé"},
-{"id": "in-edda-do-quarto-crescente", "nv": 80, "m": "Edda do Quarto Crescente", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Sonho"},
-{"id": "in-caverna-do-polvo", "nv": 90, "m": "Caverna do Polvo", "ep": "", "modo": "1+", "ret": "h3", "req": "1 Arpão de Caçar Polvos", "pr": "Caixa das Melhores Armas"},
-{"id": "in-esgotos-de-malangdo", "nv": 90, "m": "Esgotos de Malangdo", "ep": "", "modo": "1+", "ret": "h1", "req": "1 Proteção do Deus do Mar", "pr": "Ira do Deus do Mar"},
-{"id": "in-laboratorio-de-wolfchev", "nv": 90, "m": "Laboratório de Wolfchev", "ep": "", "modo": "1+", "ret": "3", "req": "Rumores Sérios", "pr": "Batalha contra MVPs"},
-{"id": "in-torneio-de-magia", "nv": 90, "m": "Torneio de Magia", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Moeda Mágica de Geffen"},
-{"id": "in-memorias-de-sarah", "nv": 99, "m": "Memórias de Sarah", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
-{"id": "in-tumulo-do-monarca", "nv": 99, "m": "Túmulo do Monarca", "ep": "", "modo": "1+", "ret": "sex", "req": "", "pr": "Pedra Bruta"},
-{"id": "in-labirinto-da-neblina", "nv": 99, "m": "Labirinto da Neblina", "ep": "14.2", "modo": "1+", "ret": "h2", "req": "", "pr": "Acesso a Aventuras na Vila"},
-{"id": "in-salao-de-ymir", "nv": 100, "m": "Salão de Ymir", "ep": "16.1", "modo": "Solo", "ret": "D", "req": "Ritual de Coroação", "pr": "Marca de Honra"},
-{"id": "in-base-militar", "nv": 100, "m": "Base Militar", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
-{"id": "in-laboratorio-werner", "nv": 100, "m": "Laboratório Werner", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
-{"id": "in-hospital-abandonado", "nv": 100, "m": "Hospital Abandonado", "ep": "", "modo": "1+", "ret": "7", "req": "Enfermeira em Porto Malaya", "pr": "Tatuagem de Bangungot"},
-{"id": "in-espaco-infinito", "nv": 100, "m": "Espaço Infinito", "ep": "", "modo": "1+", "ret": "h3", "req": "", "pr": "Pó Espacial"},
-{"id": "in-missao-os", "nv": 110, "m": "Missão OS", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ocupação OS", "pr": "Chip Misterioso"},
-{"id": "in-memorial-cor", "nv": 110, "m": "Memorial COR", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ilusión", "pr": "Núcleo COR"},
-{"id": "in-palacio-das-magoas", "nv": 120, "m": "Palácio das Mágoas", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Cinzas"},
-{"id": "in-sonho-sombrio", "nv": 120, "m": "Sonho Sombrio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Dente de Jitterbug"},
-{"id": "in-invasao-ao-aeroplano", "nv": 125, "m": "Invasão ao Aeroplano", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "EXP"},
-{"id": "in-aos-pes-do-rei", "nv": 130, "m": "Aos Pés do Rei", "ep": "15.0", "modo": "1+", "ret": "D", "req": "", "pr": "Carta Dourada"},
-{"id": "in-torre-do-demonio", "nv": 130, "m": "Torre do Demônio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
-{"id": "in-ortus-aqua", "nv": 130, "m": "Ortus Aqua", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Salvando Elyumina", "pr": "Vale Varmida"},
-{"id": "in-jardim-secreto", "nv": 130, "m": "Jardim Secreto", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Zona Restrita", "pr": "Vale Varmida"},
-{"id": "in-fazenda-de-pitayas", "nv": 130, "m": "Fazenda de Pitayas", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
-{"id": "in-duelo-com-sweety", "nv": 130, "m": "Duelo com Sweety", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
-{"id": "in-caverna-de-buwaya", "nv": 130, "m": "Caverna de Buwaya", "ep": "", "modo": "1+", "ret": "D", "req": "Segredos na Floresta", "pr": "Tatuagem de Buwaya"},
-{"id": "in-maldicao-de-glastheim", "nv": 130, "m": "Maldição de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mana Coagulada"},
-{"id": "in-ruina-de-glastheim", "nv": 130, "m": "Ruína de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "Edda de Glastheim", "pr": "Cristal Corrompido"},
-{"id": "in-lago-de-bakonawa", "nv": 140, "m": "Lago de Bakonawa", "ep": "", "modo": "1+", "ret": "7", "req": "Livre-se de Bakonawa", "pr": "Tatuagem de Bakonawa"},
-{"id": "in-covil-de-vermes", "nv": 140, "m": "Covil de Vermes", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Pele da Rainha Verme"},
-{"id": "in-fabrica-do-terror", "nv": 140, "m": "Fábrica do Terror", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Moeda Sangrenta"},
-{"id": "in-laboratorio-central", "nv": 140, "m": "Laboratório Central", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Fantasmagórica", "pr": "Batalha contra MVPs"},
-{"id": "in-sarah-vs-fenrir", "nv": 145, "m": "Sarah vs Fenrir", "ep": "", "modo": "1+", "ret": "7", "req": "", "pr": "Fragmento de Gigantes"},
-{"id": "in-fortaleza-voadora", "nv": 145, "m": "Fortaleza Voadora", "ep": "16.1", "modo": "1+", "ret": "3", "req": "Salão de Ymir", "pr": "Armas Sobrenaturais"},
-{"id": "in-sala-final", "nv": 150, "m": "Sala Final", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Investigando o Passado", "pr": "Peça Intacta"},
-{"id": "in-ilha-bios", "nv": 160, "m": "Ilha Bios", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Viagem Dimensional", "pr": "Marca do Herói"},
-{"id": "in-caverna-de-mors", "nv": 160, "m": "Caverna de Mors", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Ilha Bios", "pr": "Prêmio do Herói"},
-{"id": "in-templo-do-demonio-rei", "nv": 160, "m": "Templo do Demônio Rei", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Caverna de Mors", "pr": "Prêmio de Esquadrão"},
-{"id": "in-glastheim-sombria", "nv": 160, "m": "Glastheim Sombria", "ep": "", "modo": "1+", "ret": "3", "req": "Maldição de Glastheim", "pr": "Mana Sombria"},
-{"id": "in-queda-de-glastheim", "nv": 170, "m": "Queda de Glastheim", "ep": "", "modo": "1+", "ret": "3", "req": "Edda de Glastheim", "pr": "Gema Corrompida"},
-{"id": "in-glastheim-infernal", "nv": 170, "m": "Glastheim Infernal", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento Temporal"},
-{"id": "in-edda-do-biolaboratorio", "nv": 170, "m": "Edda do Biolaboratório", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Fragmento de Experimento"},
-{"id": "in-purificacao-do-santuario", "nv": 170, "m": "Purificação do Santuário", "ep": "18", "modo": "1+", "ret": "D", "req": "Caminho da Oração", "pr": "Fragmento de Ametista"},
-{"id": "in-mansao-da-desilusao", "nv": 170, "m": "Mansão da Desilusão", "ep": "18", "modo": "2+", "ret": "D", "req": "Caminho da Oração", "pr": "Armas Adulter Fides"},
-{"id": "in-memorias-de-thanatos", "nv": 180, "m": "Memórias de Thanatos", "ep": "", "modo": "1+", "ret": "D", "req": "Torre de Thanatos", "pr": "Acessórios Especiais"},
-{"id": "in-patrulha-da-aguia", "nv": 200, "m": "Patrulha da Águia", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
-{"id": "in-batalha-de-simulacao", "nv": 200, "m": "Batalha de Simulação", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
-{"id": "in-operacao-destruicao", "nv": 200, "m": "Operação Destruição", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
-{"id": "in-queda-do-aeroplano", "nv": 200, "m": "Queda do Aeroplano", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento de Ymir"},
-{"id": "in-arena-noturna", "nv": 210, "m": "Arena Noturna", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Moeda Noturna de Geffen"},
-{"id": "in-mausoleu-das-magoas", "nv": 220, "m": "Mausoléu das Mágoas", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mineas"},
-{"id": "in-torre-da-constelacao", "nv": 240, "m": "Torre da Constelação", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Pó de Meteorito"}
+{"max": 60, "id": "in-vila-dos-porings", "nv": 30, "m": "Vila dos Porings", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Vegetal"},
+{"max": 249, "id": "in-torre-submersa", "nv": 40, "m": "Torre Submersa", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "EXP"},
+{"max": 0, "id": "in-batalha-dos-orcs", "nv": 60, "m": "Batalha dos Orcs", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Anel dos Orcs"},
+{"max": 0, "id": "in-cripta", "nv": 60, "m": "Cripta", "ep": "", "modo": "1+", "ret": "fds", "req": "", "pr": "Embalagem de Poções"},
+{"max": 0, "id": "in-glastheim-infantil", "nv": 65, "m": "Glastheim Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Mana Coagulada"},
+{"max": 0, "id": "in-fabrica-infantil", "nv": 70, "m": "Fábrica Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Moeda Sangrenta"},
+{"max": 0, "id": "in-ninho-de-nidhogg", "nv": 70, "m": "Ninho de Nidhogg", "ep": "13.1", "modo": "1+", "ret": "3", "req": "Guardiã de Yggdrasil", "pr": "EXP"},
+{"max": 0, "id": "in-altar-do-selo", "nv": 75, "m": "Altar do Selo", "ep": "", "modo": "2+", "ret": "h12", "req": "", "pr": "Chifres Místicos de Bafomé"},
+{"max": 0, "id": "in-edda-do-quarto-crescente", "nv": 80, "m": "Edda do Quarto Crescente", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Sonho"},
+{"max": 0, "id": "in-caverna-do-polvo", "nv": 90, "m": "Caverna do Polvo", "ep": "", "modo": "1+", "ret": "h3", "req": "1 Arpão de Caçar Polvos", "pr": "Caixa das Melhores Armas"},
+{"max": 0, "id": "in-esgotos-de-malangdo", "nv": 90, "m": "Esgotos de Malangdo", "ep": "", "modo": "1+", "ret": "h1", "req": "1 Proteção do Deus do Mar", "pr": "Ira do Deus do Mar"},
+{"max": 0, "id": "in-laboratorio-de-wolfchev", "nv": 90, "m": "Laboratório de Wolfchev", "ep": "", "modo": "1+", "ret": "3", "req": "Rumores Sérios", "pr": "Batalha contra MVPs"},
+{"max": 0, "id": "in-torneio-de-magia", "nv": 90, "m": "Torneio de Magia", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Moeda Mágica de Geffen"},
+{"max": 0, "id": "in-memorias-de-sarah", "nv": 99, "m": "Memórias de Sarah", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
+{"max": 0, "id": "in-tumulo-do-monarca", "nv": 99, "m": "Túmulo do Monarca", "ep": "", "modo": "1+", "ret": "sex", "req": "", "pr": "Pedra Bruta"},
+{"max": 0, "id": "in-labirinto-da-neblina", "nv": 99, "m": "Labirinto da Neblina", "ep": "14.2", "modo": "1+", "ret": "h2", "req": "", "pr": "Acesso a Aventuras na Vila"},
+{"max": 0, "id": "in-salao-de-ymir", "nv": 100, "m": "Salão de Ymir", "ep": "16.1", "modo": "Solo", "ret": "D", "req": "Ritual de Coroação", "pr": "Marca de Honra"},
+{"max": 0, "id": "in-base-militar", "nv": 100, "m": "Base Militar", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
+{"max": 0, "id": "in-laboratorio-werner", "nv": 100, "m": "Laboratório Werner", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
+{"max": 0, "id": "in-hospital-abandonado", "nv": 100, "m": "Hospital Abandonado", "ep": "", "modo": "1+", "ret": "7", "req": "Enfermeira em Porto Malaya", "pr": "Tatuagem de Bangungot"},
+{"max": 0, "id": "in-espaco-infinito", "nv": 100, "m": "Espaço Infinito", "ep": "", "modo": "1+", "ret": "h3", "req": "", "pr": "Pó Espacial"},
+{"max": 0, "id": "in-missao-os", "nv": 110, "m": "Missão OS", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ocupação OS", "pr": "Chip Misterioso"},
+{"max": 0, "id": "in-memorial-cor", "nv": 110, "m": "Memorial COR", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ilusión", "pr": "Núcleo COR"},
+{"max": 0, "id": "in-palacio-das-magoas", "nv": 120, "m": "Palácio das Mágoas", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Cinzas"},
+{"max": 0, "id": "in-sonho-sombrio", "nv": 120, "m": "Sonho Sombrio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Dente de Jitterbug"},
+{"max": 0, "id": "in-invasao-ao-aeroplano", "nv": 125, "m": "Invasão ao Aeroplano", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "EXP"},
+{"max": 0, "id": "in-aos-pes-do-rei", "nv": 130, "m": "Aos Pés do Rei", "ep": "15.0", "modo": "1+", "ret": "D", "req": "", "pr": "Carta Dourada"},
+{"max": 0, "id": "in-torre-do-demonio", "nv": 130, "m": "Torre do Demônio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
+{"max": 0, "id": "in-ortus-aqua", "nv": 130, "m": "Ortus Aqua", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Salvando Elyumina", "pr": "Vale Varmida"},
+{"max": 0, "id": "in-jardim-secreto", "nv": 130, "m": "Jardim Secreto", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Zona Restrita", "pr": "Vale Varmida"},
+{"max": 0, "id": "in-fazenda-de-pitayas", "nv": 130, "m": "Fazenda de Pitayas", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
+{"max": 0, "id": "in-duelo-com-sweety", "nv": 130, "m": "Duelo com Sweety", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
+{"max": 0, "id": "in-caverna-de-buwaya", "nv": 130, "m": "Caverna de Buwaya", "ep": "", "modo": "1+", "ret": "D", "req": "Segredos na Floresta", "pr": "Tatuagem de Buwaya"},
+{"max": 0, "id": "in-maldicao-de-glastheim", "nv": 130, "m": "Maldição de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mana Coagulada"},
+{"max": 0, "id": "in-ruina-de-glastheim", "nv": 130, "m": "Ruína de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "Edda de Glastheim", "pr": "Cristal Corrompido"},
+{"max": 0, "id": "in-lago-de-bakonawa", "nv": 140, "m": "Lago de Bakonawa", "ep": "", "modo": "1+", "ret": "7", "req": "Livre-se de Bakonawa", "pr": "Tatuagem de Bakonawa"},
+{"max": 0, "id": "in-covil-de-vermes", "nv": 140, "m": "Covil de Vermes", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Pele da Rainha Verme"},
+{"max": 0, "id": "in-fabrica-do-terror", "nv": 140, "m": "Fábrica do Terror", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Moeda Sangrenta"},
+{"max": 0, "id": "in-laboratorio-central", "nv": 140, "m": "Laboratório Central", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Fantasmagórica", "pr": "Batalha contra MVPs"},
+{"max": 0, "id": "in-sarah-vs-fenrir", "nv": 145, "m": "Sarah vs Fenrir", "ep": "", "modo": "1+", "ret": "7", "req": "", "pr": "Fragmento de Gigantes"},
+{"max": 0, "id": "in-fortaleza-voadora", "nv": 145, "m": "Fortaleza Voadora", "ep": "16.1", "modo": "1+", "ret": "3", "req": "Salão de Ymir", "pr": "Armas Sobrenaturais"},
+{"max": 0, "id": "in-sala-final", "nv": 150, "m": "Sala Final", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Investigando o Passado", "pr": "Peça Intacta"},
+{"max": 0, "id": "in-ilha-bios", "nv": 160, "m": "Ilha Bios", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Viagem Dimensional", "pr": "Marca do Herói"},
+{"max": 0, "id": "in-caverna-de-mors", "nv": 160, "m": "Caverna de Mors", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Ilha Bios", "pr": "Prêmio do Herói"},
+{"max": 0, "id": "in-templo-do-demonio-rei", "nv": 160, "m": "Templo do Demônio Rei", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Caverna de Mors", "pr": "Prêmio de Esquadrão"},
+{"max": 0, "id": "in-glastheim-sombria", "nv": 160, "m": "Glastheim Sombria", "ep": "", "modo": "1+", "ret": "3", "req": "Maldição de Glastheim", "pr": "Mana Sombria"},
+{"max": 0, "id": "in-queda-de-glastheim", "nv": 170, "m": "Queda de Glastheim", "ep": "", "modo": "1+", "ret": "3", "req": "Edda de Glastheim", "pr": "Gema Corrompida"},
+{"max": 0, "id": "in-glastheim-infernal", "nv": 170, "m": "Glastheim Infernal", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento Temporal"},
+{"max": 0, "id": "in-edda-do-biolaboratorio", "nv": 170, "m": "Edda do Biolaboratório", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Fragmento de Experimento"},
+{"max": 0, "id": "in-purificacao-do-santuario", "nv": 170, "m": "Purificação do Santuário", "ep": "18", "modo": "1+", "ret": "D", "req": "Caminho da Oração", "pr": "Fragmento de Ametista"},
+{"max": 0, "id": "in-mansao-da-desilusao", "nv": 170, "m": "Mansão da Desilusão", "ep": "18", "modo": "2+", "ret": "D", "req": "Caminho da Oração", "pr": "Armas Adulter Fides"},
+{"max": 0, "id": "in-memorias-de-thanatos", "nv": 180, "m": "Memórias de Thanatos", "ep": "", "modo": "1+", "ret": "D", "req": "Torre de Thanatos", "pr": "Acessórios Especiais"},
+{"max": 0, "id": "in-patrulha-da-aguia", "nv": 200, "m": "Patrulha da Águia", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"max": 0, "id": "in-batalha-de-simulacao", "nv": 200, "m": "Batalha de Simulação", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"max": 0, "id": "in-operacao-destruicao", "nv": 200, "m": "Operação Destruição", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"max": 0, "id": "in-queda-do-aeroplano", "nv": 200, "m": "Queda do Aeroplano", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento de Ymir"},
+{"max": 0, "id": "in-arena-noturna", "nv": 210, "m": "Arena Noturna", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Moeda Noturna de Geffen"},
+{"max": 0, "id": "in-mausoleu-das-magoas", "nv": 220, "m": "Mausoléu das Mágoas", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mineas"},
+{"max": 0, "id": "in-torre-da-constelacao", "nv": 240, "m": "Torre da Constelação", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Pó de Meteorito"}
 ];
 const LI=[
-{"id": "lg-a-batalha-dos-orcs", "p": "A", "ins": ["in-batalha-dos-orcs"], "m": "1 Orc Falso", "q": 5, "x": 200000, "ob": ""},
-{"id": "lg-a-torneio-de-magia", "p": "A", "ins": ["in-torneio-de-magia"], "m": "1 Muliphen", "q": 5, "x": 200000, "ob": ""},
-{"id": "lg-a-memorias-de-sarah", "p": "A", "ins": ["in-memorias-de-sarah"], "m": "1 Lorde Irine", "q": 5, "x": 200000, "ob": ""},
-{"id": "lg-a-palacio-das-magoas", "p": "A", "ins": ["in-palacio-das-magoas"], "m": "1 Angústia Torturante", "q": 5, "x": 600000, "ob": ""},
-{"id": "lg-a-salao-de-ymir", "p": "A", "ins": ["in-salao-de-ymir"], "m": "1 Bijou", "q": 5, "x": 300000, "ob": ""},
-{"id": "lg-a-hospital-abandonado", "p": "A", "ins": ["in-hospital-abandonado"], "m": "1 Bangungot", "q": 20, "x": 800000, "ob": ""},
-{"id": "lg-a-aos-pes-do-rei", "p": "A", "ins": ["in-aos-pes-do-rei"], "m": "1 Charleston 03", "q": 10, "x": 800000, "ob": ""},
-{"id": "lg-a-fabrica-do-terror", "p": "A", "ins": ["in-fabrica-do-terror", "in-fabrica-infantil"], "m": "1 Antonio", "q": 5, "x": 800000, "ob": ""},
-{"id": "lg-a-sonho-sombrio", "p": "A", "ins": ["in-sonho-sombrio"], "m": "1 Réquiem de Marfim", "q": 10, "x": 800000, "ob": ""},
-{"id": "lg-a-covil-de-vermes", "p": "A", "ins": ["in-covil-de-vermes"], "m": "4 Verme Sombrio com Rosto", "q": 5, "x": 600000, "ob": ""},
-{"id": "lg-b-sala-final", "p": "B", "ins": ["in-sala-final"], "m": "1 T_W_O", "q": 7, "x": 800000, "ob": ""},
-{"id": "lg-b-ninho-de-nidhogg", "p": "B", "ins": ["in-ninho-de-nidhogg"], "m": "1 Sombra de Nidhogg", "q": 20, "x": 800000, "ob": ""},
-{"id": "lg-b-lago-de-bakonawa", "p": "B", "ins": ["in-lago-de-bakonawa"], "m": "1 Tesouro de Bakonawa", "q": 20, "x": 800000, "ob": ""},
-{"id": "lg-b-caverna-de-buwaya", "p": "B", "ins": ["in-caverna-de-buwaya"], "m": "1 Buwaya", "q": 5, "x": 200000, "ob": ""},
-{"id": "lg-b-glastheim-sombria", "p": "B", "ins": ["in-glastheim-sombria"], "m": "1 Amdarais Sombrio", "q": 5, "x": 1000000, "ob": ""},
-{"id": "lg-b-sarah-vs-fenrir", "p": "B", "ins": ["in-sarah-vs-fenrir"], "m": "6 Gigante Ancestral", "q": 20, "x": 800000, "ob": ""},
-{"id": "lg-b-torre-do-demonio", "p": "B", "ins": ["in-torre-do-demonio"], "m": "3 Habitante das Sombras, 3 Convidado do Inferno e 3 Espírito das Trevas", "q": 5, "x": 400000, "ob": ""},
-{"id": "lg-b-ilha-bios", "p": "B", "ins": ["in-ilha-bios"], "m": "1 Ceifador Ankou", "q": 10, "x": 600000, "ob": ""},
-{"id": "lg-b-templo-do-demonio-rei", "p": "B", "ins": ["in-templo-do-demonio-rei"], "m": "1 Deus Morroc", "q": 10, "x": 1000000, "ob": ""},
-{"id": "lg-b-laboratorio-werner", "p": "B", "ins": ["in-laboratorio-werner"], "m": "1 Fofinho", "q": 5, "x": 300000, "ob": ""},
-{"id": "lg-c-vila-dos-porings", "p": "C", "ins": ["in-vila-dos-porings"], "m": "1 Rei Poring", "q": 5, "x": 50000, "ob": ""},
-{"id": "lg-c-caverna-do-polvo", "p": "C", "ins": ["in-caverna-do-polvo"], "m": "1 Polvo Gigante", "q": 5, "x": 100000, "ob": ""},
-{"id": "lg-c-edda-do-quarto-crescente", "p": "C", "ins": ["in-edda-do-quarto-crescente"], "m": "1 Espectro de Ktullanux", "q": 10, "x": 1000000, "ob": ""},
-{"id": "lg-c-missao-os", "p": "C", "ins": ["in-missao-os"], "m": "1 Miguel", "q": 7, "x": 800000, "ob": ""},
-{"id": "lg-c-maldicao-de-glastheim", "p": "C", "ins": ["in-maldicao-de-glastheim"], "m": "1 Origem da Maldição e 1 Amdarais", "q": 5, "x": 800000, "ob": ""},
-{"id": "lg-c-base-militar", "p": "C", "ins": ["in-base-militar"], "m": "1 Malícia", "q": 7, "x": 600000, "ob": ""},
-{"id": "lg-c-laboratorio-de-wolfchev", "p": "C", "ins": ["in-laboratorio-de-wolfchev"], "m": "5 Cobaia Faminta e 10 Animal Faminto", "q": 10, "x": 600000, "ob": ""},
-{"id": "lg-c-memorial-cor", "p": "C", "ins": ["in-memorial-cor"], "m": "1 EL-A17T", "q": 7, "x": 600000, "ob": ""},
-{"id": "lg-c-fortaleza-voadora", "p": "C", "ins": ["in-fortaleza-voadora"], "m": "3 Espírito Imortal, 3 Habitante Imortal e 3 Convidado Imortal", "q": 7, "x": 400000, "ob": ""},
-{"id": "lg-c-caverna-de-mors", "p": "C", "ins": ["in-caverna-de-mors"], "m": "1 Necromante de Morroc", "q": 7, "x": 800000, "ob": ""},
-{"id": "lg-f-ortus-aqua", "p": "F", "ins": ["in-ortus-aqua"], "m": "1 Papilia Violeta", "q": 5, "x": 5000000, "ob": ""},
-{"id": "lg-f-jardim-secreto", "p": "F", "ins": ["in-jardim-secreto"], "m": "1 Kappa", "q": 5, "x": 5000000, "ob": ""},
-{"id": "lg-f-ruina-de-glastheim", "p": "F", "ins": ["in-ruina-de-glastheim"], "m": "1 Schmidt Corrompido", "q": 7, "x": 7000000, "ob": ""},
-{"id": "lg-f-mansao-da-desilusao", "p": "F", "ins": ["in-mansao-da-desilusao"], "m": "1 Schulang", "q": 7, "x": 12000000, "ob": "modo Fácil"},
-{"id": "lg-f-glastheim-infernal", "p": "F", "ins": ["in-glastheim-infernal"], "m": "1 Miragem de Amdarais", "q": 10, "x": 9000000, "ob": ""},
-{"id": "lg-f-tumulo-do-monarca", "p": "F", "ins": ["in-tumulo-do-monarca"], "m": "1 Monarca Lich", "q": 20, "x": 5000000, "ob": "Nv. 100"},
-{"id": "lg-f-espaco-infinito", "p": "F", "ins": ["in-espaco-infinito"], "m": "1 Tao Gunka Espacial", "q": 5, "x": 2000000, "ob": ""},
-{"id": "lg-f-fazenda-de-pitayas", "p": "F", "ins": ["in-fazenda-de-pitayas"], "m": "1 Árvore de Pitaya", "q": 5, "x": 7000000, "ob": ""},
-{"id": "lg-f-purificacao-do-santuario", "p": "F", "ins": ["in-purificacao-do-santuario"], "m": "5 Guarda de Rachel A e 5 Guarda de Rachel B", "q": 5, "x": 5000000, "ob": ""},
-{"id": "lg-f-edda-do-biolaboratorio", "p": "F", "ins": ["in-edda-do-biolaboratorio"], "m": "1 Espadachim Anônima", "q": 7, "x": 9000000, "ob": ""},
-{"id": "lg-x-ortus-aqua", "p": "X", "ins": ["in-ortus-aqua"], "m": "1 Papilia Rubra", "q": 7, "x": 7000000, "ob": ""},
-{"id": "lg-x-jardim-secreto", "p": "X", "ins": ["in-jardim-secreto"], "m": "1 Lambda", "q": 10, "x": 9000000, "ob": ""},
-{"id": "lg-x-queda-de-glastheim", "p": "X", "ins": ["in-queda-de-glastheim"], "m": "1 Schmidt Corrompido", "q": 10, "x": 9000000, "ob": ""},
-{"id": "lg-x-mansao-da-desilusao", "p": "X", "ins": ["in-mansao-da-desilusao"], "m": "1 Schulang", "q": 10, "x": 15000000, "ob": "modo Difícil"},
-{"id": "lg-x-glastheim-infernal", "p": "X", "ins": ["in-glastheim-infernal"], "m": "1 Miragem de Himmelmez", "q": 15, "x": 15000000, "ob": ""},
-{"id": "lg-x-tumulo-do-monarca", "p": "X", "ins": ["in-tumulo-do-monarca"], "m": "1 Monarca Lich", "q": 30, "x": 12000000, "ob": "Nv. 160"},
-{"id": "lg-x-queda-do-aeroplano", "p": "X", "ins": ["in-queda-do-aeroplano"], "m": "20 Derreting", "q": 5, "x": 7000000, "ob": ""},
-{"id": "lg-x-mausoleu-das-magoas", "p": "X", "ins": ["in-mausoleu-das-magoas"], "m": "1 Princesa Tiara", "q": 7, "x": 15000000, "ob": ""},
-{"id": "lg-x-arena-noturna", "p": "X", "ins": ["in-arena-noturna"], "m": "1 Ordre", "q": 5, "x": 12000000, "ob": ""},
-{"id": "lg-x-memorias-de-thanatos", "p": "X", "ins": ["in-memorias-de-thanatos"], "m": "1 Fragmento de Thanatos", "q": 10, "x": 20000000, "ob": ""},
+{"id": "lg-a-batalha-dos-orcs", "p": "A", "ins": ["in-batalha-dos-orcs"], "m": "1 Orc Falso", "q": 5, "x": 200000, "ob": "", "lv": 0},
+{"id": "lg-a-torneio-de-magia", "p": "A", "ins": ["in-torneio-de-magia"], "m": "1 Muliphen", "q": 5, "x": 200000, "ob": "", "lv": 0},
+{"id": "lg-a-memorias-de-sarah", "p": "A", "ins": ["in-memorias-de-sarah"], "m": "1 Lorde Irine", "q": 5, "x": 200000, "ob": "", "lv": 0},
+{"id": "lg-a-palacio-das-magoas", "p": "A", "ins": ["in-palacio-das-magoas"], "m": "1 Angústia Torturante", "q": 5, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-a-salao-de-ymir", "p": "A", "ins": ["in-salao-de-ymir"], "m": "1 Bijou", "q": 5, "x": 300000, "ob": "", "lv": 0},
+{"id": "lg-a-hospital-abandonado", "p": "A", "ins": ["in-hospital-abandonado"], "m": "1 Bangungot", "q": 20, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-a-aos-pes-do-rei", "p": "A", "ins": ["in-aos-pes-do-rei"], "m": "1 Charleston 03", "q": 10, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-a-fabrica-do-terror", "p": "A", "ins": ["in-fabrica-do-terror", "in-fabrica-infantil"], "m": "1 Antonio", "q": 5, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-a-sonho-sombrio", "p": "A", "ins": ["in-sonho-sombrio"], "m": "1 Réquiem de Marfim", "q": 10, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-a-covil-de-vermes", "p": "A", "ins": ["in-covil-de-vermes"], "m": "4 Verme Sombrio com Rosto", "q": 5, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-b-sala-final", "p": "B", "ins": ["in-sala-final"], "m": "1 T_W_O", "q": 7, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-b-ninho-de-nidhogg", "p": "B", "ins": ["in-ninho-de-nidhogg"], "m": "1 Sombra de Nidhogg", "q": 20, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-b-lago-de-bakonawa", "p": "B", "ins": ["in-lago-de-bakonawa"], "m": "1 Tesouro de Bakonawa", "q": 20, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-b-caverna-de-buwaya", "p": "B", "ins": ["in-caverna-de-buwaya"], "m": "1 Buwaya", "q": 5, "x": 200000, "ob": "", "lv": 0},
+{"id": "lg-b-glastheim-sombria", "p": "B", "ins": ["in-glastheim-sombria"], "m": "1 Amdarais Sombrio", "q": 5, "x": 1000000, "ob": "", "lv": 0},
+{"id": "lg-b-sarah-vs-fenrir", "p": "B", "ins": ["in-sarah-vs-fenrir"], "m": "6 Gigante Ancestral", "q": 20, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-b-torre-do-demonio", "p": "B", "ins": ["in-torre-do-demonio"], "m": "3 Habitante das Sombras, 3 Convidado do Inferno e 3 Espírito das Trevas", "q": 5, "x": 400000, "ob": "", "lv": 0},
+{"id": "lg-b-ilha-bios", "p": "B", "ins": ["in-ilha-bios"], "m": "1 Ceifador Ankou", "q": 10, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-b-templo-do-demonio-rei", "p": "B", "ins": ["in-templo-do-demonio-rei"], "m": "1 Deus Morroc", "q": 10, "x": 1000000, "ob": "", "lv": 0},
+{"id": "lg-b-laboratorio-werner", "p": "B", "ins": ["in-laboratorio-werner"], "m": "1 Fofinho", "q": 5, "x": 300000, "ob": "", "lv": 0},
+{"id": "lg-c-vila-dos-porings", "p": "C", "ins": ["in-vila-dos-porings"], "m": "1 Rei Poring", "q": 5, "x": 50000, "ob": "", "lv": 0},
+{"id": "lg-c-caverna-do-polvo", "p": "C", "ins": ["in-caverna-do-polvo"], "m": "1 Polvo Gigante", "q": 5, "x": 100000, "ob": "", "lv": 0},
+{"id": "lg-c-edda-do-quarto-crescente", "p": "C", "ins": ["in-edda-do-quarto-crescente"], "m": "1 Espectro de Ktullanux", "q": 10, "x": 1000000, "ob": "", "lv": 0},
+{"id": "lg-c-missao-os", "p": "C", "ins": ["in-missao-os"], "m": "1 Miguel", "q": 7, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-c-maldicao-de-glastheim", "p": "C", "ins": ["in-maldicao-de-glastheim"], "m": "1 Origem da Maldição e 1 Amdarais", "q": 5, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-c-base-militar", "p": "C", "ins": ["in-base-militar"], "m": "1 Malícia", "q": 7, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-c-laboratorio-de-wolfchev", "p": "C", "ins": ["in-laboratorio-de-wolfchev"], "m": "5 Cobaia Faminta e 10 Animal Faminto", "q": 10, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-c-memorial-cor", "p": "C", "ins": ["in-memorial-cor"], "m": "1 EL-A17T", "q": 7, "x": 600000, "ob": "", "lv": 0},
+{"id": "lg-c-fortaleza-voadora", "p": "C", "ins": ["in-fortaleza-voadora"], "m": "3 Espírito Imortal, 3 Habitante Imortal e 3 Convidado Imortal", "q": 7, "x": 400000, "ob": "", "lv": 0},
+{"id": "lg-c-caverna-de-mors", "p": "C", "ins": ["in-caverna-de-mors"], "m": "1 Necromante de Morroc", "q": 7, "x": 800000, "ob": "", "lv": 0},
+{"id": "lg-f-ortus-aqua", "p": "F", "ins": ["in-ortus-aqua"], "m": "1 Papilia Violeta", "q": 5, "x": 5000000, "ob": "", "lv": 0},
+{"id": "lg-f-jardim-secreto", "p": "F", "ins": ["in-jardim-secreto"], "m": "1 Kappa", "q": 5, "x": 5000000, "ob": "", "lv": 0},
+{"id": "lg-f-ruina-de-glastheim", "p": "F", "ins": ["in-ruina-de-glastheim"], "m": "1 Schmidt Corrompido", "q": 7, "x": 7000000, "ob": "", "lv": 0},
+{"id": "lg-f-mansao-da-desilusao", "p": "F", "ins": ["in-mansao-da-desilusao"], "m": "1 Schulang", "q": 7, "x": 12000000, "ob": "modo Fácil", "lv": 0},
+{"id": "lg-f-glastheim-infernal", "p": "F", "ins": ["in-glastheim-infernal"], "m": "1 Miragem de Amdarais", "q": 10, "x": 9000000, "ob": "", "lv": 0},
+{"id": "lg-f-tumulo-do-monarca", "p": "F", "ins": ["in-tumulo-do-monarca"], "m": "1 Monarca Lich", "q": 20, "x": 5000000, "ob": "Nv. 100", "lv": 100},
+{"id": "lg-f-espaco-infinito", "p": "F", "ins": ["in-espaco-infinito"], "m": "1 Tao Gunka Espacial", "q": 5, "x": 2000000, "ob": "", "lv": 0},
+{"id": "lg-f-fazenda-de-pitayas", "p": "F", "ins": ["in-fazenda-de-pitayas"], "m": "1 Árvore de Pitaya", "q": 5, "x": 7000000, "ob": "", "lv": 0},
+{"id": "lg-f-purificacao-do-santuario", "p": "F", "ins": ["in-purificacao-do-santuario"], "m": "5 Guarda de Rachel A e 5 Guarda de Rachel B", "q": 5, "x": 5000000, "ob": "", "lv": 0},
+{"id": "lg-f-edda-do-biolaboratorio", "p": "F", "ins": ["in-edda-do-biolaboratorio"], "m": "1 Espadachim Anônima", "q": 7, "x": 9000000, "ob": "", "lv": 0},
+{"id": "lg-x-ortus-aqua", "p": "X", "ins": ["in-ortus-aqua"], "m": "1 Papilia Rubra", "q": 7, "x": 7000000, "ob": "", "lv": 180},
+{"id": "lg-x-jardim-secreto", "p": "X", "ins": ["in-jardim-secreto"], "m": "1 Lambda", "q": 10, "x": 9000000, "ob": "", "lv": 180},
+{"id": "lg-x-queda-de-glastheim", "p": "X", "ins": ["in-queda-de-glastheim"], "m": "1 Schmidt Corrompido", "q": 10, "x": 9000000, "ob": "", "lv": 0},
+{"id": "lg-x-mansao-da-desilusao", "p": "X", "ins": ["in-mansao-da-desilusao"], "m": "1 Schulang", "q": 10, "x": 15000000, "ob": "modo Difícil", "lv": 200},
+{"id": "lg-x-glastheim-infernal", "p": "X", "ins": ["in-glastheim-infernal"], "m": "1 Miragem de Himmelmez", "q": 15, "x": 15000000, "ob": "", "lv": 0},
+{"id": "lg-x-tumulo-do-monarca", "p": "X", "ins": ["in-tumulo-do-monarca"], "m": "1 Monarca Lich", "q": 30, "x": 12000000, "ob": "Nv. 160", "lv": 160},
+{"id": "lg-x-queda-do-aeroplano", "p": "X", "ins": ["in-queda-do-aeroplano"], "m": "20 Derreting", "q": 5, "x": 7000000, "ob": "", "lv": 0},
+{"id": "lg-x-mausoleu-das-magoas", "p": "X", "ins": ["in-mausoleu-das-magoas"], "m": "1 Princesa Tiara", "q": 7, "x": 15000000, "ob": "", "lv": 0},
+{"id": "lg-x-arena-noturna", "p": "X", "ins": ["in-arena-noturna"], "m": "1 Ordre", "q": 5, "x": 12000000, "ob": "", "lv": 0},
+{"id": "lg-x-memorias-de-thanatos", "p": "X", "ins": ["in-memorias-de-thanatos"], "m": "1 Fragmento de Thanatos", "q": 10, "x": 20000000, "ob": "", "lv": 0},
 {"id": "lg-d-boneco-de-bafome-maldito", "p": "D", "ins": ["in-altar-do-selo"], "m": "Boneco de Bafomé Maldito", "q": 1, "x": 0, "ob": ""},
 {"id": "lg-d-coturnos-de-comissario", "p": "D", "ins": ["in-invasao-ao-aeroplano"], "m": "Coturnos de Comissário", "q": 5, "x": 0, "ob": ""},
 {"id": "lg-d-uniforme-de-comissario", "p": "D", "ins": ["in-invasao-ao-aeroplano"], "m": "Uniforme de Comissário", "q": 5, "x": 0, "ob": ""},
@@ -481,6 +494,14 @@ for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
   const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'eden',name:'Nível '+d.nv,d:[]});g.d.push(d)}
 for(const d of AL){let g=G.find(g=>g.id===d.g);if(!g)G.push(g={id:d.g,aba:'al',name:'Nível '+d.nv,d:[]});g.d.push(d)}
 for(const d of EV){let g=G.find(g=>g.id===d.gid);if(!g)G.push(g={id:d.gid,aba:'ev',name:d.gn,d:[]});g.d.push(d)}
+// Personagem: nível, linha da classe, missões de acesso feitas e filtro
+const CL={'Arcano':['Báculo de Apoio Místico','Báculo de Apoio Mágico','Arcano'],'Arcebispo':['Cajado de Apoio Exorcista','Maça de Apoio Divino','Divino'],'Bioquímico':['Clava de Apoio Químico','Espada de Apoio Botânico','Químico'],'Cavaleiro Rúnico':['Espada de Apoio Crítico','Lança de Apoio Draconiano','Rúnico'],'Ceifador de Almas':['Bastão de Apoio Ceifeiro','Bastão de Apoio Necromante','Xamânico'],'Feiticeiro':['Livro de Apoio Mágico','Cetro de Apoio Elemental','Mágico'],'Guardião Real':['Lança de Apoio Hoplita','Espada de Apoio Divino','Real'],'Insurgente':['Revólver de Apoio','Gatling de Apoio','Rebelde'],'Invocador (Doram)':['Cauda de Gato de Apoio Florestal','Cauda de Gato de Apoio Animal','Doram'],'Kagerou':['Huuma de Apoio Ninpou','Huuma de Apoio Togatana','Ninja'],'Mecânico':['Machado de Apoio Corporal','Maça de Apoio Mecânico','Mecânico'],'Mestre Estelar':['Grimório de Apoio Lunar','Grimório de Apoio Solar','Estelar'],'Musa':['Chicote de Apoio Temporal','Chicote de Apoio Musical','Musical'],'Oboro':['Huuma de Apoio Ninpou','Huuma de Apoio Togatana','Ninja'],'Renegado':['Arco de Apoio Triplo','Adaga de Apoio Versátil','Sinistro'],'Sentinela':['Arco de Apoio de Elite','Arco de Apoio Certeiro','Certeiro'],'Shura':['Soqueira de Apoio Espiritual','Punho de Apoio Corporal','Corporal'],'Sicário':['Katar de Apoio Crítico','Katar de Apoio Corporal','Mortal'],'Superaprendiz':['Varinha de Apoio','Espadim de Apoio','Aprendiz'],'Trovador':['Violino de Apoio Temporal','Violino de Apoio Musical','Musical']};
+const PK='eden-perfil-v1',PV='eden-perfil-visto-v1',need=d=>d.req&&!/^\d/.test(d.req)?d.req:'',ACS=[...new Set(IN.map(need).filter(Boolean))];
+const cleanP=o=>({nv:Math.min(275,Math.max(0,Math.floor(+o?.nv)||0)),cl:CL[o?.cl]?o.cl:'',ac:ACS.filter(a=>o?.ac?.includes?.(a)),fit:['n','a'].includes(o?.fit)?o.fit:''});
+let P=cleanP();try{P=cleanP(JSON.parse(localStorage.getItem(PK)))}catch{}
+const lvOK=(d,n=P.nv)=>!n||(n>=d.nv&&(!d.max||n<=d.max));
+const acOK=d=>{const a=need(d);return !a||P.ac.includes(a)||!!R[IN.find(x=>x.m===a)?.id]?.n};
+const fits=d=>!P.nv||!P.fit||(lvOK(d)&&(P.fit!=='a'||d.aba||acOK(d)));
 // Instâncias: R guarda, por id, n (vezes), q (total ganho), g (último ganho por vez) e ts (últimos registros [hora, ganho])
 const RK='eden-instancias-v1',H=36e5,DAY=24*H,RN={D:'Diário',3:'3 dias',7:'1 semana',qui:'Quinta-feira',sex:'Sexta-feira',fds:'Sábado e domingo'};
 const retn=r=>RN[r]||(r.slice(1)+(r==='h1'?' hora':' horas')),noq=d=>/^(Batalha|Acesso)/.test(d.pr);
@@ -510,39 +531,65 @@ const when=x=>{const m=Math.ceil((x-Date.now())/6e4),h=Math.floor(m/60);return h
 for(const d of IN){const [id,name]=d.nv<100?['in1','Nível 30 a 99']:d.nv<130?['in2','Nível 100 a 125']:d.nv<160?['in3','Nível 130 a 150']:d.nv<200?['in4','Nível 160 a 180']:['in5','Nível 200 a 240'];
   let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'in',name,d:[]});g.d.push(d);d.g=id;d.t=slug([d.m,d.pr,d.req,...LI.filter(l=>l.ins.includes(d.id)).map(l=>l.m),d.ep&&'ep'+d.ep,d.modo].join(' '))}
 const ligaRow=d=>{const h=hunts(d.id),s=swaps(d.id);if(!h.length&&!s.length)return '';
-  return `<tr data-l="${d.id}"><td class="nv"></td><td class="lg" colspan="4"><div class="lgs">${h.map(l=>`<button data-lg="${l.id}"><b>${PL[l.p]}</b> · ${l.m}${l.ob?' ('+l.ob+')':''} · ${coin(l.q)} · ${nf(l.x)} EXP</button>`).join('')}</div>${s.length?`<details><summary>Trocar itens por moedas (${s.length})</summary><div class="lgs">${s.map(l=>`<button data-cv="${l.id}">${l.m} · ${coin(l.q)}<b></b></button>`).join('')}</div></details>`:''}</td></tr>`};
-$('listin').innerHTML=G.filter(g=>g.aba==='in').map(g=>`<tr class="g lv" data-g="${g.id}"><td class="gt" colspan="5"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(d=>`<tr data-i="${d.id}"><td class="nv">${d.nv}</td><td class="mi">${d.m}<small>${[d.ep&&'EP '+d.ep,d.modo==='Solo'?'Solo':d.modo==='2+'?'2 ou mais':'',d.req&&'Requer '+d.req].filter(Boolean).join(' · ')}</small></td><td class="re">${retn(d.ret)}<small></small></td><td class="pz">${d.pr}<small></small></td><td class="fa"><div>${noq(d)?'':`<input id="q-${d.id}" type="number" min="0" inputmode="numeric" placeholder="${d.pr==='EXP'?'EXP':'Qtd.'}" aria-label="Ganho por vez em ${d.m}">`}<button data-reg id="r-${d.id}" aria-label="Registrar ${d.m}">Registrar</button></div></td></tr>`+ligaRow(d)).join('')).join('');
+  return `<tr data-l="${d.id}"><td class="nv"></td><td class="lg" colspan="4"><div class="lgs">${h.map(l=>`<button data-lg="${l.id}"${l.lv?` data-lv="${l.lv}"`:''}><b>${PL[l.p]}</b> · ${l.m}${l.ob&&!/^Nv/.test(l.ob)?' ('+l.ob+')':''} · ${coin(l.q)} · ${nf(l.x)} EXP${l.lv?' · Nv. '+l.lv+'+':''}</button>`).join('')}</div>${s.length?`<details><summary>Trocar itens por moedas (${s.length})</summary><div class="lgs">${s.map(l=>`<button data-cv="${l.id}">${l.m} · ${coin(l.q)}<b></b></button>`).join('')}</div></details>`:''}</td></tr>`};
+$('listin').innerHTML=G.filter(g=>g.aba==='in').map(g=>`<tr class="g lv" data-g="${g.id}"><td class="gt" colspan="5"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(d=>`<tr data-i="${d.id}"><td class="nv">${d.nv}</td><td class="mi">${d.m}<small>${[d.ep&&'EP '+d.ep,d.modo==='Solo'?'Solo':d.modo==='2+'?'2 ou mais':'',need(d)?'':d.req&&'Requer '+d.req].filter(Boolean).join(' · ')}</small>${need(d)?`<button class="ac" data-ac="${d.req}">Requer ${d.req}</button>`:''}</td><td class="re">${retn(d.ret)}<small></small></td><td class="pz">${d.pr}<small></small></td><td class="fa"><div>${noq(d)?'':`<input id="q-${d.id}" type="number" min="0" inputmode="numeric" placeholder="${d.pr==='EXP'?'EXP':'Qtd.'}" aria-label="Ganho por vez em ${d.m}">`}<button data-reg id="r-${d.id}" aria-label="Registrar ${d.m}">Registrar</button></div></td></tr>`+ligaRow(d)).join('')).join('');
 const lrow=Object.fromEntries([...document.querySelectorAll('tr[data-l]')].map(e=>[e.dataset.l,e]));for(const k in lrow)lrow[k].previousElementSibling.classList.add('has');
 const irow=Object.fromEntries([...document.querySelectorAll('tr[data-i]')].map(e=>[e.dataset.i,e])),IM=Object.fromEntries(IN.map(d=>[d.id,d]));
 function drawIn(){
-  const w=slug($('q').value.trim()),rf=$('ret').value,lf=$('lig').value,today=gd(Date.now());let n=0,td=0,av=0,shown=0,log=[];
+  const w=slug($('q').value.trim()),rf=$('ret').value,lf=$('lig').value,today=gd(Date.now());let n=0,td=0,av=0,wt=0,shown=0,log=[];
   for(const d of IN){const e=irow[d.id],r=R[d.id],x=back(d);
     if(r){n+=r.n;for(const a of r.ts){if(gd(a.t)===today)td++;log.push({...a,d})}}
-    if(!x)av++;
-    const kind=d.ret==='D'||d.ret==='3'?d.ret:d.ret[0]==='h'?'h':'s',ok=!((w&&!d.t.includes(w))||(rf&&kind!==rf)||(avail&&x)||(lf&&!(lf==='p'?hunts(d.id).some(l=>!did(l)):LI.some(l=>l.p===lf&&l.ins.includes(d.id)))));
+    const lv=lvOK(d);if(!x&&lv)av++;if(x)wt++;
+    const kind=d.ret==='D'||d.ret==='3'?d.ret:d.ret[0]==='h'?'h':'s',ok=!((w&&!d.t.includes(w))||(rf&&kind!==rf)||(avail&&(x||!lv))||!fits(d)||(lf&&!(lf==='p'?hunts(d.id).some(l=>!did(l)&&P.nv*1>=l.lv*(P.nv?1:0)):LI.some(l=>l.p===lf&&l.ins.includes(d.id)))));
     e.hidden=!ok||(!w&&F.has(d.g));e.dataset.ok=ok?1:'';if(ok)shown++;
-    e.className=(x?'wait':'ok')+(lrow[d.id]?' has':'');const lr=lrow[d.id];if(lr){lr.hidden=e.hidden;lr.className=x?'wait':'';
-      lr.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',did(LM[b.dataset.lg])));
-      lr.querySelectorAll('[data-cv]').forEach(b=>{const k=LG[b.dataset.cv]?.n;b.querySelector('b').textContent=k?' · '+k+'×':''})}e.querySelector('.re small').textContent=x?'Volta '+(x-Date.now()<DAY?'em ':'')+when(x):'Disponível';
+    e.className=(x?'wait':lv?'ok':'off')+(lrow[d.id]?' has':'');const lr=lrow[d.id];if(lr){lr.hidden=e.hidden;lr.className=x?'wait':'';
+      lr.querySelectorAll('[data-lg]').forEach(b=>{b.setAttribute('aria-pressed',did(LM[b.dataset.lg]));b.disabled=!!P.nv&&P.nv<LM[b.dataset.lg].lv});
+      lr.querySelectorAll('[data-cv]').forEach(b=>{const k=LG[b.dataset.cv]?.n;b.querySelector('b').textContent=k?' · '+k+'×':''})}e.querySelector('.re small').textContent=x?'Volta '+(x-Date.now()<DAY?'em ':'')+when(x):lv?'Disponível':P.nv<d.nv?'A partir do nível '+d.nv:'Só até o nível '+d.max;
+    const ab=e.querySelector('.ac');if(ab)ab.setAttribute('aria-pressed',acOK(d));
     e.querySelector('.pz small').textContent=r?.n?r.n+(r.n>1?' vezes':' vez')+(r.q?' · total '+nf(r.q):''):'';
     const i=e.querySelector('input');if(i&&document.activeElement!==i)i.value=r?.g||''}
   for(const g of mineG()){const e=heads[g.id];e.hidden=!g.d.some(d=>irow[d.id].dataset.ok);
     e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
-    e.querySelector('span').textContent=`${g.d.filter(d=>!back(d)).length} de ${g.d.length} disponíveis · ${nf(g.d.reduce((a,d)=>a+(R[d.id]?.n||0),0))} registros`}
+    e.querySelector('span').textContent=`${g.d.filter(d=>!back(d)&&lvOK(d)).length} de ${g.d.length} disponíveis · ${nf(g.d.reduce((a,d)=>a+(R[d.id]?.n||0),0))} registros`}
   let lh=0,lc=0,lx=0,lt=0;for(const l of LI){const a=LG[l.id];if(!a)continue;lt+=a.n*l.q;const k=a.ts.filter(t=>gd(t)===today).length;lc+=k*l.q;lx+=k*l.x;if(l.p!=='D'&&k)lh++;for(const t of a.ts)log.push({t,l})}
   $('lsum').textContent=`Hoje: ${lh} de 50 missões, ${coin(lc)} e ${nf(lx)} EXP · Total: ${nf(lt)} ${lt===1?'moeda':'moedas'}`;$('auto').setAttribute('aria-pressed',auto);
   $('lb').textContent='Vezes registradas';$('lc').textContent='Hoje';$('lm').textContent='Disponíveis';
   $('xb').textContent=nf(n);$('xc').textContent=nf(td);$('moe').textContent=av;
-  $('fill').style.width=(IN.length-av)/IN.length*100+'%';$('prog').textContent=`${IN.length-av} de ${IN.length} em espera · ${shown} na lista`;
+  $('fill').style.width=wt/IN.length*100+'%';$('prog').textContent=`${wt} de ${IN.length} em espera · ${shown} na lista`;
   $('none').hidden=!!shown;$('undo').disabled=!undos.in.length;$('clr').disabled=!n&&!lt;
   $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
   log.sort((a,b)=>b.t-a.t);
   $('log').innerHTML=log.slice(0,30).map(a=>a.l?`<li><span>${PL[a.l.p]}: ${a.l.m}<small>${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${coin(a.l.q)}${a.l.x?' · '+nf(a.l.x)+' EXP':''}</small></span><button data-dl="${a.l.id}" data-t="${a.t}" aria-label="Apagar ${a.l.m}">×</button></li>`:`<li><span>${a.d.m}<small>${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.g?' · '+nf(a.g)+' '+a.d.pr:''}</small></span><button data-del="${a.d.id}" data-t="${a.t}" aria-label="Apagar registro de ${a.d.m}">×</button></li>`).join('')||'<li>Nenhum registro ainda.</li>'}
+const TN={eden:'Grupo do Éden',al:'Além do Limite',in:'Instâncias',ev:'Evento de Evolução'};
+function openAt(d,n){const ok=d.filter(x=>lvOK(x,n)).length,nx=Math.min(...d.filter(x=>x.nv>n).map(x=>x.nv));return {ok,nx:nx<999?nx:0,more:d.filter(x=>x.nv===nx).length}}
+function showP(){
+  $('perf').textContent=P.nv?'Nv. '+P.nv+(P.cl?' · '+P.cl:''):'Informar personagem';$('fit').hidden=!P.nv;$('fit').value=P.fit==='a'&&tab!=='in'?'n':P.fit;
+  if(!P.nv){$('ind').textContent='Toque em “Informar personagem” para ver só o conteúdo do seu nível.';return}
+  const d=mine(),o=openAt(d,P.nv),un=tab==='in'?'instâncias':'missões';let x=o.ok?`${o.ok} de ${d.length} ${un} no seu nível.`:`Nada liberado no nível ${P.nv} ainda.`;
+  if(o.nx)x+=` No nível ${o.nx} ${o.more>1?'abrem '+(o.ok?'mais ':'')+o.more:'abre '+(o.ok?'mais ':'')+'1'}.`;
+  if(tab==='in'){const k=d.filter(i=>lvOK(i)&&!back(i)),c=i=>hunts(i.id).filter(l=>!did(l)&&P.nv>=l.lv).reduce((a,l)=>Math.max(a,l.q),0),b=k.filter(acOK).sort((a,b)=>c(b)-c(a)||b.nv-a.nv)[0],f=k.filter(i=>!acOK(i)).length;
+    if(b)x+=` Sugestão: ${b.m}`+(c(b)?` (${coin(c(b))} na Liga).`:'.');if(f)x+=` ${f} ${f>1?'pedem uma missão':'pede uma missão'} de acesso: toque em “Requer” se já fez.`}
+  else{const b=d.filter(i=>lvOK(i)&&!S[i.id]&&i.b).sort((a,b)=>b.b-a.b)[0];if(b)x+=` Maior EXP pendente: ${Array.isArray(b.m)?b.m.join(', '):b.m} (${nf(b.b)} base).`}
+  if(tab==='ev'&&P.cl){const w=CL[P.cl];x+=` Armas de Apoio de ${P.cl}: ${w[0]} ou ${w[1]}. Manopla Sombria de Apoio ${w[2]}.`}
+  $('ind').textContent=x}
+function keepP(){try{localStorage.setItem(PK,JSON.stringify(P))}catch{}bd=true;draw();clearTimeout(timer);timer=setTimeout(save,500)}
+let dac=[];
+function prev(){const n=Math.min(275,+$('pn').value||0);
+  $('res').innerHTML=Object.keys(TN).map(k=>{const d=TB[k].d,o=openAt(d,n);return `<li><span>${TN[k]}</span><b>${!n?'–':o.ok?o.ok+' de '+d.length:'A partir do nível '+o.nx}</b></li>`}).join('');
+  const v=IN.filter(d=>need(d)&&(!n||lvOK(d,n))).map(need),s=new Set(v);
+  $('acs').innerHTML=ACS.filter(a=>s.has(a)).map(a=>`<button type="button" data-pa="${a}" aria-pressed="${dac.includes(a)}">${a}</button>`).join('')||'<p>Nenhuma no seu nível.</p>';$('nac').textContent=`(${ACS.filter(a=>s.has(a)&&dac.includes(a)).length} de ${s.size})`}
+function openP(){dac=[...P.ac];$('pn').value=P.nv||'';$('pc').value=P.cl;prev();if(!$('dlg').open)$('dlg').showModal()}
+$('pc').insertAdjacentHTML('beforeend',Object.keys(CL).map(c=>`<option>${c}</option>`).join(''));
+const seenP=()=>{try{localStorage.setItem(PV,'1')}catch{}};
+$('perf').onclick=openP;$('pn').oninput=prev;$('skip').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',seenP);
+$('acs').onclick=e=>{const b=e.target.closest('[data-pa]');if(!b)return;const a=b.dataset.pa;dac=dac.includes(a)?dac.filter(x=>x!==a):[...dac,a];prev();$('acs').querySelector(`[data-pa="${a}"]`)?.focus()};
+$('pf').onsubmit=e=>{e.preventDefault();const first=!P.nv;P=cleanP({nv:$('pn').value,cl:$('pc').value,ac:dac,fit:first?'n':P.fit});$('dlg').close();keepP()};
+$('fit').onchange=e=>{P.fit=e.target.value;keepP()};
 function keepR(){try{localStorage.setItem(RK,JSON.stringify(R));localStorage.setItem(LK,JSON.stringify(LG))}catch{}bd=true;draw();clearTimeout(timer);timer=setTimeout(save,500)}
 const pushU=()=>{undos.in.push(snap());if(undos.in.length>50)undos.in.shift()};
 function changeL(fn){pushU();fn();keepR()}
 function changeR(id,fn){pushU();const r=R[id]=R[id]||{n:0,q:0,g:0,ts:[]};fn(r);keepR()}
-function reg(id){const h=hunts(id),one=h.length===1&&!did(h[0])?h[0]:null,g=pos($('q-'+id)?.value);changeR(id,r=>{r.n++;r.q+=g;r.g=g;r.ts=[...r.ts,{t:Date.now(),g}].slice(-50);if(auto&&one)addL(one)});
+function reg(id){const h=hunts(id),hl=h.filter(l=>!P.nv||P.nv>=l.lv),one=hl.length===1&&!did(hl[0])?hl[0]:null,g=pos($('q-'+id)?.value);changeR(id,r=>{r.n++;r.q+=g;r.g=g;r.ts=[...r.ts,{t:Date.now(),g}].slice(-50);if(auto&&one)addL(one)});
   $('msg').textContent=IM[id].m+' registrada'+(auto&&one?', +'+coin(one.q)+' da Liga.':auto&&h.length>1&&h.some(l=>!did(l))?'. Marque a missão da Liga que você fez.':'.')}
 const mineG=()=>G.filter(g=>g.aba===tab);
 const rowal=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc} <small>${d.pos}</small></td><td class="xp"></td></tr>`;
@@ -559,18 +606,18 @@ function draw(){
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
   document.querySelectorAll('.oe,.oa,.ov,.oi').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
   document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
-  if(tab==='in')return drawIn();
+  showP();if(tab==='in')return drawIn();
   for(const d of ALL){const s=S[d.id]||0,e=rows[d.id],k=s||1,ev=tab==='ev';if(d.aba!==tab){match[d.id]=false;continue}
     const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
     if(s){b+=eb;c+=ec;q+=d.q;n++}
-    e.classList.toggle('on',!!s);e.querySelector('input').checked=!!s;
+    e.classList.toggle('on',!!s);e.classList.toggle('off',!lvOK(d));e.querySelector('input').checked=!!s;
     if(tab==='al')e.querySelector('.xp').innerHTML=nf(eb)+`<small>classe ${nf(ec)}</small>`;
     else if(ev){
       e.querySelector('.rw').innerHTML=[...(d.q?[d.q+(d.q>1?' Certificados':' Certificado')+' de Missão']:[]),...d.it].map(x=>`<span>${x}</span>`).join('')+(B.prem?d.pr.map(x=>`<span class="pr">${x} (Premium)</span>`).join(''):'')||'Só EXP';
       e.querySelector('.xp').innerHTML=d.b?nf(eb)+(d.c?`<small>classe ${nf(ec)}</small>`:'<small>só base</small>'):'<small>sem EXP</small>'}
     else e.querySelector('.dbl').setAttribute('aria-pressed',s===2),
     e.querySelector('.xp').innerHTML=nf(eb)+'<small>'+(eb===ec?'':'<span>classe '+nf(ec)+'</span> ')+'<span>'+d.q+(d.q>1?' moedas':' moeda')+'</span></small>';
-    if(!drag){match[d.id]=!((tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
+    if(!drag){match[d.id]=!((tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||!fits(d)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
     if(match[d.id]){shown++;if(s)on++}}
   box(VIS(),on,shown);const N=mine().length;
   for(const g of G){if(g.aba==='in')continue;const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
@@ -589,7 +636,7 @@ function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;const u=undos[
 async function save(){
   if(!ref||!ready||busy||!(bd||Object.keys(dirty).length))return;
   busy=true;const sent=dirty,sb=bd;dirty={};bd=false;
-  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al},inst:JSON.parse(JSON.stringify(R)),liga:JSON.parse(JSON.stringify(LG))});$('msg').textContent='Marcações salvas na sua conta.'}
+  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al},inst:JSON.parse(JSON.stringify(R)),liga:JSON.parse(JSON.stringify(LG)),perfil:{...P}});$('msg').textContent='Marcações salvas na sua conta.'}
   catch{dirty={...sent,...dirty};bd=bd||sb;$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
   busy=false;if(bd||Object.keys(dirty).length)save();
 }
@@ -613,6 +660,7 @@ let px=0,py=0;$('sc').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY
 $('sc').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){changeR(x.dataset.del,r=>{const i=r.ts.findIndex(a=>a.t===+x.dataset.t);if(i<0)return;r.q=Math.max(0,r.q-r.ts[i].g);r.n=Math.max(0,r.n-1);r.ts=r.ts.filter((_,j)=>j!==i)});return}
   const y=e.target.closest('[data-dl]');if(y){changeL(()=>delL(LM[y.dataset.dl],+y.dataset.t));return}
   const h=e.target.closest('[data-lg]');if(h){const l=LM[h.dataset.lg];changeL(()=>{if(did(l)){const a=LG[l.id].ts;delL(l,a[a.length-1])}else addL(l)});$('msg').textContent=did(l)?'+'+coin(l.q)+' da Liga.':'Missão da Liga desmarcada.';return}
+  const ac=e.target.closest('[data-ac]');if(ac){const a=ac.dataset.ac;P.ac=P.ac.includes(a)?P.ac.filter(x=>x!==a):[...P.ac,a];keepP();$('msg').textContent=P.ac.includes(a)?'Acesso marcado: '+a+'.':'Acesso desmarcado: '+a+'.';return}
   const v=e.target.closest('[data-cv]');if(v){const l=LM[v.dataset.cv];changeL(()=>addL(l));$('msg').textContent=l.m+': +'+coin(l.q)+'.';return}
   const r=e.target.closest('tbody tr');if(!r||r.dataset.l)return;
   if(r.dataset.i){if(e.target.closest('[data-reg]'))reg(r.dataset.i);return}const k=r.dataset.m;
@@ -648,6 +696,7 @@ $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
 $('undo').onclick=()=>{if(tab==='in'){const s=undos.in.pop();if(s){({R,LG}=JSON.parse(s));keepR();$('msg').textContent='Alteração desfeita.'}return}const o=undos[tab].pop();if(o)put(o)};
 $('clr').onclick=()=>{if(tab==='in'){pushU();R={};LG={};keepR();$('msg').textContent='Registros apagados. Use Desfazer para voltar.';return}change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
 draw();
+let visto=false;try{visto=!!localStorage.getItem(PV)}catch{}if(!P.nv&&!visto)openP();
 (async()=>{
   try{
     const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
@@ -656,7 +705,7 @@ draw();
     ref=db.doc('data/users/'+id+'/progresso');
     ref.onSnapshot(s=>{
       if(s.metadata?.fromCache||busy||drag)return;
-      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);if(x.inst){R=cleanR(x.inst);try{localStorage.setItem(RK,JSON.stringify(R))}catch{}}if(x.liga){LG=cleanL(x.liga);try{localStorage.setItem(LK,JSON.stringify(LG))}catch{}}B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
+      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);if(x.inst){R=cleanR(x.inst);try{localStorage.setItem(RK,JSON.stringify(R))}catch{}}if(x.perfil?.nv){P=cleanP(x.perfil);try{localStorage.setItem(PK,JSON.stringify(P))}catch{}if($('dlg').open&&!$('pn').value)$('dlg').close()}if(x.liga){LG=cleanL(x.liga);try{localStorage.setItem(LK,JSON.stringify(LG))}catch{}}B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
       if(!ready){ready=true;$('msg').textContent='Marcações salvas na sua conta.';save()}
     },()=>{$('msg').textContent='Marcações salvas só neste navegador.'});
   }catch{$('msg').textContent='Marcações salvas só neste navegador.'}
