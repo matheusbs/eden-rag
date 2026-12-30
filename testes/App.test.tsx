@@ -304,7 +304,7 @@ it('excluir um personagem pede confirmação e mantém os outros', async () => {
   await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
   await tocar('button', 'Criar outro personagem');
   await tocar('button', 'Excluir este personagem');
-  expect(screen.getByText(/^Excluir Personagem 2\?/)).toBeTruthy();
+  expect(screen.getByText('Excluir Personagem 2?')).toBeTruthy();
   await tocar('button', 'Cancelar');
   expect(screen.getByRole('button', { name: 'Personagem: Personagem 2' })).toBeTruthy();
   await tocar('button', 'Excluir este personagem');

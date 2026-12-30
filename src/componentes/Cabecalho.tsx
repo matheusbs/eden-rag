@@ -11,6 +11,7 @@ import type { Executar } from '../estado/useQuadro';
 import { BarraDePersonagens } from './BarraDePersonagens';
 import { Botao } from './Botao';
 import { CampoDeNumero } from './CampoDeNumero';
+import { ModalDeConfirmacao } from './ModalDeConfirmacao';
 import { Seletor } from './Seletor';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
@@ -30,7 +31,7 @@ function acessosDoNivel(estado: Estado): string[] {
   return MISSOES_DE_ACESSO.filter((acesso) => uteis.has(acesso));
 }
 
-type Painel = 'acessos' | 'personagem' | 'excluir';
+type Painel = 'acessos' | 'personagem';
 
 interface Props {
   elenco: Elenco;
@@ -41,6 +42,7 @@ interface Props {
 export function Cabecalho({ elenco, estado, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
+  const [excluindo, definirExcluindo] = useState(false);
   const [painel, definirPainel] = useState<Painel | null>(null);
   const alternarPainel = (qual: Painel) =>
     definirPainel(painel === qual ? null : qual);
@@ -60,8 +62,8 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
             ) : null}
             <BarraDePersonagens
               elenco={elenco}
-              painel={painel === 'acessos' ? null : painel}
-              aoExcluir={() => alternarPainel('excluir')}
+              editando={painel === 'personagem'}
+              aoExcluir={() => definirExcluindo(true)}
               aoEditar={() => alternarPainel('personagem')}
               executar={executar}
             />
@@ -147,21 +149,14 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
           </View>
         </View>
       ) : null}
-      {painel === 'excluir' ? (
-        <View style={[estilos.painel, { borderColor: cores.linha }]}>
-          <View style={[estilos.conteudo, estilos.acessos]}>
-            <Texto style={estilos.explicacao}>
-              {`Excluir ${nomeDoAtivo(elenco)}? As marcações, os registros e tudo mais dele serão apagados, sem volta.`}
-            </Texto>
-            <Botao titulo="Cancelar" aoPressionar={() => definirPainel(null)} />
-            <Botao
-              titulo="Excluir personagem"
-              destaque
-              aoPressionar={() => executar({ tipo: 'excluirPersonagem' })}
-            />
-          </View>
-        </View>
-      ) : null}
+      <ModalDeConfirmacao
+        aberto={excluindo}
+        titulo={`Excluir ${nomeDoAtivo(elenco)}?`}
+        mensagem="As marcações, os registros e tudo mais deste personagem serão apagados. Não dá para desfazer."
+        confirmacao="Excluir personagem"
+        aoConfirmar={() => executar({ tipo: 'excluirPersonagem' })}
+        aoCancelar={() => definirExcluindo(false)}
+      />
       {painel === 'acessos' ? (
         <ScrollView
           style={[estilos.painel, { borderColor: cores.linha }]}

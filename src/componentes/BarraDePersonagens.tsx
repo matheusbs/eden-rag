@@ -7,14 +7,14 @@ import { Seletor } from './Seletor';
 
 interface Props {
   elenco: Elenco;
-  painel: 'personagem' | 'excluir' | null;
+  editando: boolean;
   aoEditar: () => void;
   aoExcluir: () => void;
   executar: Executar;
 }
 
 /** Escolhe o personagem aberto; cada um guarda as próprias informações. */
-export function BarraDePersonagens({ elenco, painel, aoEditar, aoExcluir, executar }: Props) {
+export function BarraDePersonagens({ elenco, editando, aoEditar, aoExcluir, executar }: Props) {
   const { ativo, personagens } = elenco;
   /** Sair do campo antes confirma, no personagem certo, o que ainda estava sendo digitado. */
   const mudarDePersonagem: Executar = (acao) => {
@@ -38,14 +38,13 @@ export function BarraDePersonagens({ elenco, painel, aoEditar, aoExcluir, execut
       <Botao
         titulo="✎"
         descricao="Editar o nome do personagem"
-        ligado={painel === 'personagem'}
+        ligado={editando}
         sobreMadeira
         aoPressionar={aoEditar}
       />
       <Botao
         titulo="Excluir"
         descricao="Excluir este personagem"
-        ligado={painel === 'excluir'}
         desativado={personagens.length === 1}
         sobreMadeira
         aoPressionar={aoExcluir}
