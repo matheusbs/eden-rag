@@ -83,6 +83,8 @@ export function Quadro() {
     (mudanca: Partial<Filtros>) => definirFiltros((atuais) => ({ ...atuais, ...mudanca })),
     [],
   );
+  /** Muda a cada reset, para recriar os campos e apagar também o que só estava digitado. */
+  const [versao, definirVersao] = useState(0);
   const [abaDosFiltros, definirAbaDosFiltros] = useState(aba);
   if (abaDosFiltros !== aba) {
     definirAbaDosFiltros(aba);
@@ -135,6 +137,13 @@ export function Quadro() {
   const marcarTodos = (ids: string[]) =>
     executar({ tipo: 'marcar', ids, cumprida: situacaoDaCaixa(ids, marcacoes) !== true });
 
+  const resetarTudo = () => {
+    executar({ tipo: 'resetarTudo' });
+    definirFiltros(SEM_FILTROS);
+    definirVersao((atual) => atual + 1);
+    ultimaTocada.current = null;
+  };
+
   const hoje = inicioDoDia(diaDoJogo(agora));
   const desenharItem: SectionListRenderItem<Missao | Instancia, Secao> = ({ item }) => {
     const comuns = {
@@ -179,8 +188,9 @@ export function Quadro() {
   return (
     <View style={[estilos.tela, { backgroundColor: cores.fundo }]}>
       <View style={{ backgroundColor: cores.madeira, height: margens.top }} />
-      <Cabecalho estado={estado} executar={executar} />
+      <Cabecalho key={`topo-${versao}`} estado={estado} executar={executar} />
       <Resumo
+        key={`resumo-${versao}`}
         estado={estado}
         agora={agora}
         naLista={idsNaLista.length}
@@ -192,6 +202,8 @@ export function Quadro() {
         }
       />
       <BarraDeFiltros
+        key={`filtros-${versao}`}
+        aoResetar={resetarTudo}
         estado={estado}
         agora={agora}
         filtros={filtros}
@@ -201,6 +213,7 @@ export function Quadro() {
         executar={executar}
       />
       <SectionList
+        key={`lista-${versao}`}
         ref={lista}
         sections={secoes}
         keyExtractor={({ id }) => id}

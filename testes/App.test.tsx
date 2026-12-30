@@ -147,7 +147,7 @@ it('marcar o grupo recolhe, e limpar pode ser desfeito', async () => {
   await tocar('checkbox', 'Marcar Nível 100');
   expect(screen.getByText(/^20 de 117 missões cumpridas/)).toBeTruthy();
   expect(screen.queryByRole('checkbox', { name: 'Filtro dos Sonhos, nível 100' })).toBeNull();
-  await tocar('button', 'Limpar tudo');
+  await tocar('button', 'Limpar aba');
   expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
   await tocar('button', 'Desfazer');
   expect(screen.getByText(/^20 de 117 missões cumpridas/)).toBeTruthy();
@@ -240,4 +240,25 @@ it('mostra em que nível a pessoa fica com as missões marcadas', async () => {
   await fireEvent.changeText(screen.getByLabelText('Porcentagem de EXP no nível atual'), '90');
   await avancar(600);
   expect(screen.getByText('nível 103 (38%)')).toBeTruthy();
+});
+
+it('resetar tudo pede confirmação, limpa os campos e salva o quadro vazio', async () => {
+  await abrir();
+  await fireEvent.changeText(screen.getByLabelText('Nível de base'), '165');
+  await avancar(600);
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'filtro');
+
+  await tocar('button', 'Resetar tudo');
+  expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
+  await tocar('button', 'Cancelar o reset');
+  expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
+
+  await tocar('button', 'Resetar tudo');
+  await tocar('button', /^Confirmar: apagar tudo/);
+  expect(await screen.findByText('0 de 117 missões cumpridas · 117 na lista')).toBeTruthy();
+  expect(screen.getByLabelText('Nível de base').props.value).toBe('');
+  expect(screen.getByLabelText('Buscar').props.value).toBe('');
+  await avancar(500);
+  expect(await salvo()).toMatchObject({ marcacoes: {}, personagem: { nivel: 0 } });
 });

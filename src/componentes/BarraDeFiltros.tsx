@@ -9,6 +9,7 @@ import { contar, formatarNumero } from '../dominio/texto';
 import type { AbaDeMissao, Bonus, Estado, FiltroDePersonagem } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
+import { BotaoDeResetar } from './BotaoDeResetar';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor, type Opcao } from './Seletor';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
@@ -151,6 +152,7 @@ interface Props {
   mudarFiltros: (mudanca: Partial<Filtros>) => void;
   podeDesfazer: boolean;
   podeLimpar: boolean;
+  aoResetar: () => void;
   executar: Executar;
 }
 
@@ -161,6 +163,7 @@ export function BarraDeFiltros({
   mudarFiltros,
   podeDesfazer,
   podeLimpar,
+  aoResetar,
   executar,
 }: Props) {
   const cores = useCores();
@@ -264,10 +267,11 @@ export function BarraDeFiltros({
           aoPressionar={() => executar({ tipo: 'desfazer' })}
         />
         <Botao
-          titulo="Limpar tudo"
+          titulo="Limpar aba"
           desativado={!podeLimpar}
           aoPressionar={() => executar({ tipo: 'limparAba' })}
         />
+        <BotaoDeResetar key={aba} aoResetar={aoResetar} />
       </Faixa>
       {temMissoes ? (
         <FaixaDeBonus key={aba} aba={aba} bonus={estado.bonus[aba]} executar={executar} />

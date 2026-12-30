@@ -7,7 +7,13 @@ import {
   MISSOES,
   TODAS_AS_MISSOES,
 } from '../dados/catalogo';
-import { lerBonus, lerInteiro, lerPersonagem, LIMITE_DO_HISTORICO } from './estado';
+import {
+  criarEstadoInicial,
+  lerBonus,
+  lerInteiro,
+  lerPersonagem,
+  LIMITE_DO_HISTORICO,
+} from './estado';
 import { SEM_BONUS } from './experiencia';
 import { cacadasPendentes, feitaHoje } from './liga';
 import { combinaComPersonagem } from './requisitos';
@@ -35,6 +41,7 @@ export type Acao =
   | { tipo: 'apagarRegistroDaLiga'; id: string; horario: number }
   | { tipo: 'alternarSomaDaLiga' }
   | { tipo: 'limparAba' }
+  | { tipo: 'resetarTudo' }
   | { tipo: 'desfazer' };
 
 type ParteReversivel = Pick<Estado, 'marcacoes' | 'foraDaLista' | 'registros' | 'liga' | 'diaDaSemanal'>;
@@ -384,6 +391,11 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
       return mudar(quadro, { somarLigaAoRegistrar: !estado.somarLigaAoRegistrar });
     case 'limparAba':
       return limparAba(quadro);
+    case 'resetarTudo':
+      return {
+        ...criarQuadro({ ...criarEstadoInicial(agora), aba: estado.aba }),
+        mensagem: 'Tudo apagado. O quadro voltou ao início.',
+      };
     case 'desfazer':
       return desfazer(quadro);
   }

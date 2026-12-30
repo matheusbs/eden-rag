@@ -319,3 +319,17 @@ it('mudar de nível zera a porcentagem de EXP, mas mudar de classe não', () => 
   const subiu = executar(quadro, [{ tipo: 'mudarPersonagem', mudanca: { nivel: 101 } }]);
   expect(subiu.estado.personagem.progresso).toBe(0);
 });
+
+it('resetar tudo volta ao estado inicial em todas as abas, sem desfazer', () => {
+  const { estado, desfazer } = executarEmNovo([
+    { tipo: 'mudarPersonagem', mudanca: { nivel: 165, progresso: 40, classe: 'Arcano' } },
+    { tipo: 'marcar', ids: [FILTRO, 'ev-caca-1-10-fabre'], cumprida: true },
+    { tipo: 'mudarBonus', aba: 'evento', mudanca: { manualBase: 100 } },
+    { tipo: 'tirarDaLista', ids: [PALHACO] },
+    { tipo: 'registrar', id: 'in-hospital-abandonado', ganho: 1 },
+    { tipo: 'mudarAba', aba: 'limite' },
+    { tipo: 'resetarTudo' },
+  ]);
+  expect(estado).toEqual(criarEstado({ aba: 'limite' }));
+  expect(Object.values(desfazer).flat()).toEqual([]);
+});
