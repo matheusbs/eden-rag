@@ -1,3 +1,4 @@
+import { useContext } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { INSTANCIAS, MISSOES } from '../dados/catalogo';
@@ -8,7 +9,8 @@ import { formatarNumero } from '../dominio/texto';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { PrevisaoDeNivel } from './PrevisaoDeNivel';
-import { useCores, useTelaLarga } from './tema';
+import { Secao } from './Secao';
+import { DentroDoPainel, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 interface DadosDoResumo {
@@ -82,14 +84,15 @@ interface Props {
 export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
   const cores = useCores();
   const telaLarga = useTelaLarga();
+  const noPainel = useContext(DentroDoPainel);
   const { numeros, progresso, descricao } =
     estado.aba === 'instancias'
       ? resumirInstancias(estado, agora)
       : resumirMissoes(estado.aba, estado);
   const suave = { color: cores.suave };
   return (
-    <View>
-      <View style={estilos.conteudo}>
+    <Secao titulo="Progresso" nota={mensagem}>
+      <View style={[estilos.conteudo, noPainel && estilos.semMargem]}>
         <View style={estilos.numeros}>
           {numeros.map(({ nome, valor }, indice) => (
             <View key={indice}>
@@ -119,15 +122,17 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
         </View>
         <View style={estilos.situacao}>
           <Texto style={suave}>{`${descricao} · ${naLista} na lista`}</Texto>
-          <Texto aria-live="polite" style={suave}>
-            {mensagem}
-          </Texto>
+          {noPainel ? null : (
+            <Texto aria-live="polite" style={suave}>
+              {mensagem}
+            </Texto>
+          )}
         </View>
         {estado.aba === 'instancias' ? null : (
           <PrevisaoDeNivel aba={estado.aba} estado={estado} executar={executar} />
         )}
       </View>
-    </View>
+    </Secao>
   );
 }
 
@@ -138,6 +143,8 @@ const estilos = StyleSheet.create({
     paddingVertical: 8,
     gap: 6,
   },
+  /** O bloco do painel já tem as margens. */
+  semMargem: { paddingHorizontal: 0, paddingVertical: 0 },
   numeros: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   barra: { height: 4, overflow: 'hidden' },
   preenchido: { height: '100%' },

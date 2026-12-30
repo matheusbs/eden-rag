@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
-import { FONTES, RAIO, useCores } from './tema';
+import { FONTES, RAIO, useAlturaDoControle, useCores } from './tema';
 
 const ESPERA_AO_DIGITAR = 500;
 
@@ -25,6 +25,7 @@ export function CampoDeNumero({
   opcional = false,
 }: Props) {
   const cores = useCores();
+  const altura = useAlturaDoControle();
   /** Só existe enquanto a pessoa digita; fora disso o campo mostra o valor salvo. */
   const [rascunho, definirRascunho] = useState<string | null>(null);
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -59,6 +60,7 @@ export function CampoDeNumero({
       style={[
         estilos.campo,
         {
+          minHeight: altura,
           color: cores.texto,
           borderColor: valor || opcional ? cores.borda : cores.ouro,
           backgroundColor: cores.campo,
@@ -71,7 +73,6 @@ export function CampoDeNumero({
 const estilos = StyleSheet.create({
   campo: {
     width: 64,
-    minHeight: 40,
     paddingHorizontal: 6,
     borderWidth: 1,
     borderRadius: RAIO,

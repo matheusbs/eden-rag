@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Texto } from './Texto';
-import { RAIO, useCores } from './tema';
+import { RAIO, useAlturaDoControle, useCores } from './tema';
 
 interface Props {
   titulo: string;
@@ -29,6 +29,7 @@ export function Botao({
   style,
 }: Props) {
   const cores = useCores();
+  const altura = useAlturaDoControle();
   const corBase = perigo ? cores.perigo : destaque ? cores.acento : cores.texto;
   // A aba aberta é preenchida; filtros e opções ligados só ganham um tom.
   const ehAba = papel === 'tab';
@@ -47,6 +48,7 @@ export function Botao({
       style={({ pressed }) => [
         estilos.botao,
         {
+          minHeight: altura,
           borderColor: ligado ? cores.acento : destaque || perigo ? corBase : cores.borda,
           backgroundColor: ligado ? fundoLigado : cores.campo,
           opacity: desativado ? 0.45 : pressed ? 0.7 : 1,
@@ -63,7 +65,6 @@ export function Botao({
 
 const estilos = StyleSheet.create({
   botao: {
-    minHeight: 40,
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderWidth: 1,

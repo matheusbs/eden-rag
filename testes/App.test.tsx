@@ -325,3 +325,36 @@ it('nas cavernas ilusionais, mostra a entrada até liberar o acesso e filtra a A
   await tocar('button', 'Marcar toda a lista');
   expect(screen.getByText('214.500.000')).toBeTruthy();
 });
+
+describe('no computador, com o painel lateral', () => {
+  beforeEach(() => {
+    const janela = { width: 1600, height: 900, scale: 1, fontScale: 1 };
+    jest.spyOn(jest.requireActual('react-native'), 'useWindowDimensions').mockReturnValue(janela);
+  });
+
+  it('separa os blocos e deixa as ações junto da lista', async () => {
+    await abrir();
+    expect(screen.getByText('Personagem')).toBeTruthy();
+    expect(screen.getByText('Progresso')).toBeTruthy();
+    await tocar('button', 'Marcar toda a lista');
+    expect(screen.getByText(/^117 de 117 missões cumpridas/)).toBeTruthy();
+    await tocar('button', 'Desfazer');
+    expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
+  });
+
+  it('o bônus abre pelo título e mostra o que está valendo', async () => {
+    await abrir();
+    expect(screen.queryByText('Manual base')).toBeNull();
+    await tocar('button', 'Bônus de EXP: nenhum');
+    await tocar('button', 'Kafra dos Biscoitos: +5% de EXP de classe');
+    expect(screen.getByText('+0% base, +5% classe')).toBeTruthy();
+  });
+
+  it('limpar filtros volta a mostrar tudo', async () => {
+    await abrir();
+    await fireEvent.changeText(screen.getByLabelText('Buscar'), 'venatu');
+    expect(await screen.findByText(/2 na lista$/)).toBeTruthy();
+    await tocar('button', 'Limpar filtros');
+    expect(await screen.findByText(/117 na lista$/)).toBeTruthy();
+  });
+});

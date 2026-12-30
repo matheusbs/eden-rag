@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Texto } from './Texto';
-import { CORTINA, RAIO, useCores } from './tema';
+import { CORTINA, RAIO, useAlturaDoControle, useCores } from './tema';
 
 export interface Opcao<T extends string> {
   valor: T;
@@ -24,6 +24,7 @@ export function Seletor<T extends string>({
   aoEscolher,
 }: PropsDoSeletor<T>) {
   const cores = useCores();
+  const altura = useAlturaDoControle();
   const [aberto, definirAberto] = useState(false);
   const escolhida = opcoes.find((opcao) => opcao.valor === valor);
   return (
@@ -35,7 +36,7 @@ export function Seletor<T extends string>({
         onPress={() => definirAberto(true)}
         style={[
           estilos.campo,
-          { borderColor: cores.borda, backgroundColor: cores.campo },
+          { minHeight: altura, borderColor: cores.borda, backgroundColor: cores.campo },
         ]}
       >
         <Texto
@@ -82,7 +83,6 @@ export function Seletor<T extends string>({
 
 const estilos = StyleSheet.create({
   campo: {
-    minHeight: 40,
     paddingHorizontal: 11,
     borderWidth: 1,
     borderRadius: RAIO,

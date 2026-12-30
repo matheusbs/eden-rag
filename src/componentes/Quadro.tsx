@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView,
   SectionList, StyleSheet, View, type SectionListRenderItem } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { itensDaAba } from '../dados/catalogo';
+import { ABAS, itensDaAba } from '../dados/catalogo';
 import { AGENTE_JOEL, ENTRADAS } from '../dados/entradas';
 import { nomeDoAtivo } from '../dominio/elenco';
 import { calcularExp } from '../dominio/experiencia';
@@ -23,6 +23,7 @@ import { formatarNumero } from '../dominio/texto';
 import type { Estado, Instancia, Missao } from '../dominio/tipos';
 import { useQuadro } from '../estado/useQuadro';
 import { BarraDeFiltros } from './BarraDeFiltros';
+import { AcoesDaLista } from './AcoesDaLista';
 import { Botao } from './Botao';
 import { BotaoDeMapa } from './BotaoDeMapa';
 import { Cabecalho } from './Cabecalho';
@@ -203,6 +204,18 @@ export function Quadro() {
   const podeLimpar =
     aba === 'instancias' ? temRegistros : itensDaAba(aba).some(({ id }) => marcacoes[id]);
 
+  const marcarTudo =
+    aba !== 'instancias' && idsNaLista.length ? (
+      <Botao
+        titulo={
+          situacaoDaCaixa(idsNaLista, marcacoes) === true
+            ? 'Desmarcar toda a lista'
+            : 'Marcar toda a lista'
+        }
+        aoPressionar={() => marcarTodos(idsNaLista)}
+      />
+    ) : null;
+
   const topo = (
     <>
       <Cabecalho key={`topo-${chaveDosCampos}`} elenco={elenco} estado={estado} executar={executar} />
@@ -247,6 +260,21 @@ export function Quadro() {
           <Vidro>{topo}</Vidro>
         )}
         <Vidro style={[estilos.tela, temPainel && estilos.moldura]}>
+          {temPainel ? (
+            <View style={[estilos.barraDaLista, { borderColor: cores.linha }]}>
+              <Texto role="heading" aria-level={2} tamanho={22} titulo style={estilos.nomeDaAba}>
+                {ABAS.find(({ id }) => id === aba)?.nome}
+              </Texto>
+              {marcarTudo}
+              <AcoesDaLista
+                estado={estado}
+                buscando={!!filtros.busca}
+                podeDesfazer={desfazer[aba].length > 0}
+                podeLimpar={podeLimpar}
+                executar={executar}
+              />
+            </View>
+          ) : null}
           <SectionList
             key={`lista-${chaveDosCampos}`}
             ref={lista}
@@ -297,16 +325,7 @@ export function Quadro() {
             ListHeaderComponent={
               <View style={estilos.indicacao}>
                 <Texto style={estilos.frase}>{indicarConteudo(estado, agora)}</Texto>
-                {aba !== 'instancias' && idsNaLista.length ? (
-                  <Botao
-                    titulo={
-                      situacaoDaCaixa(idsNaLista, marcacoes) === true
-                        ? 'Desmarcar toda a lista'
-                        : 'Marcar toda a lista'
-                    }
-                    aoPressionar={() => marcarTodos(idsNaLista)}
-                  />
-                ) : null}
+                {temPainel ? null : marcarTudo}
                 {aba === 'ilusao' ? (
                   <View style={estilos.agencia}>
                     <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
@@ -337,6 +356,15 @@ const estilos = StyleSheet.create({
   carregando: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   lista: { flex: 1 },
   conteudo: { width: '100%', paddingHorizontal: 16 },
+  barraDaLista: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+  },
+  nomeDaAba: { flex: 1 },
   indicacao: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 10 },
   frase: { flex: 1, minWidth: 240 },
   agencia: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },

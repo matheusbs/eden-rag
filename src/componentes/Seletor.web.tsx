@@ -1,5 +1,5 @@
 import type { PropsDoSeletor } from './Seletor';
-import { FONTES, RAIO, useCores } from './tema';
+import { FONTES, RAIO, useAlturaDoControle, useCores } from './tema';
 
 export function Seletor<T extends string>({
   descricao,
@@ -8,13 +8,14 @@ export function Seletor<T extends string>({
   aoEscolher,
 }: PropsDoSeletor<T>) {
   const cores = useCores();
+  const altura = useAlturaDoControle();
   return (
     <select
       aria-label={descricao}
       value={valor}
       onChange={(evento) => aoEscolher(evento.target.value as T)}
       style={{
-        minHeight: 40,
+        minHeight: altura,
         minWidth: 0,
         maxWidth: 220,
         padding: '0 8px',
