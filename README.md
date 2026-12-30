@@ -10,7 +10,7 @@ Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 1
 - Quatro abas com contagem separada: Grupo do Éden, Além do Limite, Instâncias e Evento de Evolução
 - Instâncias: registro de cada vez feita, ganho do prêmio principal, tempo de retorno e histórico
 - Liga dos Desbravadores: missões de caça e trocas de itens ligadas a cada instância, com soma de moedas e EXP
-- Missões agrupadas, com grupos que recolhem e expandem
+- Missões agrupadas, com grupos que recolhem e expandem; um grupo completo recolhe sozinho e reabre quando algo volta a ficar pendente
 - Marcação em lote: arrastar pelas caixas, Shift + clique ou a caixa do grupo
 - "Não quero fazer": o ✕ tira uma missão ou instância da lista; ela fica numa listagem separada no fim e pode voltar
 - Busca, filtros por nível e local, e "Só pendentes"

@@ -644,7 +644,16 @@ const rows=Object.fromEntries([...document.querySelectorAll('tr[data-m]')].map(e
 const seen=()=>[...$(TB[tab].list).rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
 const box=(i,on,all)=>{i.checked=all>0&&on===all;i.indeterminate=on>0&&on<all;i.disabled=!all};
 
+// Grupo completo recolhe sozinho; quando algo volta a ficar pendente, abre de novo. CP guarda os grupos completos.
+const CK='eden-completos-v1';let CP=new Set;try{CP=new Set(JSON.parse(localStorage.getItem(CK)))}catch{}
+function autoFold(){
+  if(drag)return;let mudou=false;
+  for(const g of mineG()){const l=g.d.filter(d=>quer(d)&&fits(d)),ok=l.length>0&&l.every(d=>tab==='in'?back(d)>0:S[d.id]);
+    if(ok&&!CP.has(g.id)){CP.add(g.id);F.add(g.id);mudou=true;$('msg').textContent=g.name+': tudo feito, grupo recolhido.'}
+    else if(!ok&&CP.has(g.id)){CP.delete(g.id);F.delete(g.id);mudou=true}}
+  if(mudou)try{localStorage.setItem(CK,JSON.stringify([...CP]));localStorage.setItem(FK,JSON.stringify([...F]))}catch{}}
 function draw(){
+  autoFold();
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
   document.querySelectorAll('.oe,.oa,.ov,.oi').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
   document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
