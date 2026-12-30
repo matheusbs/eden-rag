@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadro do Éden</title>
-<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e, em outras abas, das missões Além do Limite (nível 175+) e do Evento de Evolução. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
+<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e, em outras abas, das missões Além do Limite (nível 175+) e do Evento de Evolução, e registro do farm de instâncias com tempo de retorno. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1a12,#f3e9e2);--dim:light-dark(#6d574b,#bba598);--line:light-dark(#e4d9d2,#3d2c24);--wood:light-dark(#5d3520,#3a2115);--stamp:light-dark(#c02a1c,#ff7a68);--tint:light-dark(#fbeeec,#33201b);--gold:#ffd25e}
@@ -26,7 +26,7 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
 </style>
-<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al">Além do Limite</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
+<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al" aria-label="Além do Limite"><i>Além do </i>Limite</button><button data-tab="in">Instâncias</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
 <div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div id="tm"><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
@@ -42,8 +42,9 @@ header h1{font-size:clamp(24px,4vw,34px)}
 <main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro ou item" aria-label="Buscar">
 <button class="oe" data-f="" aria-pressed="true">Todas</button><button class="oe" data-f="100" aria-pressed="false">Nv. 100 a 110</button><button class="oe" data-f="120" aria-pressed="false">Nv. 120 a 140</button>
 <select class="oe oa" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
-<button id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
-<div class="ctl in bon" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
+<select class="oi" id="ret" aria-label="Retorno"><option value="">Todos os retornos</option><option value="D">Diário</option><option value="3">3 dias</option><option value="s">Semanal</option><option value="h">Por hora</option></select><button class="oi" id="avail" aria-pressed="false">Só disponíveis</button>
+<button class="oe oa ov" id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
+<div class="ctl in bon oe oa ov" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
 <label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
 <button id="bis" aria-pressed="false" title="Kafra dos Biscoitos: +5% de EXP de classe por 30 minutos">Biscoiteira +5%</button></div>
 
@@ -92,8 +93,18 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inheri
 </style>
 <table class="oa" id="tal"><thead><tr><th class="ck"><input type="checkbox" id="visal" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Objetivo</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th></tr></thead><tbody id="listal"></tbody></table>
 <table class="ov" id="tev"><thead><tr><th class="ck"><input type="checkbox" id="visev" aria-label="Marcar todas as missões da lista"></th><th class="nv">Nv.</th><th class="mi">Missão</th><th class="rw">Recompensa</th><th class="xp">EXP</th></tr></thead><tbody id="listev"></tbody></table>
+<style>
+#tin{table-layout:fixed}#tin th{height:44px}#tin .nv{width:44px;color:var(--dim)}#tin .re{width:21%}#tin .pz{width:22%}#tin .fa{width:194px}
+#tin small,#hist small{display:block;font-size:13px;font-weight:400;color:var(--dim);white-space:normal}#tin tr[data-i]{cursor:default}
+#tin .ok .re small{color:var(--stamp);font-weight:600}#tin .wait .mi{color:var(--dim)}
+.fa div{display:flex;gap:6px}.fa input{width:78px;min-height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}.fa button,#hist button{min-height:36px;padding:0 10px;border:1px solid var(--stamp);border-radius:6px;background:var(--bg);color:var(--stamp);font-weight:700;font-size:14px}
+#hist{padding:22px 0 0;font-size:14px}#hist h2{font-size:22px;margin-bottom:6px}#hist li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}#hist ul{list-style:none;margin:0;padding:0}#hist li span{flex:1}#hist button{min-width:40px;border-color:var(--line);color:inherit}
+@media(max-width:600px){#tin tr{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}#tin thead .re,#tin thead .pz,#tin thead .fa{display:none}#tin td{width:auto!important}#tin .nv{grid-area:1/1}#tin .mi{grid-area:1/2/2/4}#tin tbody .re{grid-area:2/2}#tin tbody .pz{grid-area:2/3}#tin tbody .fa{grid-area:3/2/4/4;padding-bottom:6px}#tin .gt{grid-column:1/-1;padding-left:8px}#tin thead th{height:auto;padding-block:11px}}
+</style>
+<table class="oi" id="tin"><thead><tr><th class="nv">Nv.</th><th class="mi">Instância</th><th class="re">Retorno</th><th class="pz">Prêmio principal</th><th class="fa">Ganho por vez</th></tr></thead><tbody id="listin"></tbody></table>
+<div class="oi" id="hist"><h2>Últimos registros</h2><ul id="log"></ul></div>
 <p id="none" hidden>Nenhuma missão com esse filtro.</p>
-<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. Use “Limpar tudo” para começar outra contagem.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
+<footer><p class="oe oa ov">Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p class="oe oa ov">Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oi">Ao terminar uma instância, preencha quanto ganhou do prêmio principal (opcional) e clique em Registrar. O campo guarda o último valor para a próxima vez. Para corrigir, use Desfazer ou o × do histórico.</p><p class="oi">As diárias, de 3 dias e semanais voltam às 4h (horário de Brasília), contando do momento do registro. As por hora contam a partir do registro. Os Livros Fantásticos não estão na lista.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. Use “Limpar tudo” para começar outra contagem.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oi">Dados do <a href="https://browiki.org/wiki/Inst%C3%A2ncias">bROWiki, Instâncias</a>, em 30/12/2026.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
 </main>
 <script>
 {
@@ -264,6 +275,67 @@ const AL=[
 {"id": "al-240-uma-peca-curta", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Uma Peça Curta", "mon": "300 monstros no Teatro", "det": "", "b": 449504400, "c": 313560150, "q": 0},
 {"id": "al-240-uma-peca-longa-semanal", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Uma Peça Longa (semanal)", "mon": "1.500 monstros no Teatro", "det": "", "b": 2247522000, "c": 1567800750, "q": 0}
 ];
+const IN=[
+{"id": "in-vila-dos-porings", "nv": 30, "m": "Vila dos Porings", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Vegetal"},
+{"id": "in-torre-submersa", "nv": 40, "m": "Torre Submersa", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "EXP"},
+{"id": "in-batalha-dos-orcs", "nv": 60, "m": "Batalha dos Orcs", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Anel dos Orcs"},
+{"id": "in-cripta", "nv": 60, "m": "Cripta", "ep": "", "modo": "1+", "ret": "fds", "req": "", "pr": "Embalagem de Poções"},
+{"id": "in-glastheim-infantil", "nv": 65, "m": "Glastheim Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Mana Coagulada"},
+{"id": "in-fabrica-infantil", "nv": 70, "m": "Fábrica Infantil", "ep": "", "modo": "1+", "ret": "qui", "req": "", "pr": "Moeda Sangrenta"},
+{"id": "in-ninho-de-nidhogg", "nv": 70, "m": "Ninho de Nidhogg", "ep": "13.1", "modo": "1+", "ret": "3", "req": "Guardiã de Yggdrasil", "pr": "EXP"},
+{"id": "in-altar-do-selo", "nv": 75, "m": "Altar do Selo", "ep": "", "modo": "2+", "ret": "h12", "req": "", "pr": "Chifres Místicos de Bafomé"},
+{"id": "in-edda-do-quarto-crescente", "nv": 80, "m": "Edda do Quarto Crescente", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Sonho"},
+{"id": "in-caverna-do-polvo", "nv": 90, "m": "Caverna do Polvo", "ep": "", "modo": "1+", "ret": "h3", "req": "1 Arpão de Caçar Polvos", "pr": "Caixa das Melhores Armas"},
+{"id": "in-esgotos-de-malangdo", "nv": 90, "m": "Esgotos de Malangdo", "ep": "", "modo": "1+", "ret": "h1", "req": "1 Proteção do Deus do Mar", "pr": "Ira do Deus do Mar"},
+{"id": "in-laboratorio-de-wolfchev", "nv": 90, "m": "Laboratório de Wolfchev", "ep": "", "modo": "1+", "ret": "3", "req": "Rumores Sérios", "pr": "Batalha contra MVPs"},
+{"id": "in-torneio-de-magia", "nv": 90, "m": "Torneio de Magia", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Moeda Mágica de Geffen"},
+{"id": "in-memorias-de-sarah", "nv": 99, "m": "Memórias de Sarah", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
+{"id": "in-tumulo-do-monarca", "nv": 99, "m": "Túmulo do Monarca", "ep": "", "modo": "1+", "ret": "sex", "req": "", "pr": "Pedra Bruta"},
+{"id": "in-labirinto-da-neblina", "nv": 99, "m": "Labirinto da Neblina", "ep": "14.2", "modo": "1+", "ret": "h2", "req": "", "pr": "Acesso a Aventuras na Vila"},
+{"id": "in-salao-de-ymir", "nv": 100, "m": "Salão de Ymir", "ep": "16.1", "modo": "Solo", "ret": "D", "req": "Ritual de Coroação", "pr": "Marca de Honra"},
+{"id": "in-base-militar", "nv": 100, "m": "Base Militar", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
+{"id": "in-laboratorio-werner", "nv": 100, "m": "Laboratório Werner", "ep": "16.2", "modo": "1+", "ret": "D", "req": "Terra Gloria", "pr": "Brasão de Honra"},
+{"id": "in-hospital-abandonado", "nv": 100, "m": "Hospital Abandonado", "ep": "", "modo": "1+", "ret": "7", "req": "Enfermeira em Porto Malaya", "pr": "Tatuagem de Bangungot"},
+{"id": "in-espaco-infinito", "nv": 100, "m": "Espaço Infinito", "ep": "", "modo": "1+", "ret": "h3", "req": "", "pr": "Pó Espacial"},
+{"id": "in-missao-os", "nv": 110, "m": "Missão OS", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ocupação OS", "pr": "Chip Misterioso"},
+{"id": "in-memorial-cor", "nv": 110, "m": "Memorial COR", "ep": "17.1", "modo": "1+", "ret": "D", "req": "Ilusión", "pr": "Núcleo COR"},
+{"id": "in-palacio-das-magoas", "nv": 120, "m": "Palácio das Mágoas", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "Fragmento de Cinzas"},
+{"id": "in-sonho-sombrio", "nv": 120, "m": "Sonho Sombrio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Dente de Jitterbug"},
+{"id": "in-invasao-ao-aeroplano", "nv": 125, "m": "Invasão ao Aeroplano", "ep": "", "modo": "Solo", "ret": "D", "req": "", "pr": "EXP"},
+{"id": "in-aos-pes-do-rei", "nv": 130, "m": "Aos Pés do Rei", "ep": "15.0", "modo": "1+", "ret": "D", "req": "", "pr": "Carta Dourada"},
+{"id": "in-torre-do-demonio", "nv": 130, "m": "Torre do Demônio", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "EXP"},
+{"id": "in-ortus-aqua", "nv": 130, "m": "Ortus Aqua", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Salvando Elyumina", "pr": "Vale Varmida"},
+{"id": "in-jardim-secreto", "nv": 130, "m": "Jardim Secreto", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Zona Restrita", "pr": "Vale Varmida"},
+{"id": "in-fazenda-de-pitayas", "nv": 130, "m": "Fazenda de Pitayas", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
+{"id": "in-duelo-com-sweety", "nv": 130, "m": "Duelo com Sweety", "ep": "17.2", "modo": "1+", "ret": "D", "req": "Legado do Sábio", "pr": "Vale Varmida"},
+{"id": "in-caverna-de-buwaya", "nv": 130, "m": "Caverna de Buwaya", "ep": "", "modo": "1+", "ret": "D", "req": "Segredos na Floresta", "pr": "Tatuagem de Buwaya"},
+{"id": "in-maldicao-de-glastheim", "nv": 130, "m": "Maldição de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mana Coagulada"},
+{"id": "in-ruina-de-glastheim", "nv": 130, "m": "Ruína de Glastheim", "ep": "", "modo": "1+", "ret": "D", "req": "Edda de Glastheim", "pr": "Cristal Corrompido"},
+{"id": "in-lago-de-bakonawa", "nv": 140, "m": "Lago de Bakonawa", "ep": "", "modo": "1+", "ret": "7", "req": "Livre-se de Bakonawa", "pr": "Tatuagem de Bakonawa"},
+{"id": "in-covil-de-vermes", "nv": 140, "m": "Covil de Vermes", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Pele da Rainha Verme"},
+{"id": "in-fabrica-do-terror", "nv": 140, "m": "Fábrica do Terror", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Moeda Sangrenta"},
+{"id": "in-laboratorio-central", "nv": 140, "m": "Laboratório Central", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Fantasmagórica", "pr": "Batalha contra MVPs"},
+{"id": "in-sarah-vs-fenrir", "nv": 145, "m": "Sarah vs Fenrir", "ep": "", "modo": "1+", "ret": "7", "req": "", "pr": "Fragmento de Gigantes"},
+{"id": "in-fortaleza-voadora", "nv": 145, "m": "Fortaleza Voadora", "ep": "16.1", "modo": "1+", "ret": "3", "req": "Salão de Ymir", "pr": "Armas Sobrenaturais"},
+{"id": "in-sala-final", "nv": 150, "m": "Sala Final", "ep": "15.0", "modo": "1+", "ret": "D", "req": "Investigando o Passado", "pr": "Peça Intacta"},
+{"id": "in-ilha-bios", "nv": 160, "m": "Ilha Bios", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Viagem Dimensional", "pr": "Marca do Herói"},
+{"id": "in-caverna-de-mors", "nv": 160, "m": "Caverna de Mors", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Ilha Bios", "pr": "Prêmio do Herói"},
+{"id": "in-templo-do-demonio-rei", "nv": 160, "m": "Templo do Demônio Rei", "ep": "14.3", "modo": "1+", "ret": "D", "req": "Caverna de Mors", "pr": "Prêmio de Esquadrão"},
+{"id": "in-glastheim-sombria", "nv": 160, "m": "Glastheim Sombria", "ep": "", "modo": "1+", "ret": "3", "req": "Maldição de Glastheim", "pr": "Mana Sombria"},
+{"id": "in-queda-de-glastheim", "nv": 170, "m": "Queda de Glastheim", "ep": "", "modo": "1+", "ret": "3", "req": "Edda de Glastheim", "pr": "Gema Corrompida"},
+{"id": "in-glastheim-infernal", "nv": 170, "m": "Glastheim Infernal", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento Temporal"},
+{"id": "in-edda-do-biolaboratorio", "nv": 170, "m": "Edda do Biolaboratório", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Fragmento de Experimento"},
+{"id": "in-purificacao-do-santuario", "nv": 170, "m": "Purificação do Santuário", "ep": "18", "modo": "1+", "ret": "D", "req": "Caminho da Oração", "pr": "Fragmento de Ametista"},
+{"id": "in-mansao-da-desilusao", "nv": 170, "m": "Mansão da Desilusão", "ep": "18", "modo": "2+", "ret": "D", "req": "Caminho da Oração", "pr": "Armas Adulter Fides"},
+{"id": "in-memorias-de-thanatos", "nv": 180, "m": "Memórias de Thanatos", "ep": "", "modo": "1+", "ret": "D", "req": "Torre de Thanatos", "pr": "Acessórios Especiais"},
+{"id": "in-patrulha-da-aguia", "nv": 200, "m": "Patrulha da Águia", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"id": "in-batalha-de-simulacao", "nv": 200, "m": "Batalha de Simulação", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"id": "in-operacao-destruicao", "nv": 200, "m": "Operação Destruição", "ep": "19", "modo": "1+", "ret": "D", "req": "Issgard", "pr": "Pétala de Flor Invernal"},
+{"id": "in-queda-do-aeroplano", "nv": 200, "m": "Queda do Aeroplano", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Fragmento de Ymir"},
+{"id": "in-arena-noturna", "nv": 210, "m": "Arena Noturna", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Moeda Noturna de Geffen"},
+{"id": "in-mausoleu-das-magoas", "nv": 220, "m": "Mausoléu das Mágoas", "ep": "", "modo": "1+", "ret": "D", "req": "", "pr": "Mineas"},
+{"id": "in-torre-da-constelacao", "nv": 240, "m": "Torre da Constelação", "ep": "", "modo": "1+", "ret": "3", "req": "", "pr": "Pó de Meteorito"}
+];
 const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('pt-BR'),KEY='eden-missoes-v1';
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const d of D){d.id=d.faixa+'-'+slug(d.m).replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');d.t=slug([d.m,d.local,d.npc,d.pos,...d.obj].join(' '))}
@@ -272,11 +344,11 @@ for(const d of D)d.mon=d.obj.map(o=>o.replace(/^(Caçar|Coletar) (\d+) (.*)$/,(_
 for(const d of EV){d.aba='ev';d.g=d.gid;d.t=slug([...d.m,d.det,...d.it,...d.pr,d.gn].join(' '))}
 for(const d of AL){d.aba='al';d.g='al'+d.nv;d.t=slug([d.m,d.mon,d.det,d.local,d.npc,d.pos].join(' '))}
 // Cada aba: missões, corpo da tabela, caixa do cabeçalho e classe do que só aparece nela
-const TB={eden:{d:D,list:'list',vis:'vis',css:'oe'},al:{d:AL,list:'listal',vis:'visal',css:'oa'},ev:{d:EV,list:'listev',vis:'visev',css:'ov'}};
+const TB={eden:{d:D,list:'list',vis:'vis',css:'oe'},al:{d:AL,list:'listal',vis:'visal',css:'oa'},ev:{d:EV,list:'listev',vis:'visev',css:'ov'},in:{d:IN,list:'listin',css:'oi'}};
 const ALL=[...D,...AL,...EV],TK='eden-aba-v1';let tab='eden';try{const x=localStorage.getItem(TK);if(TB[x])tab=x}catch{}
 const mine=()=>TB[tab].d,VIS=()=>$(TB[tab].vis);
 // S: id -> 1 (cumprida) ou 2 (cumprida com EXP em dobro)
-let B,BS,bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],al:[],ev:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
+let B,BS,bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],al:[],ev:[],in:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
 const clean=o=>Object.fromEntries(ALL.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
 const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK={eden:'eden-bonus-v1',al:'eden-bonus-al-v1',ev:'eden-bonus-ev-v1'};
 const cleanB=o=>({mb:num(o?.mb,200),mc:num(o?.mc,200),srv:num(o?.srv,1000),bis:o?.bis?1:0,prem:o?.prem?1:0});
@@ -285,11 +357,11 @@ let other=false;
 function showB(){const s=$('srv'),std=[...s.options].some(o=>o.value===String(B.srv));if(!std)other=true;
   $('mb').value=B.mb;$('mc').value=B.mc;s.value=other?'x':B.srv;$('srvl').hidden=!other;if(document.activeElement!==$('srvn'))$('srvn').value=B.srv;
   $('bis').setAttribute('aria-pressed',!!B.bis);$('prem').setAttribute('aria-pressed',!!B.prem);for(const [i,v] of [['mb',B.mb],['mc',B.mc],['srv',B.srv]])$(i).classList.toggle('act',v>0)}
-BS={eden:cleanB(),al:cleanB(),ev:cleanB()};for(const k in BK)try{BS[k]=cleanB(JSON.parse(localStorage.getItem(BK[k])))}catch{}
+BS={eden:cleanB(),al:cleanB(),ev:cleanB(),in:cleanB()};for(const k in BK)try{BS[k]=cleanB(JSON.parse(localStorage.getItem(BK[k])))}catch{}
 B=BS[tab];const keepB=()=>{for(const k in BK)try{localStorage.setItem(BK[k],JSON.stringify(BS[k]))}catch{}};
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 
-const locs=()=>{$('loc').innerHTML='<option value="">Todos os locais</option>'+(tab==='ev'?'':[...new Set(mine().map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''))};locs();
+const locs=()=>{$('loc').innerHTML='<option value="">Todos os locais</option>'+(tab==='ev'||tab==='in'?'':[...new Set(mine().map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''))};locs();
 const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc}${d.pos?` <small>${d.pos}</small>`:''}</td><td class="xp"></td><td class="db"><button class="dbl" id="d-${d.id}" aria-label="EXP em dobro pelo Modo História: ${d.m}">2×</button></td></tr>`;
 // Grupos: um por nível (n100, n110...)
 const FK='eden-recolhidos-v1',G=[];let F=new Set;try{F=new Set(JSON.parse(localStorage.getItem(FK)))}catch{}
@@ -297,6 +369,50 @@ for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
   const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'eden',name:'Nível '+d.nv,d:[]});g.d.push(d)}
 for(const d of AL){let g=G.find(g=>g.id===d.g);if(!g)G.push(g={id:d.g,aba:'al',name:'Nível '+d.nv,d:[]});g.d.push(d)}
 for(const d of EV){let g=G.find(g=>g.id===d.gid);if(!g)G.push(g={id:d.gid,aba:'ev',name:d.gn,d:[]});g.d.push(d)}
+// Instâncias: R guarda, por id, n (vezes), q (total ganho), g (último ganho por vez) e ts (últimos registros [hora, ganho])
+const RK='eden-instancias-v1',H=36e5,DAY=24*H,RN={D:'Diário',3:'3 dias',7:'1 semana',qui:'Quinta-feira',sex:'Sexta-feira',fds:'Sábado e domingo'};
+const retn=r=>RN[r]||(r.slice(1)+(r==='h1'?' hora':' horas')),noq=d=>/^(Batalha|Acesso)/.test(d.pr);
+const pos=v=>Math.min(1e13,Math.max(0,Math.floor(+v)||0));
+const cleanR=o=>Object.fromEntries(IN.filter(d=>o?.[d.id]).map(d=>{const x=o[d.id];return [d.id,{n:pos(x.n),q:pos(x.q),g:pos(x.g),ts:(Array.isArray(x.ts)?x.ts:[]).map(e=>({t:pos(e.t),g:pos(e.g)})).slice(-50)}]}));
+let R={},avail=false;try{R=cleanR(JSON.parse(localStorage.getItem(RK)))}catch{}
+// O dia do jogo vira às 4h de Brasília (7h UTC); o dia 0 é uma quinta-feira
+const gd=t=>Math.floor((t-7*H)/DAY),start=n=>n*DAY+7*H,wd=n=>(n+4)%7;
+function back(d){ // quando volta a ficar disponível (0 = agora)
+  const now=Date.now(),L=R[d.id]?.ts,t=L?.length?L[L.length-1].t:0,r=d.ret;let x=0;
+  if(r==='fds'){let n=Math.max(gd(now),t?gd(t)+1:0);while(wd(n)%6)n++;x=start(n)}
+  else if(!t)return 0;
+  else if(r==='D')x=start(gd(t)+1);else if(r==='3'||r==='7')x=start(gd(t)+ +r);
+  else if(r[0]==='h')x=t+r.slice(1)*H;
+  else{let n=gd(t)+1;while(wd(n)!==(r==='qui'?4:5))n++;x=start(n)}
+  return x>now?x:0}
+const when=x=>{const m=Math.ceil((x-Date.now())/6e4),h=Math.floor(m/60);return h<24?(h?h+'h ':'')+(m%60?m%60+'min':''):new Date(x).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+', '+new Date(x).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+for(const d of IN){const [id,name]=d.nv<100?['in1','Nível 30 a 99']:d.nv<130?['in2','Nível 100 a 125']:d.nv<160?['in3','Nível 130 a 150']:d.nv<200?['in4','Nível 160 a 180']:['in5','Nível 200 a 240'];
+  let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'in',name,d:[]});g.d.push(d);d.g=id;d.t=slug([d.m,d.pr,d.req,d.ep&&'ep'+d.ep,d.modo].join(' '))}
+$('listin').innerHTML=G.filter(g=>g.aba==='in').map(g=>`<tr class="g lv" data-g="${g.id}"><td class="gt" colspan="5"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(d=>`<tr data-i="${d.id}"><td class="nv">${d.nv}</td><td class="mi">${d.m}<small>${[d.ep&&'EP '+d.ep,d.modo==='Solo'?'Solo':d.modo==='2+'?'2 ou mais':'',d.req&&'Requer '+d.req].filter(Boolean).join(' · ')}</small></td><td class="re">${retn(d.ret)}<small></small></td><td class="pz">${d.pr}<small></small></td><td class="fa"><div>${noq(d)?'':`<input id="q-${d.id}" type="number" min="0" inputmode="numeric" placeholder="${d.pr==='EXP'?'EXP':'Qtd.'}" aria-label="Ganho por vez em ${d.m}">`}<button data-reg id="r-${d.id}" aria-label="Registrar ${d.m}">Registrar</button></div></td></tr>`).join('')).join('');
+const irow=Object.fromEntries([...document.querySelectorAll('tr[data-i]')].map(e=>[e.dataset.i,e])),IM=Object.fromEntries(IN.map(d=>[d.id,d]));
+function drawIn(){
+  const w=slug($('q').value.trim()),rf=$('ret').value,today=gd(Date.now());let n=0,td=0,av=0,shown=0,log=[];
+  for(const d of IN){const e=irow[d.id],r=R[d.id],x=back(d);
+    if(r){n+=r.n;for(const a of r.ts){if(gd(a.t)===today)td++;log.push({...a,d})}}
+    if(!x)av++;
+    const kind=d.ret==='D'||d.ret==='3'?d.ret:d.ret[0]==='h'?'h':'s',ok=!((w&&!d.t.includes(w))||(rf&&kind!==rf)||(avail&&x));
+    e.hidden=!ok||(!w&&F.has(d.g));e.dataset.ok=ok?1:'';if(ok)shown++;
+    e.className=x?'wait':'ok';e.querySelector('.re small').textContent=x?'Volta '+(x-Date.now()<DAY?'em ':'')+when(x):'Disponível';
+    e.querySelector('.pz small').textContent=r?.n?r.n+(r.n>1?' vezes':' vez')+(r.q?' · total '+nf(r.q):''):'';
+    const i=e.querySelector('input');if(i&&document.activeElement!==i)i.value=r?.g||''}
+  for(const g of mineG()){const e=heads[g.id];e.hidden=!g.d.some(d=>irow[d.id].dataset.ok);
+    e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
+    e.querySelector('span').textContent=`${g.d.filter(d=>!back(d)).length} de ${g.d.length} disponíveis · ${nf(g.d.reduce((a,d)=>a+(R[d.id]?.n||0),0))} registros`}
+  $('lb').textContent='Vezes registradas';$('lc').textContent='Hoje';$('lm').textContent='Disponíveis';
+  $('xb').textContent=nf(n);$('xc').textContent=nf(td);$('moe').textContent=av;
+  $('fill').style.width=(IN.length-av)/IN.length*100+'%';$('prog').textContent=`${IN.length-av} de ${IN.length} em espera · ${shown} na lista`;
+  $('none').hidden=!!shown;$('undo').disabled=!undos.in.length;$('clr').disabled=!n;
+  $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
+  log.sort((a,b)=>b.t-a.t);
+  $('log').innerHTML=log.slice(0,30).map(a=>`<li><span>${a.d.m}<small>${new Date(a.t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${a.g?' · '+nf(a.g)+' '+a.d.pr:''}</small></span><button data-del="${a.d.id}" data-t="${a.t}" aria-label="Apagar registro de ${a.d.m}">×</button></li>`).join('')||'<li>Nenhum registro ainda.</li>'}
+function keepR(){try{localStorage.setItem(RK,JSON.stringify(R))}catch{}bd=true;draw();clearTimeout(timer);timer=setTimeout(save,500)}
+function changeR(id,fn){undos.in.push(JSON.stringify(R));if(undos.in.length>50)undos.in.shift();const r=R[id]=R[id]||{n:0,q:0,g:0,ts:[]};fn(r);keepR()}
+function reg(id){const g=pos($('q-'+id)?.value);changeR(id,r=>{r.n++;r.q+=g;r.g=g;r.ts=[...r.ts,{t:Date.now(),g}].slice(-50)});$('msg').textContent=IM[id].m+' registrada.'}
 const mineG=()=>G.filter(g=>g.aba===tab);
 const rowal=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc} <small>${d.pos}</small></td><td class="xp"></td></tr>`;
 const rowev=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="Nível ${d.nv}: ${d.m.join(', ')}"></td><td class="nv">${d.nv}</td><td class="mi">${d.m.map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="rw"></td><td class="xp"></td></tr>`;
@@ -310,8 +426,9 @@ const box=(i,on,all)=>{i.checked=all>0&&on===all;i.indeterminate=on>0&&on<all;i.
 
 function draw(){
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
-  document.querySelectorAll('.oe,.oa,.ov').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
+  document.querySelectorAll('.oe,.oa,.ov,.oi').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
   document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
+  if(tab==='in')return drawIn();
   for(const d of ALL){const s=S[d.id]||0,e=rows[d.id],k=s||1,ev=tab==='ev';if(d.aba!==tab){match[d.id]=false;continue}
     const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
     if(s){b+=eb;c+=ec;q+=d.q;n++}
@@ -325,7 +442,7 @@ function draw(){
     if(!drag){match[d.id]=!((tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
     if(match[d.id]){shown++;if(s)on++}}
   box(VIS(),on,shown);const N=mine().length;
-  for(const g of G){const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
+  for(const g of G){if(g.aba==='in')continue;const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
     box(e.querySelector('input'),m.filter(d=>S[d.id]).length,m.length);
     if(!drag)e.hidden=!m.length;
     e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
@@ -341,7 +458,7 @@ function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;const u=undos[
 async function save(){
   if(!ref||!ready||busy||!(bd||Object.keys(dirty).length))return;
   busy=true;const sent=dirty,sb=bd;dirty={};bd=false;
-  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al}});$('msg').textContent='Marcações salvas na sua conta.'}
+  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al},inst:JSON.parse(JSON.stringify(R))});$('msg').textContent='Marcações salvas na sua conta.'}
   catch{dirty={...sent,...dirty};bd=bd||sb;$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
   busy=false;if(bd||Object.keys(dirty).length)save();
 }
@@ -362,7 +479,9 @@ function drop(ok){if(!drag)return;const g=drag,now=S;S={...g.was};drag=null;
   if(ok)anchor=g.ids[g.a];if(Object.keys(ch).length)change(ch);else draw()}
 addEventListener('pointerup',()=>drop(true));addEventListener('pointercancel',()=>drop(false));
 let px=0,py=0;$('sc').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY;if(e.shiftKey)e.preventDefault()});
-$('sc').addEventListener('click',e=>{const r=e.target.closest('tbody tr');if(!r)return;const k=r.dataset.m;
+$('sc').addEventListener('click',e=>{const x=e.target.closest('[data-del]');if(x){changeR(x.dataset.del,r=>{const i=r.ts.findIndex(a=>a.t===+x.dataset.t);if(i<0)return;r.q=Math.max(0,r.q-r.ts[i].g);r.n=Math.max(0,r.n-1);r.ts=r.ts.filter((_,j)=>j!==i)});return}
+  const r=e.target.closest('tbody tr');if(!r)return;
+  if(r.dataset.i){if(e.target.closest('[data-reg]'))reg(r.dataset.i);return}const k=r.dataset.m;
   if(r.dataset.g){const id=r.dataset.g,g=G.find(g=>g.id===id);
     if(e.target.closest('.ck')){const ids=g.d.map(d=>d.id).filter(x=>match[x]);if(ids.length)apply(setTo(ids,!ids.every(x=>S[x])));setTimeout(draw)}
     else if(!$('q').value.trim()){F.has(id)?F.delete(id):F.add(id);folds()}
@@ -383,14 +502,17 @@ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.datase
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('pend').onclick=()=>{pend=!pend;$('pend').setAttribute('aria-pressed',pend);draw()};
 $('q').oninput=draw;
+$('ret').onchange=()=>draw();$('avail').onclick=()=>{avail=!avail;$('avail').setAttribute('aria-pressed',avail);draw()};
+$('listin').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))reg(e.target.closest('tr').dataset.i)});
+setInterval(()=>{if(tab==='in')draw()},3e4);
 function setB(o){B=BS[tab]=cleanB({...B,...o});bd=true;keepB();draw();clearTimeout(timer);timer=setTimeout(save,500)}
 $('prem').onclick=()=>setB({prem:!B.prem});
 document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{if(tab===e.dataset.tab)return;tab=e.dataset.tab;try{localStorage.setItem(TK,tab)}catch{}B=BS[tab];other=false;locs();anchor=null;$('q').value='';draw();$('sc').scrollTop=0});
 $('mb').onchange=e=>setB({mb:e.target.value});$('mc').onchange=e=>setB({mc:e.target.value});$('bis').onclick=()=>setB({bis:!B.bis});
 $('srv').onchange=e=>{other=e.target.value==='x';if(other){draw();$('srvn').select()}else setB({srv:e.target.value})};
 $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
-$('undo').onclick=()=>{const o=undos[tab].pop();if(o)put(o)};
-$('clr').onclick=()=>{change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
+$('undo').onclick=()=>{if(tab==='in'){const s=undos.in.pop();if(s){R=JSON.parse(s);keepR();$('msg').textContent='Alteração desfeita.'}return}const o=undos[tab].pop();if(o)put(o)};
+$('clr').onclick=()=>{if(tab==='in'){undos.in.push(JSON.stringify(R));R={};keepR();$('msg').textContent='Registros apagados. Use Desfazer para voltar.';return}change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
 draw();
 (async()=>{
   try{
@@ -400,7 +522,7 @@ draw();
     ref=db.doc('data/users/'+id+'/progresso');
     ref.onSnapshot(s=>{
       if(s.metadata?.fromCache||busy||drag)return;
-      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
+      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);if(x.inst){R=cleanR(x.inst);try{localStorage.setItem(RK,JSON.stringify(R))}catch{}}B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
       if(!ready){ready=true;$('msg').textContent='Marcações salvas na sua conta.';save()}
     },()=>{$('msg').textContent='Marcações salvas só neste navegador.'});
   }catch{$('msg').textContent='Marcações salvas só neste navegador.'}

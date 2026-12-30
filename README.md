@@ -1,12 +1,13 @@
 # Quadro do Éden
 
-Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 110 e 120 a 140), Além do Limite (nível 175+) e Evento de Evolução (até 04/01/2027). Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
+Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 110 e 120 a 140), Além do Limite (nível 175+), Evento de Evolução (até 04/01/2027) e registro do farm de instâncias. Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
 
 **Página:** https://matheusbs.github.io/eden-rag/
 
 ## Recursos
 
-- Três abas, com contagem e bônus separados: Grupo do Éden, Além do Limite e Evento de Evolução
+- Quatro abas com contagem separada: Grupo do Éden, Além do Limite, Instâncias e Evento de Evolução
+- Instâncias: registro de cada vez feita, ganho do prêmio principal, tempo de retorno e histórico
 - Missões agrupadas, com grupos que recolhem e expandem
 - Marcação em lote: arrastar pelas caixas, Shift + clique ou a caixa do grupo
 - Busca, filtros por nível e local, e "Só pendentes"
@@ -23,4 +24,5 @@ bROWiki, consultado em 30/12/2026:
 
 - [Grupo do Éden](https://browiki.org/wiki/Grupo_do_%C3%89den)
 - [Além do Limite](https://browiki.org/wiki/Al%C3%A9m_do_Limite)
+- [Instâncias](https://browiki.org/wiki/Inst%C3%A2ncias)
 - [Evento de Evolução](https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o)
