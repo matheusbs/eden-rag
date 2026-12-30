@@ -207,3 +207,24 @@ it('avisa quando o navegador não deixa copiar', async () => {
   await fireEvent.press(screen.getAllByRole('button', { name: /^Copiar \/navi/ })[0]);
   expect(screen.getByText('Não consegui copiar')).toBeTruthy();
 });
+
+it('tira um grupo inteiro, mesmo com itens filtrados, e adiciona de volta', async () => {
+  await abrir();
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'Filtro dos Sonhos');
+  expect(await screen.findByText(/1 na lista$/)).toBeTruthy();
+  await tocar('button', 'Não quero fazer o grupo inteiro: Nível 100');
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), '');
+  expect(await screen.findByText(/97 na lista$/)).toBeTruthy();
+  expect(screen.queryByRole('checkbox', { name: 'Marcar Nível 100' })).toBeNull();
+  await tocar('button', /Não quero fazer \(20\)/);
+  await tocar('button', 'Adicionar o grupo de volta: Nível 100');
+  expect(await screen.findByText(/117 na lista$/)).toBeTruthy();
+});
+
+it('tirar o grupo pode ser desfeito de uma vez', async () => {
+  await abrir();
+  await tocar('button', 'Não quero fazer o grupo inteiro: Nível 100');
+  expect(screen.getByText('20 foram para “Não quero fazer”, no fim da lista.')).toBeTruthy();
+  await tocar('button', 'Desfazer');
+  expect(screen.getByText(/117 na lista$/)).toBeTruthy();
+});

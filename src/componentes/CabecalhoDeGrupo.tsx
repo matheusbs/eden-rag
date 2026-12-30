@@ -9,11 +9,12 @@ interface Props {
   resumo: string;
   aberto: boolean;
   aoAlternar: () => void;
+  aoTirarDaLista: () => void;
   /** Ausente nos grupos de instâncias, que não têm marcação. */
   marcacao?: { situacao: SituacaoDaCaixa; aoMarcar: () => void };
 }
 
-export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, marcacao }: Props) {
+export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLista, marcacao }: Props) {
   const cores = useCores();
   return (
     <View style={[estilos.grupo, { backgroundColor: cores.madeira, borderColor: cores.fundo }]}>
@@ -42,6 +43,17 @@ export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, marcacao }:
           {resumo}
         </Texto>
       </Pressable>
+      <Pressable
+        role="button"
+        aria-label={`Não quero fazer o grupo inteiro: ${nome}`}
+        hitSlop={6}
+        onPress={aoTirarDaLista}
+        style={estilos.tirar}
+      >
+        <Texto forte style={{ color: cores.textoNaMadeira }}>
+          ✕
+        </Texto>
+      </Pressable>
     </View>
   );
 }
@@ -64,4 +76,6 @@ const estilos = StyleSheet.create({
     alignContent: 'center',
     columnGap: 10,
   },
+  // Mesma medida do ✕ das linhas, para ficarem alinhados.
+  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
 });

@@ -176,7 +176,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
           role="button"
           aria-label={`Não quero fazer: ${nome}`}
           hitSlop={8}
-          onPress={() => executar({ tipo: 'tirarDaLista', id })}
+          onPress={() => executar({ tipo: 'tirarDaLista', ids: [id] })}
           style={estilos.tirar}
         >
           <Texto suave>✕</Texto>

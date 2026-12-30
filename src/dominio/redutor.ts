@@ -24,7 +24,7 @@ export type Acao =
   | { tipo: 'alternarSinoPremium' }
   | { tipo: 'mudarPersonagem'; mudanca: Partial<Personagem> }
   | { tipo: 'alternarAcesso'; acesso: string }
-  | { tipo: 'tirarDaLista'; id: string }
+  | { tipo: 'tirarDaLista'; ids: string[] }
   | { tipo: 'devolverParaLista'; ids: string[] }
   | { tipo: 'alternarGrupo'; id: string }
   | { tipo: 'recolherTudo'; recolher: boolean }
@@ -317,18 +317,22 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
         mensagem: `Acesso ${tinha ? 'desmarcado' : 'marcado'}: ${acao.acesso}.`,
       };
     }
-    case 'tirarDaLista':
-      if (estado.foraDaLista.includes(acao.id)) return quadro;
+    case 'tirarDaLista': {
+      const novos = acao.ids.filter((id) => !estado.foraDaLista.includes(id));
+      if (!novos.length) return quadro;
       return mudarComVolta(
         quadro,
-        { foraDaLista: [...estado.foraDaLista, acao.id] },
-        'Foi para “Não quero fazer”, no fim da lista.',
+        { foraDaLista: [...estado.foraDaLista, ...novos] },
+        novos.length > 1
+          ? `${novos.length} foram para “Não quero fazer”, no fim da lista.`
+          : 'Foi para “Não quero fazer”, no fim da lista.',
       );
+    }
     case 'devolverParaLista':
       return mudarComVolta(
         quadro,
         { foraDaLista: estado.foraDaLista.filter((id) => !acao.ids.includes(id)) },
-        acao.ids.length > 1 ? 'Tudo voltou para a lista.' : 'Voltou para a lista.',
+        acao.ids.length > 1 ? `${acao.ids.length} voltaram para a lista.` : 'Voltou para a lista.',
       );
     case 'alternarGrupo':
       return mudar(quadro, {

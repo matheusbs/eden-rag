@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { INSTANCIAS, itensDaAba, LIGA } from '../dados/catalogo';
+import { GRUPOS, INSTANCIAS, LIGA } from '../dados/catalogo';
 import { NOMES_DAS_PLACAS } from '../dominio/liga';
 import { ehInstancia } from '../dominio/listagem';
 import { formatarDataEHora } from '../dominio/tempo';
@@ -54,8 +54,15 @@ const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {
 function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executar }) {
   const cores = useCores();
   const [aberta, definirAberta] = useState(false);
-  const itens = itensDaAba(estado.aba).filter(({ id }) => estado.foraDaLista.includes(id));
-  if (!itens.length) return null;
+  const grupos = GRUPOS[estado.aba]
+    .map(({ id, nome, itens }) => ({
+      id,
+      nome,
+      itens: itens.filter((item) => estado.foraDaLista.includes(item.id)),
+    }))
+    .filter(({ itens }) => itens.length);
+  const ids = grupos.flatMap(({ itens }) => itens.map(({ id }) => id));
+  if (!ids.length) return null;
   return (
     <View style={[estilos.secao, { borderColor: cores.linha }]}>
       <Pressable
@@ -64,7 +71,7 @@ function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executa
         onPress={() => definirAberta(!aberta)}
         style={estilos.abrir}
       >
-        <Texto tamanho={16} forte>{`${aberta ? '▾' : '▸'} Não quero fazer (${itens.length})`}</Texto>
+        <Texto tamanho={16} forte>{`${aberta ? '▾' : '▸'} Não quero fazer (${ids.length})`}</Texto>
       </Pressable>
       {aberta ? (
         <>
@@ -75,34 +82,49 @@ function NaoQueroFazer({ estado, executar }: { estado: Estado; executar: Executa
             <Botao
               titulo="Adicionar todas"
               destaque
-              aoPressionar={() =>
-                executar({ tipo: 'devolverParaLista', ids: itens.map(({ id }) => id) })
-              }
+              aoPressionar={() => executar({ tipo: 'devolverParaLista', ids })}
             />
           </View>
-          {itens.map((item) => (
-            <View key={item.id} style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
-              <View style={estilos.descricao}>
-                <Texto>{item.nome}</Texto>
-                <Texto tamanho={13} suave>
-                  {[
-                    `Nv. ${item.nivel}`,
-                    ehInstancia(item) ? item.premio : item.local,
-                    !ehInstancia(item) && item.expBase
-                      ? `${formatarNumero(item.expBase)} EXP base`
-                      : undefined,
-                    estado.marcacoes[item.id] ? 'já marcada como feita' : undefined,
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </Texto>
+          {grupos.map(({ id: idDoGrupo, nome, itens }) => (
+            <View key={idDoGrupo}>
+              <View style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
+                <Texto forte style={estilos.descricao}>{`${nome} (${itens.length})`}</Texto>
+                {itens.length > 1 ? (
+                  <Botao
+                    titulo="Adicionar grupo"
+                    descricao={`Adicionar o grupo de volta: ${nome}`}
+                    destaque
+                    aoPressionar={() =>
+                      executar({ tipo: 'devolverParaLista', ids: itens.map(({ id }) => id) })
+                    }
+                  />
+                ) : null}
               </View>
-              <Botao
-                titulo="Adicionar"
-                descricao={`Adicionar de volta: ${item.nome}`}
-                destaque
-                aoPressionar={() => executar({ tipo: 'devolverParaLista', ids: [item.id] })}
-              />
+              {itens.map((item) => (
+                <View key={item.id} style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
+                  <View style={estilos.descricao}>
+                    <Texto>{item.nome}</Texto>
+                    <Texto tamanho={13} suave>
+                      {[
+                        `Nv. ${item.nivel}`,
+                        ehInstancia(item) ? item.premio : item.local,
+                        !ehInstancia(item) && item.expBase
+                          ? `${formatarNumero(item.expBase)} EXP base`
+                          : undefined,
+                        estado.marcacoes[item.id] ? 'já marcada como feita' : undefined,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </Texto>
+                  </View>
+                  <Botao
+                    titulo="Adicionar"
+                    descricao={`Adicionar de volta: ${item.nome}`}
+                    destaque
+                    aoPressionar={() => executar({ tipo: 'devolverParaLista', ids: [item.id] })}
+                  />
+                </View>
+              ))}
             </View>
           ))}
         </>
@@ -182,7 +204,8 @@ export function RodapeDaLista({ estado, executar }: { estado: Estado; executar: 
       {aba === 'instancias' ? <UltimosRegistros estado={estado} executar={executar} /> : null}
       <View style={estilos.ajuda}>
         <Texto suave>
-          Para tirar da lista o que você não quer mais fazer, use o ✕ da linha.
+          Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. O ✕ do título tira
+          o grupo inteiro.
         </Texto>
         {ajuda.map((paragrafo) => (
           <Texto key={paragrafo} suave>

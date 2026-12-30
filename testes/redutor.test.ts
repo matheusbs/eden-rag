@@ -132,7 +132,7 @@ describe('grupos', () => {
     const [ultima, ...outras] = idsDoGrupo('n100');
     const { estado } = executarEmNovo([
       { tipo: 'marcar', ids: outras, cumprida: true },
-      { tipo: 'tirarDaLista', id: ultima },
+      { tipo: 'tirarDaLista', ids: [ultima] },
     ]);
     expect(estado.gruposRecolhidos).toEqual(['n100']);
   });
@@ -149,9 +149,9 @@ describe('grupos', () => {
 describe('não quero fazer', () => {
   it('tira, devolve e desfaz', () => {
     const fora = executarEmNovo([
-      { tipo: 'tirarDaLista', id: FILTRO },
-      { tipo: 'tirarDaLista', id: FILTRO },
-      { tipo: 'tirarDaLista', id: PALHACO },
+      { tipo: 'tirarDaLista', ids: [FILTRO] },
+      { tipo: 'tirarDaLista', ids: [FILTRO] },
+      { tipo: 'tirarDaLista', ids: [PALHACO] },
     ]);
     expect(fora.estado.foraDaLista).toEqual([FILTRO, PALHACO]);
     const devolvido = executar(fora, [{ tipo: 'devolverParaLista', ids: [FILTRO, PALHACO] }]);

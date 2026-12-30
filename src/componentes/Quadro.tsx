@@ -214,6 +214,13 @@ export function Quadro() {
               aoAlternar={() => {
                 if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
               }}
+              // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
+              aoTirarDaLista={() =>
+                executar({
+                  tipo: 'tirarDaLista',
+                  ids: section.grupo.itens.map(({ id }) => id),
+                })
+              }
               marcacao={
                 aba === 'instancias'
                   ? undefined
