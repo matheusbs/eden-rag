@@ -12,7 +12,7 @@ import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor, type Opcao } from './Seletor';
-import { DentroDoPainel, useCores, useTelaLarga } from './tema';
+import { DentroDoPainel, FONTES, RAIO, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 const FAIXAS: Partial<Record<Aba, { valor: string; nome: string }[]>> = {
@@ -184,13 +184,14 @@ export function BarraDeFiltros({
   executar,
 }: Props) {
   const cores = useCores();
+  const noPainel = useContext(DentroDoPainel);
   const { aba, personagem } = estado;
   const temMissoes = aba !== 'instancias';
   const temAberto = GRUPOS[aba].some(({ id }) => !estado.gruposRecolhidos.includes(id));
   const liga = temMissoes ? undefined : resumirLiga(estado.liga, agora);
 
   return (
-    <View style={[estilos.barra, { borderColor: cores.linha }]}>
+    <View style={[estilos.barra, { borderColor: cores.linha }, noPainel && estilos.semBorda]}>
       <Faixa>
         <TextInput
           role="searchbox"
@@ -201,7 +202,11 @@ export function BarraDeFiltros({
           placeholderTextColor={cores.suave}
           maxLength={60}
           autoCorrect={false}
-          style={[estilos.busca, { color: cores.texto, borderColor: cores.linha }]}
+          style={[estilos.busca, {
+              color: cores.texto,
+              borderColor: cores.borda,
+              backgroundColor: cores.campo,
+            }]}
         />
         {FAIXAS[aba]?.map(({ valor, nome }) => (
           <Botao
@@ -326,13 +331,15 @@ const estilos = StyleSheet.create({
   campo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quebra: { flexWrap: 'wrap' },
   deslizante: { flexGrow: 0 },
+  semBorda: { borderBottomWidth: 0 },
   busca: {
     flexGrow: 1,
     minWidth: 220,
     minHeight: 40,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
+    fontFamily: FONTES.texto,
     fontSize: 16,
   },
   liga: { flex: 1, minWidth: 220 },

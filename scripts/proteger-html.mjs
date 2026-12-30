@@ -22,7 +22,7 @@ if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) {
 }
 const protegido = html.replace(
   /<head>/i,
-  `<head>\n    <meta http-equiv="Content-Security-Policy" content="${POLITICA}" />\n    <meta name="referrer" content="no-referrer" />`,
+  `<head>\n    <meta http-equiv="Content-Security-Policy" content="${POLITICA}" />\n    <meta name="referrer" content="no-referrer" />\n    <meta name="color-scheme" content="light dark" />`,
 );
 if (protegido === html) throw new Error('Não encontrei <head> em dist/index.html.');
 await writeFile(ARQUIVO, protegido);

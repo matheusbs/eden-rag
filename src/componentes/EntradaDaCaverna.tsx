@@ -1,10 +1,11 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import type { Entrada } from '../dados/entradas';
 import { Botao } from './Botao';
 import { BotaoDeMapa } from './BotaoDeMapa';
 import { useCores } from './tema';
 import { Texto } from './Texto';
+import { Vidro } from './Vidro';
 
 interface Props {
   caverna: string;
@@ -17,7 +18,7 @@ interface Props {
 export function EntradaDaCaverna({ caverna, entrada, aoLiberar }: Props) {
   const cores = useCores();
   return (
-    <View style={[estilos.entrada, { backgroundColor: cores.fundo, borderColor: cores.linha }]}>
+    <Vidro forte style={[estilos.entrada, { borderColor: cores.linha }]}>
       <Texto suave>{`${aoLiberar ? 'Missão de acesso' : 'Entrada'}: ${entrada.onde}`}</Texto>
       <BotaoDeMapa posicao={entrada.posicao} />
       {aoLiberar ? (
@@ -28,7 +29,7 @@ export function EntradaDaCaverna({ caverna, entrada, aoLiberar }: Props) {
           style={estilos.botao}
         />
       ) : null}
-    </View>
+    </Vidro>
   );
 }
 

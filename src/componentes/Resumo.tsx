@@ -86,9 +86,9 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
     estado.aba === 'instancias'
       ? resumirInstancias(estado, agora)
       : resumirMissoes(estado.aba, estado);
-  const suave = { color: cores.suaveNaMadeira };
+  const suave = { color: cores.suave };
   return (
-    <View style={{ backgroundColor: cores.madeira }}>
+    <View>
       <View style={estilos.conteudo}>
         <View style={estilos.numeros}>
           {numeros.map(({ nome, valor }, indice) => (
@@ -97,9 +97,8 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
                 {nome}
               </Texto>
               <Texto
-                tamanho={telaLarga ? 28 : 19}
-                forte
-                style={{ color: indice === 2 ? cores.ouro : cores.textoNaMadeira }}
+                tamanho={telaLarga ? 28 : 20}
+                style={{ color: indice === 2 ? cores.ouro : cores.texto }}
               >
                 {formatarNumero(valor)}
               </Texto>
@@ -112,7 +111,7 @@ export function Resumo({ estado, agora, naLista, mensagem, executar }: Props) {
           aria-valuenow={Math.round(progresso * 100)}
           aria-valuemin={0}
           aria-valuemax={100}
-          style={[estilos.barra, { backgroundColor: cores.bordaNaMadeira }]}
+          style={[estilos.barra, { backgroundColor: cores.linha }]}
         >
           <View
             style={[estilos.preenchido, { backgroundColor: cores.ouro, width: `${progresso * 100}%` }]}
@@ -140,7 +139,7 @@ const estilos = StyleSheet.create({
     gap: 6,
   },
   numeros: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
-  barra: { height: 7, borderRadius: 4, overflow: 'hidden' },
+  barra: { height: 4, overflow: 'hidden' },
   preenchido: { height: '100%' },
   situacao: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 16 },
 });

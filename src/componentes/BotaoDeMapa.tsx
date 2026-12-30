@@ -49,7 +49,7 @@ export function BotaoDeMapa({ posicao }: { posicao: string }) {
         tamanho={13}
         forte={!!aviso}
         aria-live="polite"
-        style={aviso ? { color: cores.carimbo } : [estilos.link, { color: cores.suave }]}
+        style={aviso ? { color: cores.acento } : [estilos.link, { color: cores.suave }]}
       >
         {aviso || posicao}
       </Texto>

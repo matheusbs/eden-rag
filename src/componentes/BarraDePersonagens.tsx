@@ -33,27 +33,23 @@ export function BarraDePersonagens({ elenco, editando, aoEditar, aoExcluir, exec
         valor={ativo}
         opcoes={opcoes}
         aoEscolher={(id) => mudarDePersonagem({ tipo: 'trocarPersonagem', id })}
-        sobreMadeira
       />
       <Botao
         titulo="✎"
         descricao="Editar o nome do personagem"
         ligado={editando}
-        sobreMadeira
         aoPressionar={aoEditar}
       />
       <Botao
         titulo="Excluir"
         descricao="Excluir este personagem"
         desativado={personagens.length === 1}
-        sobreMadeira
         aoPressionar={aoExcluir}
       />
       <Botao
         titulo="+ Novo"
         descricao="Criar outro personagem"
         desativado={personagens.length >= LIMITE_DE_PERSONAGENS}
-        sobreMadeira
         aoPressionar={() => mudarDePersonagem({ tipo: 'criarPersonagem' })}
       />
     </View>

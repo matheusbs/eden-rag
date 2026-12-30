@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Texto } from './Texto';
-import { useCores } from './tema';
+import { CORTINA, RAIO, useCores } from './tema';
 
 export interface Opcao<T extends string> {
   valor: T;
@@ -14,7 +14,6 @@ export interface PropsDoSeletor<T extends string> {
   valor: T;
   opcoes: Opcao<T>[];
   aoEscolher: (valor: T) => void;
-  sobreMadeira?: boolean;
 }
 
 /** Lista de opções no celular. Na Web, `Seletor.web.tsx` usa o <select> do navegador. */
@@ -23,7 +22,6 @@ export function Seletor<T extends string>({
   valor,
   opcoes,
   aoEscolher,
-  sobreMadeira = false,
 }: PropsDoSeletor<T>) {
   const cores = useCores();
   const [aberto, definirAberto] = useState(false);
@@ -37,13 +35,12 @@ export function Seletor<T extends string>({
         onPress={() => definirAberto(true)}
         style={[
           estilos.campo,
-          { borderColor: sobreMadeira ? cores.bordaNaMadeira : cores.linha },
+          { borderColor: cores.borda, backgroundColor: cores.campo },
         ]}
       >
         <Texto
           forte
           numberOfLines={1}
-          style={sobreMadeira && { color: cores.textoNaMadeira }}
         >{`${escolhida?.nome ?? descricao} ▾`}</Texto>
       </Pressable>
       <Modal
@@ -57,7 +54,7 @@ export function Seletor<T extends string>({
           style={estilos.cortina}
           onPress={() => definirAberto(false)}
         >
-          <View style={[estilos.lista, { backgroundColor: cores.fundo }]}>
+          <View style={[estilos.lista, { backgroundColor: cores.opaco }]}>
             <ScrollView>
               {opcoes.map((opcao) => (
                 <Pressable
@@ -88,11 +85,11 @@ const estilos = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 11,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
     justifyContent: 'center',
     flexShrink: 1,
   },
-  cortina: { flex: 1, backgroundColor: '#1b1310b3', justifyContent: 'center', padding: 24 },
-  lista: { maxHeight: '80%', borderRadius: 12, overflow: 'hidden' },
+  cortina: { flex: 1, backgroundColor: CORTINA, justifyContent: 'center', padding: 24 },
+  lista: { maxHeight: '80%', borderRadius: RAIO, overflow: 'hidden' },
   opcao: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 18, borderBottomWidth: 1 },
 });

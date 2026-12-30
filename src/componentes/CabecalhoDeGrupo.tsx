@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { CaixaDeMarcar, type SituacaoDaCaixa } from './CaixaDeMarcar';
 import { useCores } from './tema';
 import { Texto } from './Texto';
+import { Vidro } from './Vidro';
 
 interface Props {
   nome: string;
@@ -17,7 +18,7 @@ interface Props {
 export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLista, marcacao }: Props) {
   const cores = useCores();
   return (
-    <View style={[estilos.grupo, { backgroundColor: cores.madeira, borderColor: cores.fundo }]}>
+    <Vidro forte style={[estilos.grupo, { borderColor: cores.borda }]}>
       {marcacao ? (
         <Pressable
           role="checkbox"
@@ -36,10 +37,10 @@ export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLi
         onPress={aoAlternar}
         style={estilos.titulo}
       >
-        <Texto tamanho={17} forte style={{ color: cores.textoNaMadeira }}>
+        <Texto tamanho={17} forte style={{ color: cores.texto }}>
           {`${aberto ? '▾' : '▸'} ${nome}`}
         </Texto>
-        <Texto tamanho={13} style={{ color: cores.suaveNaMadeira }}>
+        <Texto tamanho={13} style={{ color: cores.suave }}>
           {resumo}
         </Texto>
       </Pressable>
@@ -50,11 +51,11 @@ export function CabecalhoDeGrupo({ nome, resumo, aberto, aoAlternar, aoTirarDaLi
         onPress={aoTirarDaLista}
         style={estilos.tirar}
       >
-        <Texto forte style={{ color: cores.textoNaMadeira }}>
+        <Texto forte style={{ color: cores.texto }}>
           ✕
         </Texto>
       </Pressable>
-    </View>
+    </Vidro>
   );
 }
 
@@ -65,7 +66,7 @@ const estilos = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 8,
     minHeight: 48,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1,
   },
   titulo: {
     flex: 1,

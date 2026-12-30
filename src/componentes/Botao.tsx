@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Texto } from './Texto';
-import { useCores } from './tema';
+import { RAIO, useCores } from './tema';
 
 interface Props {
   titulo: string;
@@ -9,8 +9,9 @@ interface Props {
   /** Informe para botões que ligam e desligam. */
   ligado?: boolean;
   desativado?: boolean;
-  sobreMadeira?: boolean;
   destaque?: boolean;
+  /** Para o que apaga. */
+  perigo?: boolean;
   descricao?: string;
   papel?: 'button' | 'tab';
   style?: StyleProp<ViewStyle>;
@@ -21,21 +22,18 @@ export function Botao({
   aoPressionar,
   ligado,
   desativado = false,
-  sobreMadeira = false,
   destaque = false,
+  perigo = false,
   descricao,
   papel = 'button',
   style,
 }: Props) {
   const cores = useCores();
-  const corLigado = sobreMadeira ? '#ffffff' : cores.madeira;
-  const corDoTexto = sobreMadeira ? cores.textoNaMadeira : destaque ? cores.carimbo : cores.texto;
-  const corDoTextoLigado = sobreMadeira ? '#5d3520' : cores.textoNaMadeira;
-  const corDaBorda = sobreMadeira
-    ? cores.bordaNaMadeira
-    : destaque
-      ? cores.carimbo
-      : cores.linha;
+  const corBase = perigo ? cores.perigo : destaque ? cores.acento : cores.texto;
+  // A aba aberta é preenchida; filtros e opções ligados só ganham um tom.
+  const ehAba = papel === 'tab';
+  const fundoLigado = ehAba ? cores.acento : cores.acentoLeve;
+  const textoLigado = ehAba ? cores.sobreAcento : cores.acento;
   return (
     <Pressable
       role={papel}
@@ -49,14 +47,14 @@ export function Botao({
       style={({ pressed }) => [
         estilos.botao,
         {
-          borderColor: ligado ? corLigado : corDaBorda,
-          backgroundColor: ligado ? corLigado : 'transparent',
+          borderColor: ligado ? cores.acento : destaque || perigo ? corBase : cores.borda,
+          backgroundColor: ligado ? fundoLigado : cores.campo,
           opacity: desativado ? 0.45 : pressed ? 0.7 : 1,
         },
         style,
       ]}
     >
-      <Texto forte style={{ color: ligado ? corDoTextoLigado : corDoTexto }}>
+      <Texto forte style={{ color: ligado ? textoLigado : corBase }}>
         {titulo}
       </Texto>
     </Pressable>
@@ -69,7 +67,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
     alignItems: 'center',
     justifyContent: 'center',
   },

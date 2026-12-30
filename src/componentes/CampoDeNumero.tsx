@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
-import { useCores } from './tema';
+import { FONTES, RAIO, useCores } from './tema';
 
 const ESPERA_AO_DIGITAR = 500;
 
@@ -11,8 +11,7 @@ interface Props {
   aoConfirmar: (valor: number) => void;
   dica: string;
   digitos: number;
-  sobreMadeira?: boolean;
-  /** Vazio não chama atenção com a borda dourada. */
+  /** Vazio não chama atenção com o contorno dourado. */
   opcional?: boolean;
 }
 
@@ -23,7 +22,6 @@ export function CampoDeNumero({
   aoConfirmar,
   dica,
   digitos,
-  sobreMadeira = false,
   opcional = false,
 }: Props) {
   const cores = useCores();
@@ -54,15 +52,16 @@ export function CampoDeNumero({
         if (rascunho !== null) confirmar(rascunho);
       }}
       placeholder={dica}
-      placeholderTextColor={sobreMadeira ? cores.suaveNaMadeira : cores.suave}
+      placeholderTextColor={cores.suave}
       keyboardType="number-pad"
       returnKeyType="done"
       maxLength={digitos}
       style={[
         estilos.campo,
         {
-          color: sobreMadeira ? cores.textoNaMadeira : cores.texto,
-          borderColor: sobreMadeira ? (valor || opcional ? cores.bordaNaMadeira : cores.ouro) : cores.linha,
+          color: cores.texto,
+          borderColor: valor || opcional ? cores.borda : cores.ouro,
+          backgroundColor: cores.campo,
         },
       ]}
     />
@@ -75,9 +74,9 @@ const estilos = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 6,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
     fontSize: 16,
-    fontWeight: '700',
+    fontFamily: FONTES.forte,
     textAlign: 'center',
   },
 });

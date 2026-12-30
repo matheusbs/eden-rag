@@ -46,7 +46,7 @@ function Recompensas({ missao, mostrarPremium }: { missao: Missao; mostrarPremiu
         <Texto key={recompensa}>{recompensa}</Texto>
       ))}
       {premium.map((recompensa) => (
-        <Texto key={recompensa} style={{ color: cores.carimbo }}>
+        <Texto key={recompensa} style={{ color: cores.acento }}>
           {recompensa} (Premium)
         </Texto>
       ))}
@@ -122,7 +122,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
         estilos.linha,
         {
           borderColor: cores.linha,
-          backgroundColor: marcacao ? cores.marcado : cores.fundo,
+          backgroundColor: marcacao ? cores.acentoLeve : 'transparent',
           opacity: foraDoNivel ? 0.6 : 1,
         },
       ]}
@@ -139,7 +139,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
           <CaixaDeMarcar marcada={!!marcacao} />
           <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
             <View style={coluna}>
-              <Texto forte style={marcacao && { color: cores.carimbo }}>
+              <Texto forte style={marcacao && { color: cores.acento }}>
                 {ehDoEvento ? `Nv. ${missao.nivel} · ${nome}` : nome}
               </Texto>
             </View>
@@ -206,7 +206,7 @@ const estilos = StyleSheet.create({
   emColunas: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   coluna: { flex: 1 },
   colunaLarga: { flex: 1.1, alignItems: 'flex-start' },
-  entradaEstreita: { paddingLeft: 36, alignItems: 'flex-start' },
+  entradaEstreita: { paddingLeft: 34, alignItems: 'flex-start' },
   exp: { width: 116, alignItems: 'flex-end' },
   aDireita: { textAlign: 'right' },
   acoes: { alignItems: 'center', gap: 2 },

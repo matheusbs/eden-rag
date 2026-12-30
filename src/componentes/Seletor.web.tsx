@@ -1,12 +1,11 @@
 import type { PropsDoSeletor } from './Seletor';
-import { useCores } from './tema';
+import { FONTES, RAIO, useCores } from './tema';
 
 export function Seletor<T extends string>({
   descricao,
   valor,
   opcoes,
   aoEscolher,
-  sobreMadeira = false,
 }: PropsDoSeletor<T>) {
   const cores = useCores();
   return (
@@ -19,17 +18,20 @@ export function Seletor<T extends string>({
         minWidth: 0,
         maxWidth: 220,
         padding: '0 8px',
-        borderRadius: 8,
-        border: `1px solid ${sobreMadeira ? cores.bordaNaMadeira : cores.linha}`,
-        background: sobreMadeira ? cores.madeira : cores.fundo,
-        color: sobreMadeira ? cores.textoNaMadeira : cores.texto,
-        fontFamily: 'system-ui, sans-serif',
+        borderRadius: RAIO,
+        border: `1px solid ${cores.borda}`,
+        background: cores.campo,
+        color: cores.texto,
+        fontFamily: FONTES.forte,
         fontSize: 14,
-        fontWeight: 700,
       }}
     >
       {opcoes.map((opcao) => (
-        <option key={opcao.valor} value={opcao.valor}>
+        <option
+          key={opcao.valor}
+          value={opcao.valor}
+          style={{ background: cores.opaco, color: cores.texto }}
+        >
           {opcao.nome}
         </option>
       ))}

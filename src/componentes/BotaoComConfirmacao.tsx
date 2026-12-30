@@ -24,7 +24,7 @@ export function BotaoComConfirmacao({ titulo, confirmacao, aoConfirmar }: Props)
       <Botao
         titulo={confirmacao}
         descricao={`Confirmar: ${confirmacao}, sem volta`}
-        destaque
+        perigo
         aoPressionar={aoConfirmar}
       />
     </>

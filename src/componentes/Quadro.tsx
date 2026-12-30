@@ -31,16 +31,19 @@ import type { SituacaoDaCaixa } from './CaixaDeMarcar';
 import { EntradaDaCaverna } from './EntradaDaCaverna';
 import { LinhaDeInstancia } from './LinhaDeInstancia';
 import { LinhaDeMissao } from './LinhaDeMissao';
+import { Paisagem } from './Paisagem';
 import { Resumo } from './Resumo';
 import { RodapeDaLista } from './RodapeDaLista';
 import {
   DentroDoPainel,
   LARGURA_DO_PAINEL,
+  RAIO,
   useCores,
   useTelaLarga,
   useTemPainel,
 } from './tema';
 import { Texto } from './Texto';
+import { Vidro } from './Vidro';
 
 function descreverSituacao(instancia: Instancia, volta: number, nivel: number, agora: number) {
   if (volta) return `Volta ${formatarRetorno(volta, agora)}`;
@@ -143,8 +146,8 @@ export function Quadro() {
 
   if (!carregado) {
     return (
-      <View style={[estilos.carregando, { backgroundColor: cores.madeira }]}>
-        <ActivityIndicator color={cores.ouro} aria-label="Carregando" />
+      <View style={[estilos.carregando, { backgroundColor: cores.opaco }]}>
+        <ActivityIndicator color={cores.acento} aria-label="Carregando" />
       </View>
     );
   }
@@ -231,97 +234,96 @@ export function Quadro() {
   );
 
   return (
-    <View style={[estilos.tela, { backgroundColor: cores.fundo }]}>
-      <View style={{ backgroundColor: cores.madeira, height: margens.top }} />
+    <View style={[estilos.tela, { backgroundColor: cores.opaco, paddingTop: margens.top }]}>
+      <Paisagem />
       <View style={[estilos.tela, temPainel && estilos.ladoALado]}>
         {temPainel ? (
           <DentroDoPainel.Provider value>
-            <ScrollView
-              style={[estilos.painel, { borderColor: cores.linha }]}
-              keyboardShouldPersistTaps="handled"
-            >
-              {topo}
-            </ScrollView>
+            <Vidro style={[estilos.moldura, estilos.painel]}>
+              <ScrollView keyboardShouldPersistTaps="handled">{topo}</ScrollView>
+            </Vidro>
           </DentroDoPainel.Provider>
         ) : (
-          topo
+          <Vidro>{topo}</Vidro>
         )}
-        <SectionList
-          key={`lista-${chaveDosCampos}`}
-          ref={lista}
-          sections={secoes}
-          keyExtractor={({ id }) => id}
-          renderItem={desenharItem}
-          renderSectionHeader={({ section }) => {
-            const ids = section.itens.map(({ id }) => id);
-            const entrada = section.aberta ? ENTRADAS[section.grupo.id] : undefined;
-            const acesso = section.grupo.itens[0]?.acesso;
-            return (
-              <>
-                <CabecalhoDeGrupo
-                  nome={section.grupo.nome}
-                  resumo={resumirGrupo(section, estado, agora)}
-                  aberto={section.aberta}
-                  aoAlternar={() => {
-                    if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
-                  }}
-                  // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
-                  aoTirarDaLista={() =>
-                    executar({
-                      tipo: 'tirarDaLista',
-                      ids: section.grupo.itens.map(({ id }) => id),
-                    })
-                  }
-                  marcacao={
-                    aba === 'instancias'
-                      ? undefined
-                      : {
-                          situacao: situacaoDaCaixa(ids, marcacoes),
-                          aoMarcar: () => marcarTodos(ids),
-                        }
-                  }
-                />
-                {entrada && !(acesso && personagem.acessos.includes(acesso)) ? (
-                  <EntradaDaCaverna
-                    caverna={section.grupo.nome}
-                    entrada={entrada}
-                    aoLiberar={
-                      acesso ? () => executar({ tipo: 'alternarAcesso', acesso }) : undefined
+        <Vidro style={[estilos.tela, temPainel && estilos.moldura]}>
+          <SectionList
+            key={`lista-${chaveDosCampos}`}
+            ref={lista}
+            sections={secoes}
+            keyExtractor={({ id }) => id}
+            renderItem={desenharItem}
+            renderSectionHeader={({ section }) => {
+              const ids = section.itens.map(({ id }) => id);
+              const entrada = section.aberta ? ENTRADAS[section.grupo.id] : undefined;
+              const acesso = section.grupo.itens[0]?.acesso;
+              return (
+                <>
+                  <CabecalhoDeGrupo
+                    nome={section.grupo.nome}
+                    resumo={resumirGrupo(section, estado, agora)}
+                    aberto={section.aberta}
+                    aoAlternar={() => {
+                      if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
+                    }}
+                    // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
+                    aoTirarDaLista={() =>
+                      executar({
+                        tipo: 'tirarDaLista',
+                        ids: section.grupo.itens.map(({ id }) => id),
+                      })
+                    }
+                    marcacao={
+                      aba === 'instancias'
+                        ? undefined
+                        : {
+                            situacao: situacaoDaCaixa(ids, marcacoes),
+                            aoMarcar: () => marcarTodos(ids),
+                          }
                     }
                   />
+                  {entrada && !(acesso && personagem.acessos.includes(acesso)) ? (
+                    <EntradaDaCaverna
+                      caverna={section.grupo.nome}
+                      entrada={entrada}
+                      aoLiberar={
+                        acesso ? () => executar({ tipo: 'alternarAcesso', acesso }) : undefined
+                      }
+                    />
+                  ) : null}
+                </>
+              );
+            }}
+            ListHeaderComponent={
+              <View style={estilos.indicacao}>
+                <Texto style={estilos.frase}>{indicarConteudo(estado, agora)}</Texto>
+                {aba !== 'instancias' && idsNaLista.length ? (
+                  <Botao
+                    titulo={
+                      situacaoDaCaixa(idsNaLista, marcacoes) === true
+                        ? 'Desmarcar toda a lista'
+                        : 'Marcar toda a lista'
+                    }
+                    aoPressionar={() => marcarTodos(idsNaLista)}
+                  />
                 ) : null}
-              </>
-            );
-          }}
-          ListHeaderComponent={
-            <View style={estilos.indicacao}>
-              <Texto style={estilos.frase}>{indicarConteudo(estado, agora)}</Texto>
-              {aba !== 'instancias' && idsNaLista.length ? (
-                <Botao
-                  titulo={
-                    situacaoDaCaixa(idsNaLista, marcacoes) === true
-                      ? 'Desmarcar toda a lista'
-                      : 'Marcar toda a lista'
-                  }
-                  aoPressionar={() => marcarTodos(idsNaLista)}
-                />
-              ) : null}
-              {aba === 'ilusao' ? (
-                <View style={estilos.agencia}>
-                  <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
-                  <BotaoDeMapa posicao={AGENTE_JOEL.posicao} />
-                </View>
-              ) : null}
-            </View>
-          }
-          ListEmptyComponent={<Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>}
-          ListFooterComponent={<RodapeDaLista estado={estado} executar={executar} />}
-          stickySectionHeadersEnabled
-          initialNumToRender={20}
-          keyboardShouldPersistTaps="handled"
-          style={estilos.lista}
-          contentContainerStyle={[estilos.conteudo, { paddingBottom: margens.bottom }]}
-        />
+                {aba === 'ilusao' ? (
+                  <View style={estilos.agencia}>
+                    <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
+                    <BotaoDeMapa posicao={AGENTE_JOEL.posicao} />
+                  </View>
+                ) : null}
+              </View>
+            }
+            ListEmptyComponent={<Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>}
+            ListFooterComponent={<RodapeDaLista estado={estado} executar={executar} />}
+            stickySectionHeadersEnabled
+            initialNumToRender={20}
+            keyboardShouldPersistTaps="handled"
+            style={estilos.lista}
+            contentContainerStyle={[estilos.conteudo, { paddingBottom: margens.bottom }]}
+          />
+        </Vidro>
       </View>
     </View>
   );
@@ -329,8 +331,9 @@ export function Quadro() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1 },
-  ladoALado: { flexDirection: 'row' },
-  painel: { width: LARGURA_DO_PAINEL, flexGrow: 0, flexShrink: 0, borderRightWidth: 1 },
+  ladoALado: { flexDirection: 'row', gap: 16, padding: 16 },
+  moldura: { borderWidth: 1, borderRadius: RAIO + 1, overflow: 'hidden' },
+  painel: { width: LARGURA_DO_PAINEL },
   carregando: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   lista: { flex: 1 },
   conteudo: { width: '100%', paddingHorizontal: 16 },

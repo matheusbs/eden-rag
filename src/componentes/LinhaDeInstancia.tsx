@@ -9,7 +9,7 @@ import type { Estado, Instancia, ItemDaLiga, RegistroDeInstancia } from '../domi
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
-import { useCores } from './tema';
+import { FONTES, RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 
 function descreverCacada({ placa, nome, observacao, moedas, exp, nivelMinimo }: ItemDaLiga) {
@@ -75,7 +75,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
         estilos.linha,
         {
           borderColor: cores.linha,
-          backgroundColor: emEspera ? cores.marcado : cores.fundo,
+          backgroundColor: emEspera ? cores.acentoLeve : 'transparent',
           opacity: foraDoNivel ? 0.6 : 1,
         },
       ]}
@@ -98,7 +98,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
         </View>
         <View style={telaLarga && estilos.coluna}>
           <Texto>{descreverRetorno(instancia)}</Texto>
-          <Texto tamanho={13} forte={disponivel} style={{ color: disponivel ? cores.carimbo : cores.suave }}>
+          <Texto tamanho={13} forte={disponivel} style={{ color: disponivel ? cores.acento : cores.suave }}>
             {situacao}
           </Texto>
         </View>
@@ -122,7 +122,11 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
               placeholderTextColor={cores.suave}
               keyboardType="number-pad"
               maxLength={12}
-              style={[estilos.ganho, { color: cores.texto, borderColor: cores.linha }]}
+              style={[estilos.ganho, {
+              color: cores.texto,
+              borderColor: cores.borda,
+              backgroundColor: cores.campo,
+            }]}
             />
           ) : null}
           <Botao
@@ -200,7 +204,8 @@ const estilos = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 8,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
+    fontFamily: FONTES.texto,
     fontSize: 16,
   },
   tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },

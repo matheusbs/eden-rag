@@ -1,31 +1,60 @@
 import { createContext, useContext } from 'react';
-import { useColorScheme, useWindowDimensions } from 'react-native';
+import { Platform, useColorScheme, useWindowDimensions } from 'react-native';
 
+/** Manhã de neblina. As transparências deixam a paisagem aparecer. */
 const CLARO = {
-  fundo: '#ffffff',
-  texto: '#2a1a12',
-  suave: '#6d574b',
-  linha: '#e4d9d2',
-  madeira: '#5d3520',
-  textoNaMadeira: '#ffffff',
-  suaveNaMadeira: '#f0ddd0',
-  bordaNaMadeira: '#a08373',
-  carimbo: '#c02a1c',
-  marcado: '#fbeeec',
-  ouro: '#ffd25e',
+  texto: '#112b35',
+  suave: '#324c57',
+  /** Divisórias entre linhas. */
+  linha: '#112b3526',
+  /** Contorno de botões e campos. */
+  borda: '#112b3552',
+  /** Aresta iluminada dos vidros. */
+  brilho: '#ffffffd9',
+  vidro: '#f7fbfcb8',
+  vidroForte: '#e6f0f3fa',
+  campo: '#ffffff8c',
+  opaco: '#f4f9fa',
+  acento: '#124d5e',
+  sobreAcento: '#ffffff',
+  acentoLeve: '#124d5e1f',
+  ouro: '#7a4f00',
+  perigo: '#a11f2d',
 };
 
 export type Cores = typeof CLARO;
 
+/** Noite de aurora. */
 const ESCURO: Cores = {
-  ...CLARO,
-  fundo: '#1b1310',
-  texto: '#f3e9e2',
-  suave: '#bba598',
-  linha: '#3d2c24',
-  madeira: '#3a2115',
-  carimbo: '#ff7a68',
-  marcado: '#33201b',
+  texto: '#eff7f6',
+  suave: '#bfd1d5',
+  linha: '#ffffff21',
+  borda: '#ffffff4d',
+  brilho: '#ffffff45',
+  vidro: '#0b2030b8',
+  vidroForte: '#17394afa',
+  campo: '#ffffff14',
+  opaco: '#14303e',
+  acento: '#98e2ca',
+  sobreAcento: '#0b2a2e',
+  acentoLeve: '#98e2ca29',
+  ouro: '#f5d487',
+  perigo: '#ffa79e',
+};
+
+/** Escurece a tela atrás do que abre por cima dela. */
+export const CORTINA = '#07161fb3';
+
+/** Cantos quase retos, iguais em toda a interface. */
+export const RAIO = 3;
+
+const comReserva = (familia: string) =>
+  Platform.OS === 'web' ? `${familia}, system-ui, sans-serif` : familia;
+export const FONTES = {
+  texto: comReserva('Commissioner_400Regular'),
+  forte: comReserva('Commissioner_600SemiBold'),
+  /** Os zeros dela parecem a letra O: use só em títulos sem números. */
+  titulo: comReserva('Marcellus_400Regular'),
 };
 
 export function useCores(): Cores {

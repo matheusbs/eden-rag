@@ -229,7 +229,7 @@ export function RodapeDaLista({ estado, executar }: { estado: Estado; executar: 
               key={pagina}
               role="link"
               onPress={() => void Linking.openURL(WIKI + pagina)}
-              style={{ color: cores.carimbo }}
+              style={{ color: cores.acento }}
             >
               {indice ? `, ${nome}` : nome}
             </Texto>
@@ -240,7 +240,7 @@ export function RodapeDaLista({ estado, executar }: { estado: Estado; executar: 
               <Texto
                 role="link"
                 onPress={() => void Linking.openURL(TABELA_DE_EXP)}
-                style={{ color: cores.carimbo }}
+                style={{ color: cores.acento }}
               >
                 site oficial
               </Texto>

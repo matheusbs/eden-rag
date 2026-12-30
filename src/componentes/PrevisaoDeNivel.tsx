@@ -23,7 +23,7 @@ export function PrevisaoDeNivel({
 }) {
   const cores = useCores();
   const { personagem, marcacoes } = estado;
-  const suave = { color: cores.suaveNaMadeira };
+  const suave = { color: cores.suave };
 
   if (!personagem.nivel) {
     return <Texto style={suave}>Informe seu nível no topo para ver em qual você vai ficar.</Texto>;
@@ -47,7 +47,7 @@ export function PrevisaoDeNivel({
   return (
     <View style={estilos.linha}>
       <View style={estilos.resultado}>
-        <Texto style={{ color: cores.textoNaMadeira }}>
+        <Texto style={{ color: cores.texto }}>
           {ganhos.length ? 'Com as marcadas, você fica no ' : 'Marque missões para ver o nível final. Agora: '}
           <Texto forte style={{ color: cores.ouro }}>
             {chegouAoFim ? `nível ${ULTIMO_NIVEL_DA_TABELA} ou mais` : descrever(somada)}
@@ -69,7 +69,6 @@ export function PrevisaoDeNivel({
           aoConfirmar={(progresso) => executar({ tipo: 'mudarPersonagem', mudanca: { progresso } })}
           dica="0"
           digitos={2}
-          sobreMadeira
           opcional
         />
       </View>

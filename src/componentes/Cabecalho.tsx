@@ -13,7 +13,7 @@ import { Botao } from './Botao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { ModalDeConfirmacao } from './ModalDeConfirmacao';
 import { Seletor } from './Seletor';
-import { DentroDoPainel, useCores, useTelaLarga } from './tema';
+import { DentroDoPainel, FONTES, RAIO, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
 const OPCOES_DE_CLASSE = [
@@ -63,19 +63,18 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
         titulo={telaLarga || noPainel ? `${nomeCurto}${liberados}` : nomeCurto}
         descricao={nome}
         ligado={estado.aba === id}
-        sobreMadeira
         aoPressionar={() => executar({ tipo: 'mudarAba', aba: id })}
       />
     );
   });
   const titulo = (
-    <Texto role="heading" tamanho={28} forte style={[estilos.titulo, { color: '#ffffff' }]}>
+    <Texto role="heading" tamanho={30} titulo style={estilos.titulo}>
       Quadro do Éden
     </Texto>
   );
   return (
     <View>
-      <View style={{ backgroundColor: cores.madeira }}>
+      <View>
         <View style={estilos.conteudo}>
           {noPainel ? titulo : null}
           <View style={estilos.linha}>
@@ -96,13 +95,11 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
                 aoConfirmar={(nivel) => executar({ tipo: 'mudarPersonagem', mudanca: { nivel } })}
                 dica="Nv."
                 digitos={3}
-                sobreMadeira
               />
               {personagem.nivel > 0 && personagem.nivel < NIVEL_MAXIMO ? (
                 <Botao
                   titulo="+1"
                   descricao="Subir um nível"
-                  sobreMadeira
                   aoPressionar={() =>
                     executar({ tipo: 'mudarPersonagem', mudanca: { nivel: personagem.nivel + 1 } })
                   }
@@ -113,13 +110,11 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
                 valor={personagem.classe}
                 opcoes={OPCOES_DE_CLASSE}
                 aoEscolher={(classe) => executar({ tipo: 'mudarPersonagem', mudanca: { classe } })}
-                sobreMadeira
               />
               <Botao
                 titulo={`Acessos ${feitos}/${acessos.length}`}
                 descricao={`Missões de acesso feitas: ${feitos} de ${acessos.length}`}
                 ligado={painel === 'acessos'}
-                sobreMadeira
                 aoPressionar={() => alternarPainel('acessos')}
               />
             </View>
@@ -153,7 +148,11 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
               placeholderTextColor={cores.suave}
               maxLength={TAMANHO_DO_NOME}
               autoCorrect={false}
-              style={[estilos.nome, { color: cores.texto, borderColor: cores.linha }]}
+              style={[estilos.nome, {
+              color: cores.texto,
+              borderColor: cores.borda,
+              backgroundColor: cores.campo,
+            }]}
             />
             <Botao titulo="Pronto" aoPressionar={() => definirPainel(null)} />
           </View>
@@ -202,7 +201,7 @@ const estilos = StyleSheet.create({
   coluna: { gap: 6 },
   quebra: { flexDirection: 'row', flexWrap: 'wrap' },
   listaDeAbas: { flexGrow: 1, flexShrink: 1 },
-  titulo: { marginRight: 10, fontFamily: 'serif' },
+  titulo: { marginRight: 10 },
   abas: { gap: 6 },
   painel: { flexGrow: 0, maxHeight: 260, borderBottomWidth: 1 },
   acessos: { flexDirection: 'row', flexWrap: 'wrap', paddingBottom: 12 },
@@ -214,7 +213,8 @@ const estilos = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderRadius: 8,
+    borderRadius: RAIO,
+    fontFamily: FONTES.texto,
     fontSize: 16,
   },
 });
