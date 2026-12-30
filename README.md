@@ -1,6 +1,6 @@
 # Quadro do Éden
 
-Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 110 e 120 a 140), Além do Limite (nível 175+), Evento de Evolução (até 04/01/2027) e registro do farm de instâncias. Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
+Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 190), Além do Limite (nível 175+), Evento de Evolução (até 04/01/2027) e registro do farm de instâncias. Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
 
 **Página:** https://matheusbs.github.io/eden-rag/
 
