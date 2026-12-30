@@ -19,7 +19,9 @@ updates:
         update-types: [minor, patch]
     # O SDK do Expo define estas versões: atualize com "npx expo install --fix".
     ignore:
-      - dependency-name: expo
+      # Versões principais (ESLint, TypeScript, Jest...) só mudam junto com o SDK.
+      # Correções de segurança continuam chegando.
+      - dependency-name: '*'
         update-types: ['version-update:semver-major']
       - dependency-name: react
       - dependency-name: react-dom
