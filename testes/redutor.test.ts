@@ -1,8 +1,9 @@
-import { GRUPOS, ID_DA_MISSAO_SEMANAL, MISSOES } from '../src/dados/catalogo';
+import { GRUPOS, MISSOES } from '../src/dados/catalogo';
 import { SEM_BONUS } from '../src/dominio/experiencia';
 import { criarQuadro } from '../src/dominio/redutor';
 import { AGORA, criarEstado, executar, executarEmNovo, horario } from './apoio';
 
+const ID_DA_MISSAO_SEMANAL = 'al-240-uma-peca-longa-semanal';
 const FILTRO = '100-filtro-dos-sonhos';
 const PALHACO = '100-pobre-palhaco';
 const idsDoGrupo = (id: string) =>
@@ -332,4 +333,41 @@ it('resetar tudo volta ao estado inicial em todas as abas, sem desfazer', () => 
   ]);
   expect(estado).toEqual(criarEstado({ aba: 'limite' }));
   expect(Object.values(desfazer).flat()).toEqual([]);
+});
+
+describe('cavernas ilusionais', () => {
+  const AGENCIA = 'il-lua-agencia';
+  const PURIFICACAO = 'il-labirinto-purificacao-semanal';
+  const marcadas = executarEmNovo([
+    { tipo: 'mudarAba', aba: 'ilusao' },
+    { tipo: 'mudarBonus', aba: 'ilusao', mudanca: { manualBase: 100 } },
+    { tipo: 'marcar', ids: [AGENCIA, PURIFICACAO], cumprida: true },
+  ]);
+
+  it('às 4h zera as diárias e o bônus, mas a semanal fica 7 dias', () => {
+    const amanha = executar(marcadas, [{ tipo: 'tique' }], horario('2026-12-31T04:00'));
+    expect(amanha.estado.marcacoes).toEqual({ [PURIFICACAO]: 1 });
+    expect(amanha.estado.bonus.ilusao).toEqual(SEM_BONUS);
+    const depois = executar(marcadas, [{ tipo: 'tique' }], horario('2027-01-06T04:00'));
+    expect(depois.estado.marcacoes).toEqual({});
+    expect(depois.estado.diasDasSemanais).toEqual({});
+  });
+
+  it('cada semanal conta os próprios 7 dias', () => {
+    const outra = executar(
+      marcadas,
+      [{ tipo: 'marcar', ids: [ID_DA_MISSAO_SEMANAL], cumprida: true }],
+      horario('2027-01-02T10:00'),
+    );
+    const { estado } = executar(outra, [{ tipo: 'tique' }], horario('2027-01-06T04:00'));
+    expect(estado.marcacoes).toEqual({ [ID_DA_MISSAO_SEMANAL]: 1 });
+  });
+
+  it('desfazer devolve o dia da semanal', () => {
+    const { estado } = executar(marcadas, [
+      { tipo: 'marcar', ids: [PURIFICACAO], cumprida: false },
+      { tipo: 'desfazer' },
+    ]);
+    expect(estado.diasDasSemanais).toEqual(marcadas.estado.diasDasSemanais);
+  });
 });

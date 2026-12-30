@@ -71,3 +71,11 @@ describe('lerEstadoSalvo', () => {
     expect(registros['in-cripta'].vezes).toBe(80);
   });
 });
+
+it('traz o dia da semanal do formato antigo, de quando só havia uma', () => {
+  const id = 'al-240-uma-peca-longa-semanal';
+  const { diaAtual } = criarEstado();
+  const antigo = { marcacoes: { [id]: 1 }, diaDaSemanal: diaAtual - 3, diaAtual };
+  expect(ler(antigo).diasDasSemanais).toEqual({ [id]: diaAtual - 3 });
+  expect(ler({ ...antigo, marcacoes: {} }).diasDasSemanais).toEqual({});
+});

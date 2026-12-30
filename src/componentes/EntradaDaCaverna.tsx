@@ -1,0 +1,46 @@
+import { StyleSheet, View } from 'react-native';
+
+import type { Entrada } from '../dados/entradas';
+import { Botao } from './Botao';
+import { BotaoDeMapa } from './BotaoDeMapa';
+import { useCores } from './tema';
+import { Texto } from './Texto';
+
+interface Props {
+  caverna: string;
+  entrada: Entrada;
+  /** Ausente nas cavernas em que basta entrar. */
+  aoLiberar?: () => void;
+}
+
+/** Por onde começar numa caverna que o personagem ainda não liberou. */
+export function EntradaDaCaverna({ caverna, entrada, aoLiberar }: Props) {
+  const cores = useCores();
+  return (
+    <View style={[estilos.entrada, { backgroundColor: cores.fundo, borderColor: cores.linha }]}>
+      <Texto suave>{`${aoLiberar ? 'Missão de acesso' : 'Entrada'}: ${entrada.onde}`}</Texto>
+      <BotaoDeMapa posicao={entrada.posicao} />
+      {aoLiberar ? (
+        <Botao
+          titulo="Já tenho acesso"
+          descricao={`Já tenho acesso: ${caverna}`}
+          aoPressionar={aoLiberar}
+          style={estilos.botao}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  entrada: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderBottomWidth: 1,
+  },
+  botao: { minHeight: 34, marginLeft: 'auto' },
+});

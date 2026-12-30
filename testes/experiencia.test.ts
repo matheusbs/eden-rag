@@ -40,6 +40,7 @@ describe('somarMissoes', () => {
   // Totais conferidos com as tabelas do bROWiki.
   it.each<[AbaDeMissao, number, number, number, number]>([
     ['eden', 117, 779_321_682, 591_022_490, 177],
+    ['ilusao', 46, 322_052_550, 228_951_195, 34],
     ['limite', 42, 3_576_457_875, 2_497_842_091, 0],
     ['evento', 35, 3_476_061_853, 338_015, 37],
   ])('com tudo marcado, %s bate com o wiki', (aba, cumpridas, base, classe, moedas) => {

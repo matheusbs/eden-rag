@@ -1,6 +1,7 @@
 import type { Aba, Instancia, ItemDaLiga, Missao } from '../dominio/tipos';
 import eden from './eden.json';
 import evento from './evento.json';
+import ilusao from './ilusao.json';
 import instancias from './instancias.json';
 import liga from './liga.json';
 import limite from './limite.json';
@@ -8,17 +9,27 @@ import limite from './limite.json';
 export const MISSOES = {
   eden: eden as Missao[],
   limite: limite as Missao[],
+  ilusao: ilusao as Missao[],
   evento: evento as Missao[],
 };
-export const TODAS_AS_MISSOES: Missao[] = [...MISSOES.eden, ...MISSOES.limite, ...MISSOES.evento];
+export const TODAS_AS_MISSOES: Missao[] = Object.values(MISSOES).flat();
+/** O evento é o único que não volta. */
+export const MISSOES_QUE_VOLTAM: Missao[] = [
+  ...MISSOES.eden,
+  ...MISSOES.limite,
+  ...MISSOES.ilusao,
+];
 export const INSTANCIAS = instancias as Instancia[];
 export const LIGA = liga as ItemDaLiga[];
 
-export const ID_DA_MISSAO_SEMANAL = 'al-240-uma-peca-longa-semanal';
+export const IDS_DAS_SEMANAIS = MISSOES_QUE_VOLTAM.filter(({ semanal }) => semanal).map(
+  ({ id }) => id,
+);
 
 export const ABAS: { id: Aba; nome: string; nomeCurto: string }[] = [
   { id: 'eden', nome: 'Grupo do Éden', nomeCurto: 'Éden' },
   { id: 'limite', nome: 'Além do Limite', nomeCurto: 'Limite' },
+  { id: 'ilusao', nome: 'Cavernas Ilusionais', nomeCurto: 'Ilusionais' },
   { id: 'instancias', nome: 'Instâncias', nomeCurto: 'Instâncias' },
   { id: 'evento', nome: 'Evento de Evolução', nomeCurto: 'Evolução' },
 ];
@@ -28,7 +39,7 @@ export function itensDaAba(aba: Aba): (Missao | Instancia)[] {
 }
 
 export const MISSOES_DE_ACESSO: string[] = [
-  ...new Set([...INSTANCIAS, ...MISSOES.eden].flatMap(({ acesso }) => (acesso ? [acesso] : []))),
+  ...new Set([...INSTANCIAS, ...TODAS_AS_MISSOES].flatMap(({ acesso }) => (acesso ? [acesso] : []))),
 ];
 
 /** Itens da Liga por instância, para não varrer a Liga inteira a cada linha. */
@@ -73,6 +84,7 @@ function agrupar(aba: Aba): Grupo[] {
 export const GRUPOS: Record<Aba, Grupo[]> = {
   eden: agrupar('eden'),
   limite: agrupar('limite'),
+  ilusao: agrupar('ilusao'),
   evento: agrupar('evento'),
   instancias: agrupar('instancias'),
 };

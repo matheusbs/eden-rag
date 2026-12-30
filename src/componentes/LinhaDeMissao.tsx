@@ -73,9 +73,11 @@ function Experiencia({ missao, marcacao = 1, bonus }: Pick<PropsDaLinhaDeMissao,
           {exp.classe ? `classe ${formatarNumero(exp.classe)}` : 'só base'}
         </Texto>
       ) : null}
-      {missao.aba === 'eden' ? (
+      {missao.aba === 'eden' || (missao.aba === 'ilusao' && missao.moedas) ? (
         <Texto tamanho={13} suave style={estilos.aDireita}>
-          {contar(missao.moedas, 'moeda', 'moedas')}
+          {missao.aba === 'eden'
+            ? contar(missao.moedas, 'moeda', 'moedas')
+            : contar(missao.moedas, 'pedra', 'pedras')}
         </Texto>
       ) : null}
     </>
@@ -100,7 +102,8 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
 
   const entrada = ehDoEvento ? null : (
     <View style={telaLarga ? estilos.colunaLarga : estilos.entradaEstreita}>
-      {acesso ? (
+      {/* Nas cavernas, o acesso é um só para o grupo e fica no título dele. */}
+      {acesso && missao.aba !== 'ilusao' ? (
         <BotaoDeAcesso
           acesso={acesso}
           liberado={acessoLiberado}
@@ -202,8 +205,8 @@ const estilos = StyleSheet.create({
   textos: { flex: 1 },
   emColunas: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   coluna: { flex: 1 },
-  colunaLarga: { flex: 1.1 },
-  entradaEstreita: { paddingLeft: 36 },
+  colunaLarga: { flex: 1.1, alignItems: 'flex-start' },
+  entradaEstreita: { paddingLeft: 36, alignItems: 'flex-start' },
   exp: { width: 116, alignItems: 'flex-end' },
   aDireita: { textAlign: 'right' },
   acoes: { alignItems: 'center', gap: 2 },

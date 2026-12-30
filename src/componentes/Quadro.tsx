@@ -3,6 +3,7 @@ import { ActivityIndicator, SectionList, StyleSheet, View, type SectionListRende
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { itensDaAba } from '../dados/catalogo';
+import { AGENTE_JOEL, ENTRADAS } from '../dados/entradas';
 import { nomeDoAtivo } from '../dominio/elenco';
 import { calcularExp } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
@@ -22,9 +23,11 @@ import type { Estado, Instancia, Missao } from '../dominio/tipos';
 import { useQuadro } from '../estado/useQuadro';
 import { BarraDeFiltros } from './BarraDeFiltros';
 import { Botao } from './Botao';
+import { BotaoDeMapa } from './BotaoDeMapa';
 import { Cabecalho } from './Cabecalho';
 import { CabecalhoDeGrupo } from './CabecalhoDeGrupo';
 import type { SituacaoDaCaixa } from './CaixaDeMarcar';
+import { EntradaDaCaverna } from './EntradaDaCaverna';
 import { LinhaDeInstancia } from './LinhaDeInstancia';
 import { LinhaDeMissao } from './LinhaDeMissao';
 import { Resumo } from './Resumo';
@@ -225,30 +228,43 @@ export function Quadro() {
         renderItem={desenharItem}
         renderSectionHeader={({ section }) => {
           const ids = section.itens.map(({ id }) => id);
+          const entrada = section.aberta ? ENTRADAS[section.grupo.id] : undefined;
+          const acesso = section.grupo.itens[0]?.acesso;
           return (
-            <CabecalhoDeGrupo
-              nome={section.grupo.nome}
-              resumo={resumirGrupo(section, estado, agora)}
-              aberto={section.aberta}
-              aoAlternar={() => {
-                if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
-              }}
-              // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
-              aoTirarDaLista={() =>
-                executar({
-                  tipo: 'tirarDaLista',
-                  ids: section.grupo.itens.map(({ id }) => id),
-                })
-              }
-              marcacao={
-                aba === 'instancias'
-                  ? undefined
-                  : {
-                      situacao: situacaoDaCaixa(ids, marcacoes),
-                      aoMarcar: () => marcarTodos(ids),
-                    }
-              }
-            />
+            <>
+              <CabecalhoDeGrupo
+                nome={section.grupo.nome}
+                resumo={resumirGrupo(section, estado, agora)}
+                aberto={section.aberta}
+                aoAlternar={() => {
+                  if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
+                }}
+                // O grupo todo, mesmo o que um filtro ou a busca esteja escondendo.
+                aoTirarDaLista={() =>
+                  executar({
+                    tipo: 'tirarDaLista',
+                    ids: section.grupo.itens.map(({ id }) => id),
+                  })
+                }
+                marcacao={
+                  aba === 'instancias'
+                    ? undefined
+                    : {
+                        situacao: situacaoDaCaixa(ids, marcacoes),
+                        aoMarcar: () => marcarTodos(ids),
+                      }
+                }
+              />
+              {entrada && !(acesso && personagem.acessos.includes(acesso)) ? (
+                <EntradaDaCaverna
+                  caverna={section.grupo.nome}
+                  entrada={entrada}
+                  aoLiberar={
+                    acesso ? () => executar({ tipo: 'alternarAcesso', acesso }) : undefined
+                  }
+                />
+              ) : null}
+            </>
           );
         }}
         ListHeaderComponent={
@@ -263,6 +279,12 @@ export function Quadro() {
                 }
                 aoPressionar={() => marcarTodos(idsNaLista)}
               />
+            ) : null}
+            {aba === 'ilusao' ? (
+              <View style={estilos.agencia}>
+                <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
+                <BotaoDeMapa posicao={AGENTE_JOEL.posicao} />
+              </View>
             ) : null}
           </View>
         }
@@ -285,5 +307,6 @@ const estilos = StyleSheet.create({
   conteudo: { width: '100%', maxWidth: LARGURA_MAXIMA, alignSelf: 'center', paddingHorizontal: 16 },
   indicacao: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingVertical: 10 },
   frase: { flex: 1, minWidth: 240 },
+  agencia: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 },
   vazia: { paddingVertical: 24, textAlign: 'center' },
 });

@@ -1,4 +1,5 @@
-import { TODAS_AS_MISSOES } from '../src/dados/catalogo';
+import { GRUPOS, TODAS_AS_MISSOES } from '../src/dados/catalogo';
+import { AGENTE_JOEL, ENTRADAS } from '../src/dados/entradas';
 import { comandoDeNavegacao } from '../src/dominio/navegacao';
 
 it('monta o comando no formato do jogo', () => {
@@ -14,4 +15,10 @@ it('toda posição do catálogo vira um comando', () => {
     ({ posicao }) => posicao && !comandoDeNavegacao(posicao),
   );
   expect(semComando).toEqual([]);
+});
+
+it('toda caverna ilusional tem uma entrada com /navi', () => {
+  expect(GRUPOS.ilusao.map(({ id }) => id).filter((id) => !ENTRADAS[id])).toEqual([]);
+  const posicoes = [AGENTE_JOEL, ...Object.values(ENTRADAS)].map(({ posicao }) => posicao);
+  expect(posicoes.filter((posicao) => !comandoDeNavegacao(posicao))).toEqual([]);
 });

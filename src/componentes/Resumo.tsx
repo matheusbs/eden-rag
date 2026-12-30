@@ -17,6 +17,12 @@ interface DadosDoResumo {
   descricao: string;
 }
 
+const NOMES_DAS_MOEDAS: Partial<Record<keyof typeof MISSOES, string>> = {
+  eden: 'Moedas do Éden',
+  ilusao: 'Pedras Ilusionais',
+  evento: 'Certificados',
+};
+
 const comPercentual = (nome: string, percentual: number) =>
   percentual ? `${nome} (+${percentual}%)` : nome;
 
@@ -32,9 +38,8 @@ function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado): DadosDoResum
     { nome: comPercentual('EXP base', percentuais.base), valor: totais.base },
     { nome: comPercentual('EXP classe', percentuais.classe), valor: totais.classe },
   ];
-  if (aba !== 'limite') {
-    numeros.push({ nome: aba === 'evento' ? 'Certificados' : 'Moedas do Éden', valor: totais.moedas });
-  }
+  const nomeDasMoedas = NOMES_DAS_MOEDAS[aba];
+  if (nomeDasMoedas) numeros.push({ nome: nomeDasMoedas, valor: totais.moedas });
   return {
     numeros,
     progresso: totais.cumpridas / (consideradas || 1),

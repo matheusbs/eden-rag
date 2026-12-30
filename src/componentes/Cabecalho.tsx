@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, MISSOES } from '../dados/catalogo';
+import { ABAS, itensDaAba, MISSOES_DE_ACESSO, INSTANCIAS, TODAS_AS_MISSOES } from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
 import { nomeDoAtivo, personagemAtivo, TAMANHO_DO_NOME, type Elenco } from '../dominio/elenco';
 import { NIVEL_MAXIMO } from '../dominio/estado';
@@ -24,7 +24,7 @@ const OPCOES_DE_CLASSE = [
 /** Missões de acesso que fazem diferença no nível da pessoa. */
 function acessosDoNivel(estado: Estado): string[] {
   const uteis = new Set(
-    [...INSTANCIAS, ...MISSOES.eden]
+    [...INSTANCIAS, ...TODAS_AS_MISSOES]
       .filter((i) => !estado.foraDaLista.includes(i.id) && nivelPermite(i, estado.personagem.nivel))
       .map(({ acesso }) => acesso),
   );
@@ -119,7 +119,7 @@ export function Cabecalho({ elenco, estado, executar }: Props) {
                   <Botao
                     key={id}
                     papel="tab"
-                    titulo={telaLarga ? `${nome}${liberados}` : nomeCurto}
+                    titulo={telaLarga ? `${nomeCurto}${liberados}` : nomeCurto}
                     descricao={nome}
                     ligado={estado.aba === id}
                     sobreMadeira

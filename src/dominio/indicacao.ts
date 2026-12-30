@@ -62,8 +62,12 @@ export function indicarConteudo(estado: Estado, agora: number): string {
   );
   const semAcesso = noNivel.filter((item) => !acessoLiberado(item, estado)).length;
   if (semAcesso) {
+    const comoLiberar =
+      estado.aba === 'ilusao'
+        ? 'toque em “Já tenho acesso” na caverna se já fez'
+        : 'toque em “Requer” se já fez';
     const verbo = semAcesso > 1 ? 'pedem uma missão' : 'pede uma missão';
-    frases.push(`${semAcesso} ${verbo} de acesso: toque em “Requer” se já fez.`);
+    frases.push(`${semAcesso} ${verbo} de acesso: ${comoLiberar}.`);
   }
   const apoio = estado.aba === 'evento' ? CLASSES.get(classe) : undefined;
   if (apoio) {

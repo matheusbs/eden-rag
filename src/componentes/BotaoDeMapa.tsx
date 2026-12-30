@@ -58,7 +58,7 @@ export function BotaoDeMapa({ posicao }: { posicao: string }) {
 }
 
 const estilos = StyleSheet.create({
-  botao: { alignSelf: 'flex-start', paddingVertical: 2 },
+  botao: { paddingVertical: 2 },
   pressionado: { opacity: 0.6 },
   link: { textDecorationLine: 'underline' },
 });

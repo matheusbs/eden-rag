@@ -1,10 +1,11 @@
 import {
   GRUPOS,
-  ID_DA_MISSAO_SEMANAL,
+  IDS_DAS_SEMANAIS,
   INSTANCIAS,
   itensDaAba,
   LIGA,
   MISSOES,
+  MISSOES_QUE_VOLTAM,
   TODAS_AS_MISSOES,
 } from '../dados/catalogo';
 import {
@@ -44,7 +45,7 @@ export type Acao =
   | { tipo: 'resetarTudo' }
   | { tipo: 'desfazer' };
 
-type ParteReversivel = Pick<Estado, 'marcacoes' | 'foraDaLista' | 'registros' | 'liga' | 'diaDaSemanal'>;
+type ParteReversivel = Pick<Estado, 'marcacoes' | 'foraDaLista' | 'registros' | 'liga' | 'diasDasSemanais'>;
 
 export interface Quadro {
   estado: Estado;
@@ -57,10 +58,10 @@ const LIMITE_DE_DESFAZER = 50;
 const DIAS_DA_SEMANAL = 7;
 
 export function criarQuadro(estado: Estado): Quadro {
-  return { estado, desfazer: { eden: [], limite: [], evento: [], instancias: [] }, mensagem: '' };
+  return { estado, desfazer: { eden: [], limite: [], ilusao: [], evento: [], instancias: [] }, mensagem: '' };
 }
 
-/** Às 4h zera as diárias e os bônus do Éden e do Além do Limite. O resto fica. */
+/** Às 4h zera as diárias e os bônus das abas delas. O evento, as instâncias e o resto ficam. */
 function virarDia(quadro: Quadro, agora: number): Quadro {
   const { estado } = quadro;
   const hoje = diaDoJogo(agora);
@@ -68,12 +69,13 @@ function virarDia(quadro: Quadro, agora: number): Quadro {
   // O relógio do aparelho estava adiantado: acerta o dia sem apagar nada.
   if (estado.diaAtual > hoje) return { ...quadro, estado: { ...estado, diaAtual: hoje } };
 
-  const semanalContinua =
-    estado.diaDaSemanal > 0 && hoje < estado.diaDaSemanal + DIAS_DA_SEMANAL;
+  const diasDasSemanais = Object.fromEntries(
+    Object.entries(estado.diasDasSemanais).filter(([, dia]) => hoje < dia + DIAS_DA_SEMANAL),
+  );
   const marcacoes = { ...estado.marcacoes };
   let zerouAlguma = false;
-  for (const { id } of [...MISSOES.eden, ...MISSOES.limite]) {
-    if (!marcacoes[id] || (id === ID_DA_MISSAO_SEMANAL && semanalContinua)) continue;
+  for (const { id } of MISSOES_QUE_VOLTAM) {
+    if (!marcacoes[id] || diasDasSemanais[id]) continue;
     delete marcacoes[id];
     zerouAlguma = true;
   }
@@ -81,11 +83,11 @@ function virarDia(quadro: Quadro, agora: number): Quadro {
     estado: {
       ...estado,
       marcacoes,
-      bonus: { ...estado.bonus, eden: SEM_BONUS, limite: SEM_BONUS },
+      bonus: { ...estado.bonus, eden: SEM_BONUS, limite: SEM_BONUS, ilusao: SEM_BONUS },
       diaAtual: hoje,
-      diaDaSemanal: semanalContinua ? estado.diaDaSemanal : 0,
+      diasDasSemanais,
     },
-    desfazer: { ...quadro.desfazer, eden: [], limite: [] },
+    desfazer: { ...quadro.desfazer, eden: [], limite: [], ilusao: [] },
     mensagem: zerouAlguma ? 'Novo dia: diárias zeradas às 4h.' : quadro.mensagem,
   };
 }
@@ -134,10 +136,10 @@ function mudar(quadro: Quadro, mudanca: Partial<Estado>, mensagem = quadro.mensa
 
 /** Igual a `mudar`, mas guarda como estava para o Desfazer da aba aberta. */
 function mudarComVolta(quadro: Quadro, mudanca: Partial<Estado>, mensagem?: string): Quadro {
-  const { aba, marcacoes, foraDaLista, registros, liga, diaDaSemanal } = quadro.estado;
+  const { aba, marcacoes, foraDaLista, registros, liga, diasDasSemanais } = quadro.estado;
   const anteriores = [
     ...quadro.desfazer[aba],
-    { marcacoes, foraDaLista, registros, liga, diaDaSemanal },
+    { marcacoes, foraDaLista, registros, liga, diasDasSemanais },
   ].slice(-LIMITE_DE_DESFAZER);
   return {
     ...mudar(quadro, mudanca, mensagem),
@@ -152,16 +154,20 @@ function desfazer(quadro: Quadro): Quadro {
   if (!anterior) return quadro;
   const idsDaAba = new Set(itensDaAba(estado.aba).map(({ id }) => id));
 
-  const marcacoes = Object.fromEntries([
-    ...Object.entries(estado.marcacoes).filter(([id]) => !idsDaAba.has(id)),
-    ...Object.entries(anterior.marcacoes).filter(([id]) => idsDaAba.has(id)),
-  ]);
+  const trocarOsDaAba = <T>(atual: Record<string, T>, antigo: Record<string, T>) =>
+    Object.fromEntries([
+      ...Object.entries(atual).filter(([id]) => !idsDaAba.has(id)),
+      ...Object.entries(antigo).filter(([id]) => idsDaAba.has(id)),
+    ]);
   const foraDaLista = [
     ...estado.foraDaLista.filter((id) => !idsDaAba.has(id)),
     ...anterior.foraDaLista.filter((id) => idsDaAba.has(id)),
   ];
-  const mudanca: Partial<Estado> = { marcacoes, foraDaLista };
-  if (estado.aba === 'limite') mudanca.diaDaSemanal = anterior.diaDaSemanal;
+  const mudanca: Partial<Estado> = {
+    marcacoes: trocarOsDaAba(estado.marcacoes, anterior.marcacoes),
+    diasDasSemanais: trocarOsDaAba(estado.diasDasSemanais, anterior.diasDasSemanais),
+    foraDaLista,
+  };
   if (estado.aba === 'instancias') {
     mudanca.registros = anterior.registros;
     mudanca.liga = anterior.liga;
@@ -181,10 +187,13 @@ function marcar(quadro: Quadro, ids: string[], cumprida: boolean): Quadro {
     if (cumprida) marcacoes[id] = 1;
     else delete marcacoes[id];
   }
-  const diaDaSemanal = !marcacoes[ID_DA_MISSAO_SEMANAL]
-    ? 0
-    : estado.diaDaSemanal || estado.diaAtual;
-  return mudarComVolta(quadro, { marcacoes, diaDaSemanal });
+  const diasDasSemanais = Object.fromEntries(
+    IDS_DAS_SEMANAIS.filter((id) => marcacoes[id]).map((id) => [
+      id,
+      estado.diasDasSemanais[id] ?? estado.diaAtual,
+    ]),
+  );
+  return mudarComVolta(quadro, { marcacoes, diasDasSemanais });
 }
 
 function semPosicao<T>(lista: T[], posicao: number): T[] {

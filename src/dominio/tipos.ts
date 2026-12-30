@@ -1,4 +1,4 @@
-export type AbaDeMissao = 'eden' | 'limite' | 'evento';
+export type AbaDeMissao = 'eden' | 'limite' | 'ilusao' | 'evento';
 export type Aba = AbaDeMissao | 'instancias';
 
 export interface Missao {
@@ -18,7 +18,9 @@ export interface Missao {
   acesso?: string;
   expBase: number;
   expClasse: number;
-  /** Moedas do Éden na aba do Éden; Certificados de Missão na do evento. */
+  /** Volta depois de 7 dias, e não às 4h. */
+  semanal?: boolean;
+  /** Moedas do Éden, Pedras Ilusionais ou Certificados de Missão, conforme a aba. */
   moedas: number;
   temModoHistoria: boolean;
   recompensas?: string[];
@@ -112,6 +114,6 @@ export interface Estado {
   somarLigaAoRegistrar: boolean;
   /** Dia do jogo a que as marcações diárias pertencem. */
   diaAtual: number;
-  /** Dia do jogo em que a missão semanal foi marcada; 0 = não marcada. */
-  diaDaSemanal: number;
+  /** Dia do jogo em que cada missão semanal foi marcada. */
+  diasDasSemanais: Record<string, number>;
 }

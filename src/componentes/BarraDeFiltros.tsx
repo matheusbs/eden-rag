@@ -6,7 +6,7 @@ import { BONUS_MAXIMO_DO_SERVIDOR } from '../dominio/estado';
 import { NOMES_DAS_PLACAS, resumirLiga, TOTAL_DE_CACADAS } from '../dominio/liga';
 import type { FiltroDaLiga, FiltroDeRetorno, Filtros, Ordem } from '../dominio/listagem';
 import { contar, formatarNumero } from '../dominio/texto';
-import type { AbaDeMissao, Bonus, Estado, FiltroDePersonagem } from '../dominio/tipos';
+import type { Aba, AbaDeMissao, Bonus, Estado, FiltroDePersonagem } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
@@ -15,12 +15,19 @@ import { Seletor, type Opcao } from './Seletor';
 import { LARGURA_MAXIMA, useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 
-const FAIXAS = [
-  { valor: '', nome: 'Todas' },
-  { valor: '100', nome: 'Nv. 100 a 110' },
-  { valor: '120', nome: 'Nv. 120 a 140' },
-  { valor: '130', nome: 'Nv. 130 a 190' },
-];
+const FAIXAS: Partial<Record<Aba, { valor: string; nome: string }[]>> = {
+  eden: [
+    { valor: '', nome: 'Todas' },
+    { valor: '100', nome: 'Nv. 100 a 110' },
+    { valor: '120', nome: 'Nv. 120 a 140' },
+    { valor: '130', nome: 'Nv. 130 a 190' },
+  ],
+  ilusao: [
+    { valor: '', nome: 'Todas' },
+    { valor: 'agencia', nome: 'Agência Ilusional' },
+    { valor: 'caverna', nome: 'Da caverna' },
+  ],
+};
 const ORDENS: Opcao<Ordem>[] = [
   { valor: 'padrao', nome: 'Ordem do wiki' },
   { valor: 'exp', nome: 'Maior EXP' },
@@ -188,16 +195,14 @@ export function BarraDeFiltros({
           autoCorrect={false}
           style={[estilos.busca, { color: cores.texto, borderColor: cores.linha }]}
         />
-        {aba === 'eden'
-          ? FAIXAS.map(({ valor, nome }) => (
-              <Botao
-                key={valor}
-                titulo={nome}
-                ligado={filtros.faixa === valor}
-                aoPressionar={() => mudarFiltros({ faixa: valor })}
-              />
-            ))
-          : null}
+        {FAIXAS[aba]?.map(({ valor, nome }) => (
+          <Botao
+            key={valor}
+            titulo={nome}
+            ligado={filtros.faixa === valor}
+            aoPressionar={() => mudarFiltros({ faixa: valor })}
+          />
+        ))}
         {aba === 'eden' || aba === 'limite' ? (
           <>
             <Seletor

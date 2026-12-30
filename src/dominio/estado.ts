@@ -1,7 +1,7 @@
 import {
   ABAS,
   GRUPOS,
-  ID_DA_MISSAO_SEMANAL,
+  IDS_DAS_SEMANAIS,
   INSTANCIAS,
   LIGA,
   MISSOES_DE_ACESSO,
@@ -34,7 +34,7 @@ export function criarEstadoInicial(agora: number): Estado {
   return {
     aba: 'eden',
     marcacoes: {},
-    bonus: { eden: SEM_BONUS, limite: SEM_BONUS, evento: SEM_BONUS },
+    bonus: { eden: SEM_BONUS, limite: SEM_BONUS, ilusao: SEM_BONUS, evento: SEM_BONUS },
     sinoPremium: false,
     personagem: { nivel: 0, progresso: 0, classe: '', acessos: [], filtro: 'tudo' },
     foraDaLista: [],
@@ -44,7 +44,7 @@ export function criarEstadoInicial(agora: number): Estado {
     liga: {},
     somarLigaAoRegistrar: true,
     diaAtual: diaDoJogo(agora),
-    diaDaSemanal: 0,
+    diasDasSemanais: {},
   };
 }
 
@@ -140,6 +140,22 @@ function lerRegistroDaLiga(valor: unknown): RegistroDaLiga | undefined {
   };
 }
 
+/** Toda semanal marcada precisa de um dia; sem ele, conta a partir de `diaAtual`. */
+function lerDiasDasSemanais(
+  origem: Desconhecido,
+  marcacoes: Estado['marcacoes'],
+  diaAtual: number,
+): Record<string, number> {
+  const dias = comoObjeto(origem.diasDasSemanais);
+  return Object.fromEntries(
+    IDS_DAS_SEMANAIS.filter((id) => marcacoes[id]).map((id) => [
+      id,
+      // `diaDaSemanal` é de quando só existia a semanal do Além do Limite.
+      lerInteiro(dias[id] ?? origem.diaDaSemanal, Number.MAX_SAFE_INTEGER) || diaAtual,
+    ]),
+  );
+}
+
 /**
  * Monta um estado válido a partir do que estava salvo.
  * O armazenamento do aparelho pode ter sido editado ou vir de outra versão: nada dele é confiável.
@@ -158,6 +174,7 @@ export function lerEstadoSalvo(valor: unknown, agora: number): Estado {
     bonus: {
       eden: lerBonus(bonus.eden),
       limite: lerBonus(bonus.limite),
+      ilusao: lerBonus(bonus.ilusao),
       evento: lerBonus(bonus.evento),
     },
     sinoPremium: origem.sinoPremium === true,
@@ -173,8 +190,6 @@ export function lerEstadoSalvo(valor: unknown, agora: number): Estado {
     ),
     somarLigaAoRegistrar: origem.somarLigaAoRegistrar !== false,
     diaAtual,
-    diaDaSemanal: marcacoes[ID_DA_MISSAO_SEMANAL]
-      ? lerInteiro(origem.diaDaSemanal, Number.MAX_SAFE_INTEGER) || diaAtual
-      : 0,
+    diasDasSemanais: lerDiasDasSemanais(origem, marcacoes, diaAtual),
   };
 }

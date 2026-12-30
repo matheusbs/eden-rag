@@ -26,6 +26,12 @@ const AJUDA: Record<Aba, string[]> = {
     'As marcações e os bônus desta aba zeram sozinhos às 4h; a missão semanal fica marcada por 7 dias.',
     'Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).',
   ],
+  ilusao: [
+    'As marcações e os bônus desta aba zeram sozinhos às 4h; a Purificação do Labirinto fica marcada por 7 dias.',
+    'Agência Ilusional: depois de falar com Joel, pegue a missão com o agente de cada caverna.',
+    'O nível de cada linha é o da missão: na Ilusão do Mar, a Agência e as missões de Kenna são no 2º andar e pedem nível 180.',
+    'Labirinto: as recompensas são entregues por Silvano (prt_maze01 101, 25). Luanda: a história dos 10 Vórtex, que se faz uma vez só, não está na lista.',
+  ],
   evento: [
     'As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027.',
     'As recompensas do Sino Premium se somam às do comum e são retroativas.',
@@ -46,6 +52,7 @@ const AJUDA_DAS_MISSOES = [
 const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {
   eden: [{ nome: 'Grupo do Éden', pagina: 'Grupo_do_%C3%89den' }],
   limite: [{ nome: 'Além do Limite', pagina: 'Al%C3%A9m_do_Limite' }],
+  ilusao: [{ nome: 'Cavernas Ilusionais', pagina: 'Cavernas_Ilusionais' }],
   evento: [{ nome: 'Evento de Evolução', pagina: 'Evento_de_Evolu%C3%A7%C3%A3o' }],
   instancias: [
     { nome: 'Instâncias', pagina: 'Inst%C3%A2ncias' },

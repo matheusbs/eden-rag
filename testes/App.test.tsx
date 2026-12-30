@@ -313,3 +313,15 @@ it('excluir um personagem pede confirmação e mantém os outros', async () => {
   expect(screen.getAllByRole('menuitem')).toHaveLength(1);
   expect(screen.getByText(/^1 de 117 missões/)).toBeTruthy();
 });
+
+it('nas cavernas ilusionais, mostra a entrada até liberar o acesso e filtra a Agência', async () => {
+  await abrir();
+  await tocar('tab', 'Cavernas Ilusionais');
+  expect(screen.getByText('Missão de acesso: Anciã Sanyul')).toBeTruthy();
+  await tocar('button', 'Já tenho acesso: Ilusão da Lua · Nv. 100');
+  expect(screen.queryByText('Missão de acesso: Anciã Sanyul')).toBeNull();
+  await tocar('button', 'Agência Ilusional');
+  expect(await screen.findByText(/9 na lista$/)).toBeTruthy();
+  await tocar('button', 'Marcar toda a lista');
+  expect(screen.getByText('214.500.000')).toBeTruthy();
+});

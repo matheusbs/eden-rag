@@ -3,6 +3,7 @@
 Checklist de missões e farm de Ragnarök Online LATAM, para iOS, Android e web, feito com Expo.
 
 - **Grupo do Éden, Além do Limite e Evento de Evolução:** marque as missões cumpridas e veja a EXP somada, com manual, bônus do servidor e biscoiteira.
+- **Cavernas Ilusionais:** missões da Agência Ilusional e as diárias de cada caverna.
 - **Instâncias:** registre cada ida, veja quando ela volta e quantas moedas rende na Liga dos Desbravadores.
 - **Personagens:** até 20, cada um com as próprias marcações. Informe nível e classe para ver só o que está liberado.
 - As diárias zeram às 4h (horário de Brasília). O nível e a classe continuam salvos.
