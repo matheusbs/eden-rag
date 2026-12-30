@@ -1,0 +1,73 @@
+import { LIGA } from '../src/dados/catalogo';
+import { lerEstadoSalvo } from '../src/dominio/estado';
+import { AGORA, criarEstado } from './apoio';
+
+const ler = (valor: unknown) => lerEstadoSalvo(valor, AGORA);
+
+describe('lerEstadoSalvo', () => {
+  it.each([undefined, null, '', 'texto', 42, [], {}])('usa o estado inicial para %p', (valor) => {
+    expect(ler(valor)).toEqual(criarEstado());
+  });
+
+  it('recupera um estado válido sem perder nada', () => {
+    const estado = criarEstado({
+      aba: 'instancias',
+      marcacoes: { '100-filtro-dos-sonhos': 2 },
+      personagem: { nivel: 165, classe: 'Arcano', acessos: ['Ilusión'], filtro: 'nivel' },
+      foraDaLista: ['100-pobre-palhaco'],
+      gruposRecolhidos: ['n100'],
+      registros: {
+        'in-cripta': {
+          vezes: 2,
+          totalGanho: 9,
+          ultimoGanho: 3,
+          historico: [{ horario: AGORA, ganho: 3 }],
+        },
+      },
+      liga: { [LIGA[0].id]: { vezes: 1, horarios: [AGORA] } },
+      somarLigaAoRegistrar: false,
+    });
+    expect(ler(JSON.parse(JSON.stringify(estado)))).toEqual(estado);
+  });
+
+  it('descarta identificadores e valores desconhecidos', () => {
+    const estado = ler({
+      aba: 'constructor',
+      marcacoes: { inexistente: 1, '100-filtro-dos-sonhos': 7, '100-pobre-palhaco': 1 },
+      personagem: { nivel: 100, classe: 'constructor', acessos: 'Terra Gloria', filtro: 'x' },
+      foraDaLista: ['inexistente', 5],
+      gruposRecolhidos: 'n100',
+    });
+    expect(estado.aba).toBe('eden');
+    expect(estado.marcacoes).toEqual({ '100-pobre-palhaco': 1 });
+    expect(estado.personagem).toEqual({ nivel: 100, classe: '', acessos: [], filtro: 'tudo' });
+    expect(estado.foraDaLista).toEqual([]);
+    expect(estado.gruposRecolhidos).toEqual([]);
+  });
+
+  it('não deixa dados salvos contaminarem o protótipo dos objetos', () => {
+    ler(JSON.parse('{"marcacoes":{"__proto__":{"invadido":1}},"liga":{"__proto__":{"vezes":1}}}'));
+    expect(({} as Record<string, unknown>).invadido).toBeUndefined();
+  });
+
+  it.each([
+    [-5, 0],
+    [999, 275],
+    [165.9, 165],
+    ['120', 120],
+    ['abc', 0],
+    [Infinity, 0],
+    [null, 0],
+    [{}, 0],
+  ])('limita o nível %p a %p', (nivel, esperado) => {
+    expect(ler({ personagem: { nivel } }).personagem.nivel).toBe(esperado);
+  });
+
+  it('guarda só os 50 registros mais recentes', () => {
+    const historico = Array.from({ length: 80 }, (_, i) => ({ horario: i + 1, ganho: 0 }));
+    const { registros } = ler({ registros: { 'in-cripta': { vezes: 80, historico } } });
+    expect(registros['in-cripta'].historico).toHaveLength(50);
+    expect(registros['in-cripta'].historico.at(-1)?.horario).toBe(80);
+    expect(registros['in-cripta'].vezes).toBe(80);
+  });
+});

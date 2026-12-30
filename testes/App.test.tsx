@@ -1,0 +1,190 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+
+import App from '../App';
+import { CHAVE } from '../src/estado/armazenamento';
+import { AGORA, criarEstado, horario } from './apoio';
+
+beforeEach(async () => {
+  jest.useFakeTimers({ now: AGORA });
+  await AsyncStorage.clear();
+  jest.clearAllMocks();
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
+  jest.useRealTimers();
+});
+
+async function abrir() {
+  await render(<App />);
+  await screen.findByText('Quadro do Éden');
+}
+
+const avancar = (tempo: number) => act(async () => jest.advanceTimersByTime(tempo));
+const tocar = (papel: 'checkbox' | 'button' | 'tab', nome: string | RegExp) =>
+  fireEvent.press(screen.getByRole(papel, { name: nome }));
+const salvo = async () => JSON.parse((await AsyncStorage.getItem(CHAVE)) ?? 'null');
+
+it('marca uma missão, soma a EXP e salva no aparelho', async () => {
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  expect(screen.getByText(/^1 de 117 missões cumpridas/)).toBeTruthy();
+  await avancar(500);
+  expect((await salvo()).marcacoes).toEqual({ '100-filtro-dos-sonhos': 1 });
+});
+
+it('abre com o que estava salvo', async () => {
+  const estado = criarEstado({ marcacoes: { '100-filtro-dos-sonhos': 1 } });
+  await AsyncStorage.setItem(CHAVE, JSON.stringify(estado));
+  await abrir();
+  expect(screen.getByText(/^1 de 117 missões cumpridas/)).toBeTruthy();
+});
+
+it('abre normalmente com dados corrompidos', async () => {
+  await AsyncStorage.setItem(CHAVE, '{"marcacoes":');
+  await abrir();
+  expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
+});
+
+it('se a leitura falhar, avisa e não grava por cima do que existe', async () => {
+  jest.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('sem acesso'));
+  await abrir();
+  expect(screen.getByText('Não consegui salvar neste aparelho.')).toBeTruthy();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await avancar(500);
+  expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+});
+
+it('avisa quando não consegue salvar', async () => {
+  jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('sem espaço'));
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await avancar(500);
+  await waitFor(() => expect(screen.getByText('Não consegui salvar neste aparelho.')).toBeTruthy());
+});
+
+it('zera as diárias às 4h com o app aberto', async () => {
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  jest.setSystemTime(horario('2026-12-31T04:00'));
+  await avancar(30_000);
+  expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
+  expect(screen.getByText('Novo dia: diárias zeradas às 4h.')).toBeTruthy();
+});
+
+it('segurar uma linha marca tudo desde a última tocada', async () => {
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await fireEvent(screen.getByRole('checkbox', { name: 'Pobre Palhaço, nível 100' }), 'longPress');
+  expect(screen.getByText(/^4 de 117 missões cumpridas/)).toBeTruthy();
+});
+
+it('informar o nível filtra a lista e mostra o que está liberado', async () => {
+  await abrir();
+  const nivel = screen.getByLabelText('Nível de base');
+  await fireEvent.changeText(nivel, '16x5');
+  await avancar(600);
+  expect(screen.getByText(/105 na lista$/)).toBeTruthy();
+  await tocar('button', 'Subir um nível');
+  await fireEvent(nivel, 'blur');
+  expect(screen.getByLabelText('Nível de base').props.value).toBe('166');
+});
+
+it('tira uma missão da lista e adiciona de volta', async () => {
+  await abrir();
+  await tocar('button', 'Não quero fazer: Filtro dos Sonhos');
+  expect(screen.getByText(/116 na lista$/)).toBeTruthy();
+  await tocar('button', /Não quero fazer \(1\)/);
+  await tocar('button', 'Adicionar de volta: Filtro dos Sonhos');
+  expect(screen.getByText(/117 na lista$/)).toBeTruthy();
+});
+
+it('registra uma instância e mostra quando ela volta', async () => {
+  await abrir();
+  await tocar('tab', 'Instâncias');
+  await fireEvent.changeText(screen.getByLabelText('Ganho por vez em Vila dos Porings'), '25');
+  await tocar('button', 'Registrar Vila dos Porings');
+  expect(screen.getByText('Volta em 13h')).toBeTruthy();
+  expect(screen.getByText(/1 vez · total 25/)).toBeTruthy();
+  expect(screen.getByText('Vila dos Porings registrada, +5 moedas da Liga.')).toBeTruthy();
+  await tocar('button', 'Apagar registro: Vila dos Porings');
+  expect(screen.queryByText('Volta em 13h')).toBeNull();
+});
+
+it('buscar mostra só o que combina e avisa quando não acha', async () => {
+  await abrir();
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'venatu');
+  expect(await screen.findByText(/2 na lista$/)).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'nada disso');
+  expect(await screen.findByText('Nada encontrado com esses filtros.')).toBeTruthy();
+});
+
+it('2× dobra a EXP, e o manual e a biscoiteira se somam', async () => {
+  await abrir();
+  await tocar('button', 'EXP em dobro pelo Modo História: Filtro dos Sonhos');
+  await tocar('button', /^Manual de EXP de base/);
+  await fireEvent.press(screen.getByRole('menuitem', { name: '+100%' }));
+  await tocar('button', 'Kafra dos Biscoitos: +5% de EXP de classe');
+  expect(screen.getByText('EXP base (+100%)')).toBeTruthy();
+  expect(screen.getByText('EXP classe (+5%)')).toBeTruthy();
+  expect(screen.getAllByText('640.000').length).toBeGreaterThan(0);
+  expect(screen.getByText(/classe 336\.000/)).toBeTruthy();
+});
+
+it('aceita um bônus de servidor fora das opções prontas', async () => {
+  await abrir();
+  await tocar('button', /^Bônus do servidor Freya/);
+  await fireEvent.press(screen.getByRole('menuitem', { name: 'Outro' }));
+  await fireEvent.changeText(screen.getByLabelText('Bônus do servidor em porcentagem'), '25');
+  await avancar(600);
+  expect(screen.getByText('EXP base (+25%)')).toBeTruthy();
+});
+
+it('marcar o grupo recolhe, e limpar pode ser desfeito', async () => {
+  await abrir();
+  await tocar('checkbox', 'Marcar Nível 100');
+  expect(screen.getByText(/^20 de 117 missões cumpridas/)).toBeTruthy();
+  expect(screen.queryByRole('checkbox', { name: 'Filtro dos Sonhos, nível 100' })).toBeNull();
+  await tocar('button', 'Limpar tudo');
+  expect(screen.getByText(/^0 de 117 missões cumpridas/)).toBeTruthy();
+  await tocar('button', 'Desfazer');
+  expect(screen.getByText(/^20 de 117 missões cumpridas/)).toBeTruthy();
+});
+
+it('os filtros de uma aba não passam para a outra', async () => {
+  await abrir();
+  await tocar('button', 'Nv. 130 a 190');
+  await tocar('button', 'Só pendentes');
+  expect(await screen.findByText(/33 na lista$/)).toBeTruthy();
+  await tocar('tab', 'Além do Limite');
+  await tocar('tab', 'Grupo do Éden');
+  expect(await screen.findByText(/117 na lista$/)).toBeTruthy();
+});
+
+it('no evento, mostra as recompensas e as do Sino Premium só quando pedidas', async () => {
+  await abrir();
+  await tocar('tab', 'Evento de Evolução');
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'ametista');
+  expect(screen.queryByText(/Fragmento de Ametista/)).toBeNull();
+  await tocar('button', 'Mostrar as recompensas do Sino de Apoio Premium');
+  expect(await screen.findByText(/660 Fragmento de Ametista/)).toBeTruthy();
+});
+
+it('marca acessos no painel do topo', async () => {
+  await abrir();
+  await tocar('button', /^Missões de acesso feitas: 0/);
+  await tocar('button', 'Terra Gloria');
+  expect(screen.getByRole('button', { name: /^Missões de acesso feitas: 1/ })).toBeTruthy();
+});
+
+it('liga a caçada e soma trocas de itens da instância', async () => {
+  await abrir();
+  await tocar('tab', 'Instâncias');
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'peça intacta');
+  await tocar('button', /^Liga B · 1 T_W_O/);
+  await tocar('button', 'Ao registrar uma instância, marcar também a missão da Liga');
+  await fireEvent.press(await screen.findByText(/Trocar itens por moedas \(2\)/));
+  await tocar('button', 'Peça Intacta · 1 moeda');
+  expect(screen.getByText(/Hoje: 1 de 50 missões, 8 moedas/)).toBeTruthy();
+});
