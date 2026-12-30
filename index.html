@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadro do Éden</title>
-<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e do Evento de Evolução, em outra aba. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
+<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e, em outras abas, das missões Além do Limite (nível 175+) e do Evento de Evolução. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1a12,#f3e9e2);--dim:light-dark(#6d574b,#bba598);--line:light-dark(#e4d9d2,#3d2c24);--wood:light-dark(#5d3520,#3a2115);--stamp:light-dark(#c02a1c,#ff7a68);--tint:light-dark(#fbeeec,#33201b);--gold:#ffd25e}
@@ -16,7 +16,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--wood);color:#fff;padding:12px 0 2px;flex:none}
-header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px}nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav small{font-weight:400;font-size:13px}@media(max-width:600px){nav{width:100%}nav button{flex:1 1 auto;white-space:nowrap;padding:0 8px}nav small{display:none}}nav :focus-visible{outline-color:var(--gold)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px}nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav i{font-style:normal}nav small{font-weight:400;font-size:13px}@media(max-width:860px){nav{width:100%;overflow-x:auto}}@media(max-width:600px){nav{width:100%}nav button{flex:1 0 auto;white-space:nowrap;padding:0 8px}nav small,nav i{display:none}}nav :focus-visible{outline-color:var(--gold)}
 header h1{font-size:clamp(24px,4vw,34px)}
 .sum{flex:none;background:var(--wood);color:#fff;padding:8px 0 10px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:4px 20px}
@@ -26,8 +26,8 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
 </style>
-<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden">Grupo do Éden</button><button data-tab="ev">Evento de Evolução <small>até 04/01</small></button></nav></div></header>
-<div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
+<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden" aria-label="Grupo do Éden"><i>Grupo do </i>Éden</button><button data-tab="al">Além do Limite</button><button data-tab="ev" aria-label="Evento de Evolução, até 04/01"><i>Evento de </i>Evolução <small>até 04/01</small></button></nav></div></header>
+<div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div id="tm"><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
 .ctl button,.ctl select{min-height:40px;font-size:14px;padding:0 11px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:600}
@@ -41,7 +41,7 @@ header h1{font-size:clamp(24px,4vw,34px)}
 </style>
 <main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro ou item" aria-label="Buscar">
 <button class="oe" data-f="" aria-pressed="true">Todas</button><button class="oe" data-f="100" aria-pressed="false">Nv. 100 a 110</button><button class="oe" data-f="120" aria-pressed="false">Nv. 120 a 140</button>
-<select class="oe" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
+<select class="oe oa" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
 <button id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
 <div class="ctl in bon" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
 <label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
@@ -87,10 +87,13 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inheri
 <style>
 #tev .nv{width:44px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px}#tev .mi span{display:block}#tev .mi small{white-space:normal}#tev .rw span{display:block}#tev td.xp,#tev th.xp{width:132px}#tev thead th{height:44px}#tev .pr{color:var(--stamp)}
 @media(max-width:600px){#tev thead th{height:auto;padding-block:11px}#tev tr{grid-template-columns:44px 40px minmax(0,1fr) auto}#tev thead .rw{display:none}#tev tbody .nv{grid-area:1/2}#tev .mi{grid-area:1/3}#tev td.xp,#tev th.xp{grid-area:1/4;width:auto}#tev tbody .rw{grid-area:2/3/3/5;color:var(--dim)}#tev thead .ck{grid-area:1/1}#tev thead .nv{grid-area:1/2;color:inherit;font-size:13px}#tev tbody .ck{grid-row:1/3}#tev .g .ck{grid-row:1}}
+#tal td.xp,#tal th.xp{width:124px}#tal .mo small{font-size:13px;color:var(--dim)}
+@media(max-width:600px){#tal tr{grid-template-columns:44px minmax(0,1fr) 128px}#tal td.xp,#tal th.xp{width:auto}#tal .np{grid-area:3/2/4/4}#tal .gt{grid-column:2/-1}}
 </style>
+<table class="oa" id="tal"><thead><tr><th class="ck"><input type="checkbox" id="visal" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Objetivo</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th></tr></thead><tbody id="listal"></tbody></table>
 <table class="ov" id="tev"><thead><tr><th class="ck"><input type="checkbox" id="visev" aria-label="Marcar todas as missões da lista"></th><th class="nv">Nv.</th><th class="mi">Missão</th><th class="rw">Recompensa</th><th class="xp">EXP</th></tr></thead><tbody id="listev"></tbody></table>
 <p id="none" hidden>Nenhuma missão com esse filtro.</p>
-<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
+<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="oa">A partir do nível 175. As missões reiniciam todo dia às 4h; “Uma Peça Longa” é semanal. Use “Limpar tudo” para começar outra contagem.</p><p class="oa">Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="oa">Dados do <a href="https://browiki.org/wiki/Al%C3%A9m_do_Limite">bROWiki, Além do Limite</a>, em 30/12/2026.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
 </main>
 <script>
 {
@@ -217,59 +220,109 @@ const EV=[
 {"id": "ev-marcos-230-atingir-o-nivel-230", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 230, "m": ["Atingir o nível 230"], "det": "", "b": 0, "c": 0, "q": 0, "it": ["1 Recompensa de Apoio"], "pr": ["1 Recompensa de Apoio Premium"]},
 {"id": "ev-marcos-250-atingir-o-nivel-250", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 250, "m": ["Atingir o nível 250"], "det": "", "b": 0, "c": 0, "q": 10, "it": ["1 Recompensa de Apoio Premium"], "pr": ["1 Melhoria de Carga"]}
 ];
+const AL=[
+{"id": "al-175-evolucoes-draconianas", "local": "Noggroad", "nv": 175, "npc": "Lily Blanc", "pos": "yuno_fild03 38, 146", "m": "Evoluções Draconianas", "mon": "15 Deleter\n15 Deleter Voador", "det": "", "b": 4852278, "c": 3396600, "q": 0},
+{"id": "al-175-diferencas-evolutivas", "local": "Noggroad", "nv": 175, "npc": "Lily Blanc", "pos": "yuno_fild03 38, 146", "m": "Diferenças Evolutivas", "mon": "10 Pesadelo Sinistro", "det": "", "b": 1661868, "c": 1163304, "q": 0},
+{"id": "al-175-conferir-a-densidade", "local": "Noggroad", "nv": 175, "npc": "Lily Blanc", "pos": "yuno_fild03 38, 146", "m": "Conferir a Densidade", "mon": "10 Golem de Magma", "det": "", "b": 1590396, "c": 1113275, "q": 0},
+{"id": "al-175-conteudo-inflamavel", "local": "Noggroad", "nv": 175, "npc": "Lily Blanc", "pos": "yuno_fild03 38, 146", "m": "Conteúdo Inflamável", "mon": "10 Brasa\n10 Explosão", "det": "", "b": 3251388, "c": 2275966, "q": 0},
+{"id": "al-175-armaduras-vivas", "local": "Porão de Glastheim", "nv": 175, "npc": "Nilem", "pos": "glast_01 191, 273", "m": "Armaduras Vivas", "mon": "20 Raydric Poluto\n20 Raydric Atirador", "det": "", "b": 8142552, "c": 5674080, "q": 0},
+{"id": "al-175-poroes-do-castelo", "local": "Porão de Glastheim", "nv": 175, "npc": "Nilem", "pos": "glast_01 191, 273", "m": "Porões do Castelo", "mon": "5 Gárgula Congelada\n5 Foragido", "det": "", "b": 2036754, "c": 1425725, "q": 0},
+{"id": "al-175-igual-a-um-espelho", "local": "Porão de Glastheim", "nv": 175, "npc": "Nilem", "pos": "glast_01 191, 273", "m": "Igual a um Espelho", "mon": "10 Xamã do Gelo\n10 Xamã do Fogo", "det": "", "b": 4138800, "c": 2897160, "q": 0},
+{"id": "al-180-seculo-desconhecido", "local": "Antigo Templo de Odin", "nv": 180, "npc": "Historiador", "pos": "odin_tem01 108, 152", "m": "Século Desconhecido", "mon": "40 Angelgolt Rosa\n30 Angelgolt Azul", "det": "", "b": 50190276, "c": 35133280, "q": 0},
+{"id": "al-180-o-que-e-um-anjo", "local": "Antigo Templo de Odin", "nv": 180, "npc": "Historiador", "pos": "odin_tem01 108, 152", "m": "O que é um Anjo?", "mon": "30 Frus Angelical\n30 Skogul Angelical", "det": "", "b": 44210156, "c": 30947160, "q": 0},
+{"id": "al-180-nuvens-prejudiciais", "local": "Mina de Einbech 3º piso", "nv": 180, "npc": "Pesquisadora Sally", "pos": "einbech 143, 244", "m": "Nuvens Prejudiciais", "mon": "20 Nuvem Nociva\n20 Nuvem Perigosa", "det": "", "b": 27512240, "c": 19258560, "q": 0},
+{"id": "al-180-neo-minerais-1", "local": "Mina de Einbech 3º piso", "nv": 180, "npc": "Pesquisadora Sally", "pos": "einbech 143, 244", "m": "Neo Minerais 1", "mon": "20 Mineral de Jade\n20 Mineral de Jaspe", "det": "", "b": 27836640, "c": 19485600, "q": 0},
+{"id": "al-180-neo-minerais-2", "local": "Mina de Einbech 3º piso", "nv": 180, "npc": "Pesquisadora Sally", "pos": "einbech 143, 244", "m": "Neo Minerais 2", "mon": "20 Mineral de Selenita\n20 Mineral de Ametista", "det": "", "b": 27838400, "c": 19486880, "q": 0},
+{"id": "al-180-garimpo", "local": "Mina de Einbech 3º piso", "nv": 180, "npc": "Pesquisadora Sally", "pos": "einbech 143, 244", "m": "Garimpo", "mon": "10 Garimpeiros", "det": "", "b": 6938800, "c": 4857160, "q": 0},
+{"id": "al-180-insetos-perolados", "local": "Mina de Einbech 3º piso", "nv": 180, "npc": "Pesquisadora Sally", "pos": "einbech 143, 244", "m": "Insetos Perolados", "mon": "10 Geodoliant\n10 Porcellio Albino", "det": "", "b": 13854240, "c": 9697960, "q": 0},
+{"id": "al-180-9-andar", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "9º Andar", "mon": "20 Duque Corvo\n20 Barão Corvo", "det": "", "b": 31151220, "c": 21805854, "q": 0},
+{"id": "al-180-9-andar-opcional", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "9º Andar (opcional)", "mon": "10 Frag. de Desgraça (item)", "det": "", "b": 15575610, "c": 10902927, "q": 0},
+{"id": "al-180-10-andar", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "10º Andar", "mon": "15 Mímico do Vazio\n15 Livro Morto\n15 Ancião Primitivo", "det": "", "b": 34770420, "c": 24339294, "q": 0},
+{"id": "al-180-10-andar-opcional", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "10º Andar (opcional)", "mon": "10 Frag. de Desespero (item)", "det": "", "b": 17385210, "c": 12169647, "q": 0},
+{"id": "al-180-11-andar", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "11º Andar", "mon": "15 Empatia\n15 Alegria\n15 Oração\n15 Sorriso", "det": "", "b": 45811168, "c": 32067820, "q": 0},
+{"id": "al-180-11-andar-opcional", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "11º Andar (opcional)", "mon": "10 Frag. de Ódio (item)", "det": "", "b": 22905584, "c": 16033910, "q": 0},
+{"id": "al-180-12-andar", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "12º Andar", "mon": "10 Ira de Thanatos\n10 Horror de Thanatos\n10 Rancor de Thanatos\n10 Lamento de Thanatos", "det": "", "b": 30736590, "c": 21515612, "q": 0},
+{"id": "al-180-12-andar-opcional", "local": "Torre de Thanatos", "nv": 180, "npc": "Solis", "pos": "tha_t01 161, 78", "m": "12º Andar (opcional)", "mon": "10 Frag. de Agonia (item)", "det": "", "b": 15368295, "c": 10757807, "q": 0},
+{"id": "al-190-cores-estranhas", "local": "Lago do Abismo 4º piso", "nv": 190, "npc": "Dragonologista", "pos": "hugel 102, 148", "m": "Cores Estranhas", "mon": "20 Ferus Roxo", "det": "", "b": 15823920, "c": 11076720, "q": 0},
+{"id": "al-190-tesouro-de-mentira", "local": "Lago do Abismo 4º piso", "nv": 190, "npc": "Dragonologista", "pos": "hugel 102, 148", "m": "Tesouro de Mentira", "mon": "10 Mímico Precioso", "det": "", "b": 7979360, "c": 5585560, "q": 0},
+{"id": "al-190-acidus-elementais", "local": "Lago do Abismo 4º piso", "nv": 190, "npc": "Dragonologista", "pos": "hugel 102, 148", "m": "Acidus Elementais", "mon": "20 Acidus Negro\n20 Acidus Prateado", "det": "", "b": 32090640, "c": 22463360, "q": 0},
+{"id": "al-190-ossada-draconiana", "local": "Lago do Abismo 4º piso", "nv": 190, "npc": "Dragonologista", "pos": "hugel 102, 148", "m": "Ossada Draconiana", "mon": "30 Ferus Esqueleto\n30 Acidus Esqueleto", "det": "", "b": 48548160, "c": 33983640, "q": 0},
+{"id": "al-200-solidao-abissal", "local": "Rudus 4º piso", "nv": 200, "npc": "Yulma", "pos": "pub_cat 94, 43", "m": "Solidão Abissal", "mon": "10 Dolorian\n10 Plagarion\n10 Deadre", "det": "", "b": 21319240, "c": 14866100, "q": 0},
+{"id": "al-200-transformacao-e-evolucao", "local": "Rudus 4º piso", "nv": 200, "npc": "Yulma", "pos": "pub_cat 94, 43", "m": "Transformação e Evolução", "mon": "15 Venedi\n15 Caput Gigante", "det": "", "b": 20533050, "c": 14330400, "q": 0},
+{"id": "al-200-backup-de-dados", "local": "Rudus 4º piso", "nv": 200, "npc": "Yulma", "pos": "pub_cat 94, 43", "m": "Backup de Dados", "mon": "Achar o Pesquisador", "det": "sp_rudus4 192, 204", "b": 15000000, "c": 11000000, "q": 0},
+{"id": "al-200-so-parece-fofo", "local": "Salão dos Mortos", "nv": 200, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Só Parece Fofo", "mon": "15 Quve Fantasma\n15 Lude Alhita", "det": "", "b": 20300910, "c": 14175060, "q": 0},
+{"id": "al-200-nao-e-um-instrumento", "local": "Salão dos Mortos", "nv": 200, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Não é um Instrumento", "mon": "10 Gan Ceann\n10 Assassino Brutal", "det": "", "b": 14106860, "c": 9820580, "q": 0},
+{"id": "al-200-tocar-o-piano", "local": "Salão dos Mortos", "nv": 200, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Tocar o Piano", "mon": "Clicar no Piano", "det": "nif_dun01 140, 202", "b": 10000000, "c": 7500000, "q": 0},
+{"id": "al-215-terra-e-fogo", "local": "Amicitia 1º piso", "nv": 215, "npc": "Ansuria", "pos": "pub_cat 86, 33", "m": "Terra e Fogo", "mon": "15 Quimera Amitera\n15 Quimera Fillia", "det": "", "b": 28080660, "c": 19593870, "q": 0},
+{"id": "al-215-agua-e-vento", "local": "Amicitia 1º piso", "nv": 215, "npc": "Ansuria", "pos": "pub_cat 86, 33", "m": "Água e Vento", "mon": "15 Quimera Litus\n15 Quimera Vanilaqus", "det": "", "b": 28381320, "c": 19792050, "q": 0},
+{"id": "al-215-rastros-de-werner", "local": "Amicitia 1º piso", "nv": 215, "npc": "Ansuria", "pos": "pub_cat 86, 33", "m": "Rastros de Werner", "mon": "Investigar algo (local aleatório)", "det": "amicitia1 57, 242; 152, 159; 36, 106 ou 244, 49", "b": 17000000, "c": 12000000, "q": 0},
+{"id": "al-230-imitacao-e-realidade", "local": "Amicitia 2º piso", "nv": 230, "npc": "Gerbena", "pos": "pub_cat 89, 32", "m": "Imitação e Realidade", "mon": "15 Quimera Napeo\n15 Quimera Galensis", "det": "", "b": 37253670, "c": 26038290, "q": 0},
+{"id": "al-230-mudanca-natural", "local": "Amicitia 2º piso", "nv": 230, "npc": "Gerbena", "pos": "pub_cat 89, 32", "m": "Mudança Natural", "mon": "15 Quimera Lava\n15 Quimera Fulgor", "det": "", "b": 37325970, "c": 25984980, "q": 0},
+{"id": "al-240-criancas-cabeludas", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Crianças Cabeludas", "mon": "15 Disfarçado\n15 Loli Ruri Azul", "det": "", "b": 44984730, "c": 31370940, "q": 0},
+{"id": "al-240-criancas-penduradas", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Crianças Penduradas", "mon": "10 Grote\n10 Pierrotzoist", "det": "", "b": 29944100, "c": 20894060, "q": 0},
+{"id": "al-240-acorde-os", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Acorde-os", "mon": "Falar com os Quadros", "det": "nif_dun02 249, 221 e 37, 221", "b": 13000000, "c": 9600000, "q": 0},
+{"id": "al-240-uma-peca-curta", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Uma Peça Curta", "mon": "300 monstros no Teatro", "det": "", "b": 449504400, "c": 313560150, "q": 0},
+{"id": "al-240-uma-peca-longa-semanal", "local": "Teatro em Ruínas", "nv": 240, "npc": "Morta Exausta", "pos": "niflheim 164, 102", "m": "Uma Peça Longa (semanal)", "mon": "1.500 monstros no Teatro", "det": "", "b": 2247522000, "c": 1567800750, "q": 0}
+];
 const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('pt-BR'),KEY='eden-missoes-v1';
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const d of D){d.id=d.faixa+'-'+slug(d.m).replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');d.t=slug([d.m,d.local,d.npc,d.pos,...d.obj].join(' '))}
 for(const d of D)d.aba='eden';
 for(const d of D)d.mon=d.obj.map(o=>o.replace(/^(Caçar|Coletar) (\d+) (.*)$/,(_,v,n,x)=>n+' '+x+(v==='Coletar'?' (item)':''))).join('\n');
 for(const d of EV){d.aba='ev';d.g=d.gid;d.t=slug([...d.m,d.det,...d.it,...d.pr,d.gn].join(' '))}
-const ALL=[...D,...EV],TK='eden-aba-v1';let tab='eden';try{if(localStorage.getItem(TK)==='ev')tab='ev'}catch{}
-const mine=()=>tab==='ev'?EV:D,VIS=()=>$(tab==='ev'?'visev':'vis');
+for(const d of AL){d.aba='al';d.g='al'+d.nv;d.t=slug([d.m,d.mon,d.det,d.local,d.npc,d.pos].join(' '))}
+// Cada aba: missões, corpo da tabela, caixa do cabeçalho e classe do que só aparece nela
+const TB={eden:{d:D,list:'list',vis:'vis',css:'oe'},al:{d:AL,list:'listal',vis:'visal',css:'oa'},ev:{d:EV,list:'listev',vis:'visev',css:'ov'}};
+const ALL=[...D,...AL,...EV],TK='eden-aba-v1';let tab='eden';try{const x=localStorage.getItem(TK);if(TB[x])tab=x}catch{}
+const mine=()=>TB[tab].d,VIS=()=>$(TB[tab].vis);
 // S: id -> 1 (cumprida) ou 2 (cumprida com EXP em dobro)
-let B,BS,bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],ev:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
+let B,BS,bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],al:[],ev:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
 const clean=o=>Object.fromEntries(ALL.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
-const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK={eden:'eden-bonus-v1',ev:'eden-bonus-ev-v1'};
+const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK={eden:'eden-bonus-v1',al:'eden-bonus-al-v1',ev:'eden-bonus-ev-v1'};
 const cleanB=o=>({mb:num(o?.mb,200),mc:num(o?.mc,200),srv:num(o?.srv,1000),bis:o?.bis?1:0,prem:o?.prem?1:0});
 const pb=()=>100+B.srv+B.mb,pc=()=>100+B.srv+B.mc+(B.bis?5:0),calc=(v,p)=>Math.floor(v*p/100);
 let other=false;
 function showB(){const s=$('srv'),std=[...s.options].some(o=>o.value===String(B.srv));if(!std)other=true;
   $('mb').value=B.mb;$('mc').value=B.mc;s.value=other?'x':B.srv;$('srvl').hidden=!other;if(document.activeElement!==$('srvn'))$('srvn').value=B.srv;
   $('bis').setAttribute('aria-pressed',!!B.bis);$('prem').setAttribute('aria-pressed',!!B.prem);for(const [i,v] of [['mb',B.mb],['mc',B.mc],['srv',B.srv]])$(i).classList.toggle('act',v>0)}
-BS={eden:cleanB(),ev:cleanB()};for(const k in BK)try{BS[k]=cleanB(JSON.parse(localStorage.getItem(BK[k])))}catch{}
+BS={eden:cleanB(),al:cleanB(),ev:cleanB()};for(const k in BK)try{BS[k]=cleanB(JSON.parse(localStorage.getItem(BK[k])))}catch{}
 B=BS[tab];const keepB=()=>{for(const k in BK)try{localStorage.setItem(BK[k],JSON.stringify(BS[k]))}catch{}};
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 
-$('loc').insertAdjacentHTML('beforeend',[...new Set(D.map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''));
+const locs=()=>{$('loc').innerHTML='<option value="">Todos os locais</option>'+(tab==='ev'?'':[...new Set(mine().map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''))};locs();
 const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc}${d.pos?` <small>${d.pos}</small>`:''}</td><td class="xp"></td><td class="db"><button class="dbl" id="d-${d.id}" aria-label="EXP em dobro pelo Modo História: ${d.m}">2×</button></td></tr>`;
 // Grupos: um por nível (n100, n110...)
 const FK='eden-recolhidos-v1',G=[];let F=new Set;try{F=new Set(JSON.parse(localStorage.getItem(FK)))}catch{}
 for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
   const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'eden',name:'Nível '+d.nv,d:[]});g.d.push(d)}
+for(const d of AL){let g=G.find(g=>g.id===d.g);if(!g)G.push(g={id:d.g,aba:'al',name:'Nível '+d.nv,d:[]});g.d.push(d)}
 for(const d of EV){let g=G.find(g=>g.id===d.gid);if(!g)G.push(g={id:d.gid,aba:'ev',name:d.gn,d:[]});g.d.push(d)}
 const mineG=()=>G.filter(g=>g.aba===tab);
+const rowal=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="${d.m}"></td><td class="mi">${d.m}</td><td class="mo">${d.mon.split('\n').map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="lo">${d.local}</td><td class="np" data-l="${d.local}">${d.npc} <small>${d.pos}</small></td><td class="xp"></td></tr>`;
 const rowev=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="Nível ${d.nv}: ${d.m.join(', ')}"></td><td class="nv">${d.nv}</td><td class="mi">${d.m.map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="rw"></td><td class="xp"></td></tr>`;
 const html=(aba,cols,fn)=>G.filter(g=>g.aba===aba).map(g=>`<tr class="g lv" data-g="${g.id}"><td class="ck"><input type="checkbox" id="g-${g.id}" aria-label="Marcar ${g.name}"></td><td class="gt" colspan="${cols}"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(fn).join('')).join('');
-$('list').innerHTML=html('eden',6,row);$('listev').innerHTML=html('ev',4,rowev);
+$('list').innerHTML=html('eden',6,row);$('listal').innerHTML=html('al',5,rowal);$('listev').innerHTML=html('ev',4,rowev);
 const heads=Object.fromEntries([...document.querySelectorAll('tr.g')].map(e=>[e.dataset.g,e])),match={};
 const folds=()=>{try{localStorage.setItem(FK,JSON.stringify([...F]))}catch{}draw()};
 const rows=Object.fromEntries([...document.querySelectorAll('tr[data-m]')].map(e=>[e.dataset.m,e]));
-const seen=()=>[...$(tab==='ev'?'listev':'list').rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
+const seen=()=>[...$(TB[tab].list).rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
 const box=(i,on,all)=>{i.checked=all>0&&on===all;i.indeterminate=on>0&&on<all;i.disabled=!all};
 
 function draw(){
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
-  document.querySelectorAll('.oe').forEach(e=>e.hidden=tab!=='eden');document.querySelectorAll('.ov').forEach(e=>e.hidden=tab!=='ev');
+  document.querySelectorAll('.oe,.oa,.ov').forEach(e=>e.hidden=!e.classList.contains(TB[tab].css));$('tm').hidden=tab==='al';
   document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
   for(const d of ALL){const s=S[d.id]||0,e=rows[d.id],k=s||1,ev=tab==='ev';if(d.aba!==tab){match[d.id]=false;continue}
     const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
     if(s){b+=eb;c+=ec;q+=d.q;n++}
     e.classList.toggle('on',!!s);e.querySelector('input').checked=!!s;
-    if(ev){
+    if(tab==='al')e.querySelector('.xp').innerHTML=nf(eb)+`<small>classe ${nf(ec)}</small>`;
+    else if(ev){
       e.querySelector('.rw').innerHTML=[...(d.q?[d.q+(d.q>1?' Certificados':' Certificado')+' de Missão']:[]),...d.it].map(x=>`<span>${x}</span>`).join('')+(B.prem?d.pr.map(x=>`<span class="pr">${x} (Premium)</span>`).join(''):'')||'Só EXP';
       e.querySelector('.xp').innerHTML=d.b?nf(eb)+(d.c?`<small>classe ${nf(ec)}</small>`:'<small>só base</small>'):'<small>sem EXP</small>'}
     else e.querySelector('.dbl').setAttribute('aria-pressed',s===2),
     e.querySelector('.xp').innerHTML=nf(eb)+'<small>'+(eb===ec?'':'<span>classe '+nf(ec)+'</span> ')+'<span>'+d.q+(d.q>1?' moedas':' moeda')+'</span></small>';
-    if(!drag){match[d.id]=!((!ev&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
+    if(!drag){match[d.id]=!((tab==='eden'&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
     if(match[d.id]){shown++;if(s)on++}}
   box(VIS(),on,shown);const N=mine().length;
   for(const g of G){const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
@@ -288,7 +341,7 @@ function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;const u=undos[
 async function save(){
   if(!ref||!ready||busy||!(bd||Object.keys(dirty).length))return;
   busy=true;const sent=dirty,sb=bd;dirty={};bd=false;
-  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev}});$('msg').textContent='Marcações salvas na sua conta.'}
+  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev},bonusAl:{...BS.al}});$('msg').textContent='Marcações salvas na sua conta.'}
   catch{dirty={...sent,...dirty};bd=bd||sb;$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
   busy=false;if(bd||Object.keys(dirty).length)save();
 }
@@ -320,19 +373,19 @@ $('sc').addEventListener('click',e=>{const r=e.target.closest('tbody tr');if(!r)
     e.preventDefault();if(e.shiftKey)pick(k,true);setTimeout(draw);return}
   if(!e.shiftKey&&Math.hypot(e.clientX-px,e.clientY-py)>6)return;pick(k,e.shiftKey)});
 $('fold').onclick=()=>{const g=mineG(),all=g.some(x=>!F.has(x.id));g.forEach(x=>all?F.add(x.id):F.delete(x.id));folds()};
-$('vis').onclick=$('visev').onclick=()=>{const ids=mine().map(d=>d.id).filter(x=>match[x]),full=ids.every(k=>S[k]);apply(setTo(ids,!full));setTimeout(draw)};
+$('vis').onclick=$('visal').onclick=$('visev').onclick=()=>{const ids=mine().map(d=>d.id).filter(x=>match[x]),full=ids.every(k=>S[k]);apply(setTo(ids,!full));setTimeout(draw)};
 $('loc').onchange=()=>draw();
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;dir=sort===s?-dir:s==='b'?-1:1;sort=s;
   document.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');
   const v=d=>s==='mon'?d.mon.replace(/^\d+ /,''):d[s];
   const cmp=(x,y)=>dir*(s==='b'?x.b-y.b:v(x).localeCompare(v(y),'pt-BR'));
-  for(const g of G)if(g.aba==='eden')heads[g.id].after(...[...g.d].sort(cmp).map(d=>rows[d.id]))});
+  for(const g of G)if(g.aba===tab)heads[g.id].after(...[...g.d].sort(cmp).map(d=>rows[d.id]))});
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('pend').onclick=()=>{pend=!pend;$('pend').setAttribute('aria-pressed',pend);draw()};
 $('q').oninput=draw;
 function setB(o){B=BS[tab]=cleanB({...B,...o});bd=true;keepB();draw();clearTimeout(timer);timer=setTimeout(save,500)}
 $('prem').onclick=()=>setB({prem:!B.prem});
-document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{if(tab===e.dataset.tab)return;tab=e.dataset.tab;try{localStorage.setItem(TK,tab)}catch{}B=BS[tab];other=false;anchor=null;$('q').value='';draw();$('sc').scrollTop=0});
+document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{if(tab===e.dataset.tab)return;tab=e.dataset.tab;try{localStorage.setItem(TK,tab)}catch{}B=BS[tab];other=false;locs();anchor=null;$('q').value='';draw();$('sc').scrollTop=0});
 $('mb').onchange=e=>setB({mb:e.target.value});$('mc').onchange=e=>setB({mc:e.target.value});$('bis').onclick=()=>setB({bis:!B.bis});
 $('srv').onchange=e=>{other=e.target.value==='x';if(other){draw();$('srvn').select()}else setB({srv:e.target.value})};
 $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
@@ -347,7 +400,7 @@ draw();
     ref=db.doc('data/users/'+id+'/progresso');
     ref.onSnapshot(s=>{
       if(s.metadata?.fromCache||busy||drag)return;
-      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
+      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);if(x.bonusAl)BS.al=cleanB(x.bonusAl);B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
       if(!ready){ready=true;$('msg').textContent='Marcações salvas na sua conta.';save()}
     },()=>{$('msg').textContent='Marcações salvas só neste navegador.'});
   }catch{$('msg').textContent='Marcações salvas só neste navegador.'}
