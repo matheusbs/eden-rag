@@ -1,13 +1,14 @@
 # Quadro do Éden
 
-Checklist das missões do Grupo do Éden (Ragnarök Online, bRO), níveis 100 a 110 e 120 a 140. Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
+Checklist de missões de Ragnarök Online LATAM: Grupo do Éden (níveis 100 a 110 e 120 a 140) e Evento de Evolução (até 04/01/2027). Marque as missões cumpridas e veja o total de EXP base, EXP de classe e Moedas do Éden.
 
 **Página:** https://matheusbs.github.io/eden-rag/
 
 ## Recursos
 
-- Missões agrupadas por nível, com grupos que recolhem e expandem
-- Marcação em lote: arrastar pelas caixas, Shift + clique ou a caixa do nível
+- Duas abas, com contagem e bônus separados: Grupo do Éden e Evento de Evolução
+- Missões agrupadas, com grupos que recolhem e expandem
+- Marcação em lote: arrastar pelas caixas, Shift + clique ou a caixa do grupo
 - Busca, filtros por nível e local, e "Só pendentes"
 - Botão 2× para a EXP em dobro da primeira vez pelo Modo História
 - Bônus de EXP: manual de base e de classe (+50%, +100%, +200%), servidor e Kafra dos Biscoitos (+5% de classe), somados entre si
@@ -18,4 +19,7 @@ Tudo está em `index.html`, sem dependências nem build: basta abrir o arquivo n
 
 ## Fonte dos dados
 
-[bROWiki, Grupo do Éden](https://browiki.org/wiki/Grupo_do_%C3%89den), consultado em 30/12/2026.
+bROWiki, consultado em 30/12/2026:
+
+- [Grupo do Éden](https://browiki.org/wiki/Grupo_do_%C3%89den)
+- [Evento de Evolução](https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o)

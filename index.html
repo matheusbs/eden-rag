@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadro do Éden</title>
-<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
+<meta name="claude:search" content="Checklist das missões do Grupo do Éden de Ragnarök Online (bRO), níveis 100 a 110 e 120 a 140, e do Evento de Evolução, em outra aba. A pessoa marca as missões cumpridas e vê o total de EXP base, EXP de classe e Moedas do Éden, com bônus de manual, servidor e biscoiteira. Tabela compacta agrupada por nível, com grupos que recolhem e expandem e colunas de monstros, local e NPC, que permite marcar várias missões de uma vez, sob uma faixa marrom com os totais; também chamado de tracker ou contador de XP de missões.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Nunito+Sans:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1a12,#f3e9e2);--dim:light-dark(#6d574b,#bba598);--line:light-dark(#e4d9d2,#3d2c24);--wood:light-dark(#5d3520,#3a2115);--stamp:light-dark(#c02a1c,#ff7a68);--tint:light-dark(#fbeeec,#33201b);--gold:#ffd25e}
@@ -16,6 +16,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 <style>
 header{background:var(--wood);color:#fff;padding:12px 0 2px;flex:none}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}nav{display:flex;gap:6px}nav button{min-height:40px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}nav button[aria-pressed=true]{background:#fff;color:#5d3520;border-color:#fff}nav small{font-weight:400;font-size:13px}@media(max-width:600px){nav{width:100%}nav button{flex:1 1 auto;white-space:nowrap;padding:0 8px}nav small{display:none}}nav :focus-visible{outline-color:var(--gold)}
 header h1{font-size:clamp(24px,4vw,34px)}
 .sum{flex:none;background:var(--wood);color:#fff;padding:8px 0 10px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:space-between;gap:4px 20px}
@@ -25,8 +26,8 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bar{height:8px;border-radius:4px;background:#ffffff30;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
 .st{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:#f0ddd0;margin-top:5px}.st p{margin:0}
 </style>
-<header><div class="in"><h1>Quadro do Éden</h1></div></header>
-<div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div><span>Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
+<header><div class="in"><h1>Quadro do Éden</h1><nav aria-label="Listas"><button data-tab="eden">Grupo do Éden</button><button data-tab="ev">Evento de Evolução <small>até 04/01</small></button></nav></div></header>
+<div class="sum"><div class="in"><div class="nums" aria-live="polite"><div><span id="lb">EXP base</span><b id="xb">0</b></div><div><span id="lc">EXP classe</span><b id="xc">0</b></div><div><span id="lm">Moedas do Éden</span><b id="moe">0</b></div></div><div class="bar"><i id="fill"></i></div><div class="st"><p id="prog"></p><p id="msg" role="status">&nbsp;</p></div></div></div>
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;flex:none}
 .ctl button,.ctl select{min-height:40px;font-size:14px;padding:0 11px;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-weight:600}
@@ -38,10 +39,10 @@ header h1{font-size:clamp(24px,4vw,34px)}
 .bon select{padding:0 4px 0 8px}.bon select.act,.bon button[aria-pressed=true]{background:var(--tint);border-color:var(--stamp);color:var(--stamp)}.bon option{background:var(--bg);color:var(--ink)}
 #srvn{width:84px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:none}
 </style>
-<main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro, NPC ou local" aria-label="Buscar">
-<button data-f="" aria-pressed="true">Todas</button><button data-f="100" aria-pressed="false">Nv. 100 a 110</button><button data-f="120" aria-pressed="false">Nv. 120 a 140</button>
-<select id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
-<button id="pend" aria-pressed="false">Só pendentes</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
+<main><div class="ctl in"><input id="q" type="search" placeholder="Buscar missão, monstro ou item" aria-label="Buscar">
+<button class="oe" data-f="" aria-pressed="true">Todas</button><button class="oe" data-f="100" aria-pressed="false">Nv. 100 a 110</button><button class="oe" data-f="120" aria-pressed="false">Nv. 120 a 140</button>
+<select class="oe" id="loc" aria-label="Local"><option value="">Todos os locais</option></select>
+<button id="pend" aria-pressed="false">Só pendentes</button><button class="ov" id="prem" aria-pressed="false" title="Mostra também as recompensas do Sino de Apoio Premium">Sino Premium</button><button id="fold">Recolher tudo</button><button id="undo" disabled>Desfazer</button><button id="clr" disabled>Limpar tudo</button></div>
 <div class="ctl in bon" role="group" aria-label="Bônus de EXP"><label>Manual base <select id="mb"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label><label>Manual classe <select id="mc"><option value="0">Não</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option></select></label>
 <label>Freya <select id="srv"><option value="0">Normal</option><option value="10">+10%</option><option value="50">+50%</option><option value="100">+100%</option><option value="200">+200%</option><option value="300">+300%</option><option value="x">Outro</option></select></label><label id="srvl" hidden><input id="srvn" type="number" min="0" max="1000" step="1" inputmode="numeric" aria-label="Bônus do servidor em %">%</label>
 <button id="bis" aria-pressed="false" title="Kafra dos Biscoitos: +5% de EXP de classe por 30 minutos">Biscoiteira +5%</button></div>
@@ -82,9 +83,14 @@ tbody tr.g{padding-block:0}tbody .g .ck{grid-row:1}.gt{grid-column:2/-1}.np::bef
 @media(min-width:601px) and (max-width:900px){.np small{display:block}}
 footer{padding:32px 0 48px;font-size:14px;color:var(--dim)}footer a{color:inherit}
 </style>
-<div id="sc" tabindex="-1"><div class="in"><table><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
+<div id="sc" tabindex="-1"><div class="in"><table class="oe"><thead><tr><th class="ck"><input type="checkbox" id="vis" aria-label="Marcar todas as missões da lista"></th><th class="mi"><button data-s="m">Missão</button></th><th class="mo"><button data-s="mon">Monstros e itens</button></th><th class="lo"><button data-s="local">Local</button></th><th class="np"><button data-s="npc">NPC e mapa</button></th><th class="xp"><button data-s="b">EXP</button></th><th class="db" title="EXP em dobro na primeira vez pelo Modo História">Hist.</th></tr></thead><tbody id="list"></tbody></table>
+<style>
+#tev .nv{width:44px;color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px}#tev .mi span{display:block}#tev .mi small{white-space:normal}#tev .rw span{display:block}#tev td.xp,#tev th.xp{width:132px}#tev thead th{height:44px}#tev .pr{color:var(--stamp)}
+@media(max-width:600px){#tev tr{grid-template-columns:44px 40px minmax(0,1fr) auto}#tev thead .rw{display:none}#tev tbody .nv{grid-area:1/2}#tev .mi{grid-area:1/3}#tev td.xp,#tev th.xp{grid-area:1/4;width:auto}#tev tbody .rw{grid-area:2/3/3/5;color:var(--dim)}#tev thead .ck{grid-area:1/1}#tev thead .nv{grid-area:1/2;color:inherit;font-size:13px}#tev tbody .ck{grid-row:1/3}#tev .g .ck{grid-row:1}}
+</style>
+<table class="ov" id="tev"><thead><tr><th class="ck"><input type="checkbox" id="visev" aria-label="Marcar todas as missões da lista"></th><th class="nv">Nv.</th><th class="mi">Missão</th><th class="rw">Recompensa</th><th class="xp">EXP</th></tr></thead><tbody id="listev"></tbody></table>
 <p id="none" hidden>Nenhuma missão com esse filtro.</p>
-<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um nível marca o nível todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p>Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p>Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</footer></div></div>
+<footer><p>Para marcar várias: arraste pela coluna das caixas, ou clique na primeira e use Shift + clique na última. A caixa de um grupo marca o grupo todo, mesmo recolhido.</p><p>Bônus: manual, servidor e biscoiteira se somam e valem para todas as missões marcadas. Exemplo: manual +100% e servidor +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo e desligue se não aparecer na entrega.</p><p class="ov">As missões do evento só podem ser feitas uma vez, mesmo após renascer. O evento termina em 04/01/2027. As recompensas do Sino Premium se somam às do comum e são retroativas.</p><p class="oe">Coluna Hist.: ligue o 2× se foi a primeira vez pelo Modo História, que dobra a EXP.</p><p class="ov">Dados do <a href="https://browiki.org/wiki/Evento_de_Evolu%C3%A7%C3%A3o">bROWiki, Evento de Evolução</a>, em 30/12/2026.</p><p class="oe">Dados do <a href="https://browiki.org/wiki/Grupo_do_%C3%89den">bROWiki, Grupo do Éden</a>, em 30/12/2026. As missões podem ser repetidas todo dia, após as 4h: use “Limpar tudo” para começar outra contagem.</p></footer></div></div>
 </main>
 <script>
 {
@@ -174,21 +180,63 @@ const D=[
 {"faixa": "120", "local": "Outros", "npc": "Lulu", "pos": "mora 101, 53", "m": "Carinha Felpudo", "nv": 130, "obj": ["Caçar 20 Plagiador"], "b": 850000, "c": 850000, "q": 1},
 {"faixa": "120", "local": "Outros", "npc": "Lulu", "pos": "mora 101, 53", "m": "Fada Travessa", "nv": 130, "obj": ["Caçar 20 Pequeno Fatum"], "b": 850000, "c": 850000, "q": 1}
 ];
+const EV=[
+{"id": "ev-caca-1-10-fabre", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 1, "m": ["10 Fabre"], "det": "", "b": 3159, "c": 1299, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-11-10-esporo-10-jiboia-10-rabo-de-verme", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 11, "m": ["10 Esporo", "10 Jiboia", "10 Rabo-de-Verme"], "det": "", "b": 10760, "c": 7378, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-20-30-besouro-ladrao-femea-30-besouro-ladra", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 20, "m": ["30 Besouro-Ladrão Fêmea", "30 Besouro-Ladrão Macho", "20 Esporo Venenoso"], "det": "", "b": 39420, "c": 10260, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-35-30-martin-30-esqueleto-operario-10-giear", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 35, "m": ["30 Martin", "30 Esqueleto Operário", "10 Giearth"], "det": "", "b": 47980, "c": 36738, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-50-30-peixe-espada-30-tritao-30-strouf", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 50, "m": ["30 Peixe-Espada", "30 Tritão", "30 Strouf"], "det": "", "b": 94380, "c": 36740, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-65-30-munak-30-bongun-40-sohee", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 65, "m": ["30 Munak", "30 Bongun", "40 Sohee"], "det": "", "b": 114540, "c": 94760, "q": 0, "it": [], "pr": []},
+{"id": "ev-caca-80-20-relogio-20-punk-20-rideword", "gid": "ev-caca", "gn": "Missões de Caça 1 a 80", "nv": 80, "m": ["20 Relógio", "20 Punk", "20 Rideword"], "det": "", "b": 165060, "c": 150840, "q": 0, "it": [], "pr": []},
+{"id": "ev-desafio1-80-eliminar-1-loomin-do-quarto-crescente-fa", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 80, "m": ["Eliminar 1 Loomin do Quarto Crescente (Fácil)"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["3 Sonho Congelado"], "pr": []},
+{"id": "ev-desafio1-90-eliminar-1-alphard-do-torneio-de-magia", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 90, "m": ["Eliminar 1 Alphard do Torneio de Magia"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["50 Moeda Mágica de Geffen"], "pr": []},
+{"id": "ev-desafio1-100-eliminar-1-lorde-irine-do-memorias-de-sa", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 100, "m": ["Eliminar 1 Lorde Irine do Memórias de Sarah"], "det": "", "b": 0, "c": 0, "q": 1, "it": [], "pr": []},
+{"id": "ev-desafio1-100-registrar-se-na-agencia-ilusional", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 100, "m": ["Registrar-se na Agência Ilusional"], "det": "", "b": 0, "c": 0, "q": 1, "it": [], "pr": []},
+{"id": "ev-desafio1-100-investigacao-na-ilusao-da-lua", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 100, "m": ["Investigação na Ilusão da Lua"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio1-120-investigacao-na-ilusao-do-gelo", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 120, "m": ["Investigação na Ilusão do Gelo"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio1-120-eliminar-monstros-do-palacio-das-magoas", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 120, "m": ["Eliminar monstros do Palácio das Mágoas"], "det": "3 Legado Esquecido, 3 Juramento Desolado e 3 Passado Irreversível", "b": 0, "c": 0, "q": 1, "it": ["25 Fragmento de Cinzas"], "pr": []},
+{"id": "ev-desafio1-130-eliminar-1-amdarais-na-maldicao-de-glast", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 130, "m": ["Eliminar 1 Amdarais na Maldição de Glastheim"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["25 Cristal Temporal", "10 Mana Coagulada"], "pr": []},
+{"id": "ev-desafio1-130-investigacao-na-ilusao-do-vampiro", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 130, "m": ["Investigação na Ilusão do Vampiro"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio1-150-investigacao-na-ilusao-da-tartaruga", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 150, "m": ["Investigação na Ilusão da Tartaruga"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio1-150-investigacao-na-ilusao-do-ursinho", "gid": "ev-desafio1", "gn": "Missões de Desafio 80 a 150", "nv": 150, "m": ["Investigação na Ilusão do Ursinho"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio2-160-investigacao-na-ilusao-das-gemeas", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 160, "m": ["Investigação na Ilusão das Gêmeas"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio2-160-investigacao-na-ilusao-de-luanda", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 160, "m": ["Investigação na Ilusão de Luanda"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio2-160-eliminar-1-amdarais-sombrio-na-glastheim", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 160, "m": ["Eliminar 1 Amdarais Sombrio na Glastheim Sombria"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["25 Cristal Temporal", "10 Mana Sombria"], "pr": []},
+{"id": "ev-desafio2-170-investigacao-na-ilusao-do-labirinto", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 170, "m": ["Investigação na Ilusão do Labirinto"], "det": "", "b": 0, "c": 0, "q": 1, "it": [], "pr": []},
+{"id": "ev-desafio2-170-eliminar-1-schmidt-corrompido-na-ruina-d", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 170, "m": ["Eliminar 1 Schmidt Corrompido na Ruína de Glastheim (Fácil)"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["50 Gema Corrompida"], "pr": []},
+{"id": "ev-desafio2-170-eliminar-1-espadachim-anonima-do-edda-do", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 170, "m": ["Eliminar 1 Espadachim Anônima do Edda do Biolaboratório"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["30 Fragmento de Experimento", "10 Arquivos de Biopesquisa"], "pr": []},
+{"id": "ev-desafio2-170-eliminar-1-miragem-de-amdarais-na-glasth", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 170, "m": ["Eliminar 1 Miragem de Amdarais na Glastheim Infernal"], "det": "", "b": 0, "c": 0, "q": 2, "it": ["2 Gema Temporal", "1 Poder Temporal"], "pr": []},
+{"id": "ev-desafio2-180-investigacao-na-ilusao-do-mar", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 180, "m": ["Investigação na Ilusão do Mar"], "det": "", "b": 0, "c": 0, "q": 1, "it": ["2 Pedra Ilusional"], "pr": []},
+{"id": "ev-desafio2-210-ir-ate-o-round-3-da-arena-noturna", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 210, "m": ["Ir até o round 3 da Arena Noturna"], "det": "", "b": 0, "c": 0, "q": 2, "it": ["2 Moeda Noturna de Geffen"], "pr": []},
+{"id": "ev-desafio2-220-eliminar-1-sakray-amaldicoado-no-mausole", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 220, "m": ["Eliminar 1 Sakray Amaldiçoado no Mausoléu das Mágoas"], "det": "", "b": 0, "c": 0, "q": 2, "it": ["20 Mineas"], "pr": []},
+{"id": "ev-desafio2-240-eliminar-1-betelgeuse-na-torre-da-conste", "gid": "ev-desafio2", "gn": "Missões de Desafio 160 a 240", "nv": 240, "m": ["Eliminar 1 Betelgeuse na Torre da Constelação"], "det": "", "b": 0, "c": 0, "q": 3, "it": [], "pr": []},
+{"id": "ev-marcos-130-completar-ep-17-1", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 130, "m": ["Completar EP 17.1"], "det": "", "b": 8056742, "c": 0, "q": 0, "it": ["5 Ticket de Ilusión"], "pr": ["80 Núcleo COR", "50 Chip Misterioso"]},
+{"id": "ev-marcos-160-completar-ep-17-2", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 160, "m": ["Completar EP 17.2"], "det": "", "b": 18517460, "c": 0, "q": 0, "it": [], "pr": ["110 Vale Varmida", "5 Ticket de Automatron"]},
+{"id": "ev-marcos-180-completar-ep-18", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 180, "m": ["Completar EP 18"], "det": "", "b": 844635696, "c": 0, "q": 0, "it": [], "pr": ["660 Fragmento de Ametista"]},
+{"id": "ev-marcos-210-completar-ep-19", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 210, "m": ["Completar EP 19"], "det": "", "b": 2604376656, "c": 0, "q": 0, "it": [], "pr": ["370 Pétala de Flor Invernal"]},
+{"id": "ev-marcos-230-atingir-o-nivel-230", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 230, "m": ["Atingir o nível 230"], "det": "", "b": 0, "c": 0, "q": 0, "it": ["1 Recompensa de Apoio"], "pr": ["1 Recompensa de Apoio Premium"]},
+{"id": "ev-marcos-250-atingir-o-nivel-250", "gid": "ev-marcos", "gn": "Marcos Importantes", "nv": 250, "m": ["Atingir o nível 250"], "det": "", "b": 0, "c": 0, "q": 10, "it": ["1 Recompensa de Apoio Premium"], "pr": ["1 Melhoria de Carga"]}
+];
 const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('pt-BR'),KEY='eden-missoes-v1';
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 for(const d of D){d.id=d.faixa+'-'+slug(d.m).replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');d.t=slug([d.m,d.local,d.npc,d.pos,...d.obj].join(' '))}
+for(const d of D)d.aba='eden';
 for(const d of D)d.mon=d.obj.map(o=>o.replace(/^(Caçar|Coletar) (\d+) (.*)$/,(_,v,n,x)=>n+' '+x+(v==='Coletar'?' (item)':''))).join('\n');
+for(const d of EV){d.aba='ev';d.g=d.gid;d.t=slug([...d.m,d.det,...d.it,...d.pr,d.gn].join(' '))}
+const ALL=[...D,...EV],TK='eden-aba-v1';let tab='eden';try{if(localStorage.getItem(TK)==='ev')tab='ev'}catch{}
+const mine=()=>tab==='ev'?EV:D,VIS=()=>$(tab==='ev'?'visev':'vis');
 // S: id -> 1 (cumprida) ou 2 (cumprida com EXP em dobro)
-let B={mb:0,mc:0,srv:0,bis:0},bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,pend=false,undo=[],dirty={},ref=null,ready=false,busy=false,timer;
-const clean=o=>Object.fromEntries(D.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
-const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK='eden-bonus-v1';
-const cleanB=o=>({mb:num(o?.mb,200),mc:num(o?.mc,200),srv:num(o?.srv,1000),bis:o?.bis?1:0});
+let B,BS,bd=false,S={},f='',sort='',dir=1,anchor=null,drag=null,undos={eden:[],ev:[]},pend=false,dirty={},ref=null,ready=false,busy=false,timer;
+const clean=o=>Object.fromEntries(ALL.filter(d=>o&&(o[d.id]===1||o[d.id]===2)).map(d=>[d.id,o[d.id]]));
+const num=(v,m)=>Math.min(m,Math.max(0,Math.round(+v)||0)),BK={eden:'eden-bonus-v1',ev:'eden-bonus-ev-v1'};
+const cleanB=o=>({mb:num(o?.mb,200),mc:num(o?.mc,200),srv:num(o?.srv,1000),bis:o?.bis?1:0,prem:o?.prem?1:0});
 const pb=()=>100+B.srv+B.mb,pc=()=>100+B.srv+B.mc+(B.bis?5:0),calc=(v,p)=>Math.floor(v*p/100);
 let other=false;
 function showB(){const s=$('srv'),std=[...s.options].some(o=>o.value===String(B.srv));if(!std)other=true;
   $('mb').value=B.mb;$('mc').value=B.mc;s.value=other?'x':B.srv;$('srvl').hidden=!other;if(document.activeElement!==$('srvn'))$('srvn').value=B.srv;
-  $('bis').setAttribute('aria-pressed',!!B.bis);for(const [i,v] of [['mb',B.mb],['mc',B.mc],['srv',B.srv]])$(i).classList.toggle('act',v>0)}
-try{B=cleanB(JSON.parse(localStorage.getItem(BK)))}catch{}
+  $('bis').setAttribute('aria-pressed',!!B.bis);$('prem').setAttribute('aria-pressed',!!B.prem);for(const [i,v] of [['mb',B.mb],['mc',B.mc],['srv',B.srv]])$(i).classList.toggle('act',v>0)}
+BS={eden:cleanB(),ev:cleanB()};for(const k in BK)try{BS[k]=cleanB(JSON.parse(localStorage.getItem(BK[k])))}catch{}
+B=BS[tab];const keepB=()=>{for(const k in BK)try{localStorage.setItem(BK[k],JSON.stringify(BS[k]))}catch{}};
 try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
 
 $('loc').insertAdjacentHTML('beforeend',[...new Set(D.map(d=>d.local))].map(l=>`<option>${l}</option>`).join(''));
@@ -196,42 +244,51 @@ const row=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-$
 // Grupos: um por nível (n100, n110...)
 const FK='eden-recolhidos-v1',G=[];let F=new Set;try{F=new Set(JSON.parse(localStorage.getItem(FK)))}catch{}
 for(const d of [...D].sort((x,y)=>x.nv-y.nv)){
-  const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,name:'Nível '+d.nv,d:[]});g.d.push(d)}
-$('list').innerHTML=G.map(g=>`<tr class="g lv" data-g="${g.id}"><td class="ck"><input type="checkbox" id="g-${g.id}" aria-label="Marcar ${g.name}"></td><td class="gt" colspan="6"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(row).join('')).join('');
+  const id='n'+d.nv;d.g=id;let g=G.find(g=>g.id===id);if(!g)G.push(g={id,aba:'eden',name:'Nível '+d.nv,d:[]});g.d.push(d)}
+for(const d of EV){let g=G.find(g=>g.id===d.gid);if(!g)G.push(g={id:d.gid,aba:'ev',name:d.gn,d:[]});g.d.push(d)}
+const mineG=()=>G.filter(g=>g.aba===tab);
+const rowev=d=>`<tr data-m="${d.id}"><td class="ck"><input type="checkbox" id="c-${d.id}" aria-label="Nível ${d.nv}: ${d.m.join(', ')}"></td><td class="nv">${d.nv}</td><td class="mi">${d.m.map(x=>`<span>${x}</span>`).join('')}${d.det?`<small>${d.det}</small>`:''}</td><td class="rw"></td><td class="xp"></td></tr>`;
+const html=(aba,cols,fn)=>G.filter(g=>g.aba===aba).map(g=>`<tr class="g lv" data-g="${g.id}"><td class="ck"><input type="checkbox" id="g-${g.id}" aria-label="Marcar ${g.name}"></td><td class="gt" colspan="${cols}"><button id="f-${g.id}">${g.name}<span></span></button></td></tr>`+g.d.map(fn).join('')).join('');
+$('list').innerHTML=html('eden',6,row);$('listev').innerHTML=html('ev',4,rowev);
 const heads=Object.fromEntries([...document.querySelectorAll('tr.g')].map(e=>[e.dataset.g,e])),match={};
 const folds=()=>{try{localStorage.setItem(FK,JSON.stringify([...F]))}catch{}draw()};
 const rows=Object.fromEntries([...document.querySelectorAll('tr[data-m]')].map(e=>[e.dataset.m,e]));
-const seen=()=>[...$('list').rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
+const seen=()=>[...$(tab==='ev'?'listev':'list').rows].filter(e=>e.dataset.m&&!e.hidden).map(e=>e.dataset.m);
 const box=(i,on,all)=>{i.checked=all>0&&on===all;i.indeterminate=on>0&&on<all;i.disabled=!all};
 
 function draw(){
   let b=0,c=0,q=0,n=0,shown=0,on=0;const PB=pb(),PC=pc();showB();const w=slug($('q').value.trim()),l=$('loc').value;
-  for(const d of D){const s=S[d.id]||0,e=rows[d.id],k=s||1;
+  document.querySelectorAll('.oe').forEach(e=>e.hidden=tab!=='eden');document.querySelectorAll('.ov').forEach(e=>e.hidden=tab!=='ev');
+  document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tab===tab));
+  for(const d of ALL){const s=S[d.id]||0,e=rows[d.id],k=s||1,ev=tab==='ev';if(d.aba!==tab){match[d.id]=false;continue}
     const eb=calc(d.b*k,PB),ec=calc(d.c*k,PC);
     if(s){b+=eb;c+=ec;q+=d.q;n++}
     e.classList.toggle('on',!!s);e.querySelector('input').checked=!!s;
-    e.querySelector('.dbl').setAttribute('aria-pressed',s===2);
+    if(ev){
+      e.querySelector('.rw').innerHTML=[...(d.q?[d.q+(d.q>1?' Certificados':' Certificado')+' de Missão']:[]),...d.it].map(x=>`<span>${x}</span>`).join('')+(B.prem?d.pr.map(x=>`<span class="pr">${x} (Premium)</span>`).join(''):'')||'Só EXP';
+      e.querySelector('.xp').innerHTML=d.b?nf(eb)+(d.c?`<small>classe ${nf(ec)}</small>`:'<small>só base</small>'):'<small>sem EXP</small>'}
+    else e.querySelector('.dbl').setAttribute('aria-pressed',s===2),
     e.querySelector('.xp').innerHTML=nf(eb)+'<small>'+(eb===ec?'':'<span>classe '+nf(ec)+'</span> ')+'<span>'+d.q+(d.q>1?' moedas':' moeda')+'</span></small>';
-    if(!drag){match[d.id]=!((f&&d.faixa!==f)||(l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
+    if(!drag){match[d.id]=!((!ev&&f&&d.faixa!==f)||(!ev&&l&&d.local!==l)||(pend&&s)||(w&&!d.t.includes(w)));e.hidden=!match[d.id]||(!w&&F.has(d.g))}
     if(match[d.id]){shown++;if(s)on++}}
-  box($('vis'),on,shown);
+  box(VIS(),on,shown);const N=mine().length;
   for(const g of G){const e=heads[g.id],m=g.d.filter(d=>match[d.id]),k=g.d.filter(d=>S[d.id]).length;
     box(e.querySelector('input'),m.filter(d=>S[d.id]).length,m.length);
     if(!drag)e.hidden=!m.length;
     e.querySelector('button').setAttribute('aria-expanded',!!w||!F.has(g.id));
-    e.querySelector('span').textContent=`${k} de ${g.d.length} · ${nf(g.d.reduce((t,d)=>t+calc(d.b*(S[d.id]||0),PB),0))} de EXP base`}
-  $('fold').textContent=G.some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
-  $('lb').textContent='EXP base'+(PB>100?' (+'+(PB-100)+'%)':'');$('lc').textContent='EXP classe'+(PC>100?' (+'+(PC-100)+'%)':'');$('xb').textContent=nf(b);$('xc').textContent=nf(c);$('moe').textContent=nf(q);
-  $('fill').style.width=n/D.length*100+'%';$('prog').textContent=`${n} de ${D.length} missões cumpridas · ${shown} na lista`;
-  $('none').hidden=!!shown;$('undo').disabled=!undo.length;$('clr').disabled=!n;
+    e.querySelector('span').textContent=`${k} de ${g.d.length}`+(g.d.some(d=>d.b)?` · ${nf(g.d.reduce((t,d)=>t+calc(d.b*(S[d.id]||0),PB),0))} de EXP base`:'')}
+  $('fold').textContent=mineG().some(g=>!F.has(g.id))?'Recolher tudo':'Expandir tudo';$('fold').disabled=!!w;
+  $('lb').textContent='EXP base'+(PB>100?' (+'+(PB-100)+'%)':'');$('lc').textContent='EXP classe'+(PC>100?' (+'+(PC-100)+'%)':'');$('xb').textContent=nf(b);$('xc').textContent=nf(c);$('moe').textContent=nf(q);$('lm').textContent=tab==='ev'?'Certificados':'Moedas do Éden';
+  $('fill').style.width=n/N*100+'%';$('prog').textContent=`${n} de ${N} missões cumpridas · ${shown} na lista`;
+  $('none').hidden=!!shown;$('undo').disabled=!undos[tab].length;$('clr').disabled=!n;
 }
 function local(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 function put(ch){for(const k in ch){if(ch[k])S[k]=ch[k];else delete S[k];dirty[k]=ch[k]}local();draw();clearTimeout(timer);timer=setTimeout(save,500)}
-function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;undo.push(old);if(undo.length>50)undo.shift();put(ch)}
+function change(ch){const old={};for(const k in ch)old[k]=S[k]||0;const u=undos[tab];u.push(old);if(u.length>50)u.shift();put(ch)}
 async function save(){
   if(!ref||!ready||busy||!(bd||Object.keys(dirty).length))return;
   busy=true;const sent=dirty,sb=bd;dirty={};bd=false;
-  try{await ref.set({feitas:{...S},bonus:{...B}});$('msg').textContent='Marcações salvas na sua conta.'}
+  try{await ref.set({feitas:{...S},bonus:{...BS.eden},bonusEv:{...BS.ev}});$('msg').textContent='Marcações salvas na sua conta.'}
   catch{dirty={...sent,...dirty};bd=bd||sb;$('msg').textContent='Não consegui salvar na conta agora. As marcações continuam neste navegador.';busy=false;return}
   busy=false;if(bd||Object.keys(dirty).length)save();
 }
@@ -240,7 +297,7 @@ const apply=ch=>{if(Object.keys(ch).length)change(ch)};
 function pick(k,shift){const v=!S[k],ids=seen(),a=ids.indexOf(anchor),z=ids.indexOf(k);
   apply(setTo(shift&&a>=0?ids.slice(Math.min(a,z),Math.max(a,z)+1):[k],v));anchor=k}
 // Arrastar pela coluna das caixas marca (ou desmarca) todas as linhas do caminho
-$('list').addEventListener('pointerdown',e=>{const c=e.target.closest('.ck');if(!c||!c.parentNode.dataset.m||e.button||e.shiftKey)return;
+$('sc').addEventListener('pointerdown',e=>{const c=e.target.closest('.ck');if(!c||!c.parentNode.dataset.m||e.button||e.shiftKey)return;
   const k=c.parentNode.dataset.m,ids=seen();drag={ids,a:ids.indexOf(k),z:-1,v:!S[k],was:{...S},pid:e.pointerId};paint(drag.a)});
 function paint(z){if(z<0||z===drag.z)return;drag.z=z;const lo=Math.min(drag.a,z),hi=Math.max(drag.a,z);
   S={...drag.was};drag.ids.forEach((k,i)=>{if(i>=lo&&i<=hi){if(!drag.v)delete S[k];else S[k]=S[k]||1}});draw()}
@@ -251,8 +308,8 @@ function drop(ok){if(!drag)return;const g=drag,now=S;S={...g.was};drag=null;
   const ch={};if(ok)for(const k of g.ids)if((now[k]||0)!==(S[k]||0))ch[k]=now[k]||0;
   if(ok)anchor=g.ids[g.a];if(Object.keys(ch).length)change(ch);else draw()}
 addEventListener('pointerup',()=>drop(true));addEventListener('pointercancel',()=>drop(false));
-let px=0,py=0;$('list').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY;if(e.shiftKey)e.preventDefault()});
-$('list').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;const k=r.dataset.m;
+let px=0,py=0;$('sc').addEventListener('mousedown',e=>{px=e.clientX;py=e.clientY;if(e.shiftKey)e.preventDefault()});
+$('sc').addEventListener('click',e=>{const r=e.target.closest('tbody tr');if(!r)return;const k=r.dataset.m;
   if(r.dataset.g){const id=r.dataset.g,g=G.find(g=>g.id===id);
     if(e.target.closest('.ck')){const ids=g.d.map(d=>d.id).filter(x=>match[x]);if(ids.length)apply(setTo(ids,!ids.every(x=>S[x])));setTimeout(draw)}
     else if(!$('q').value.trim()){F.has(id)?F.delete(id):F.add(id);folds()}
@@ -262,23 +319,25 @@ $('list').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)retu
     if(!e.detail){if(e.target.matches('input'))setTimeout(()=>pick(k,e.shiftKey));return}
     e.preventDefault();if(e.shiftKey)pick(k,true);setTimeout(draw);return}
   if(!e.shiftKey&&Math.hypot(e.clientX-px,e.clientY-py)>6)return;pick(k,e.shiftKey)});
-$('fold').onclick=()=>{if(G.some(g=>!F.has(g.id)))G.forEach(g=>F.add(g.id));else F.clear();folds()};
-$('vis').onclick=()=>{const ids=D.map(d=>d.id).filter(x=>match[x]),full=ids.every(k=>S[k]);apply(setTo(ids,!full));setTimeout(draw)};
+$('fold').onclick=()=>{const g=mineG(),all=g.some(x=>!F.has(x.id));g.forEach(x=>all?F.add(x.id):F.delete(x.id));folds()};
+$('vis').onclick=$('visev').onclick=()=>{const ids=mine().map(d=>d.id).filter(x=>match[x]),full=ids.every(k=>S[k]);apply(setTo(ids,!full));setTimeout(draw)};
 $('loc').onchange=()=>draw();
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;dir=sort===s?-dir:s==='b'?-1:1;sort=s;
   document.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));b.parentNode.setAttribute('aria-sort',dir>0?'ascending':'descending');
   const v=d=>s==='mon'?d.mon.replace(/^\d+ /,''):d[s];
   const cmp=(x,y)=>dir*(s==='b'?x.b-y.b:v(x).localeCompare(v(y),'pt-BR'));
-  for(const g of G)heads[g.id].after(...[...g.d].sort(cmp).map(d=>rows[d.id]))});
+  for(const g of G)if(g.aba==='eden')heads[g.id].after(...[...g.d].sort(cmp).map(d=>rows[d.id]))});
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('pend').onclick=()=>{pend=!pend;$('pend').setAttribute('aria-pressed',pend);draw()};
 $('q').oninput=draw;
-function setB(o){B=cleanB({...B,...o});bd=true;try{localStorage.setItem(BK,JSON.stringify(B))}catch{}draw();clearTimeout(timer);timer=setTimeout(save,500)}
+function setB(o){B=BS[tab]=cleanB({...B,...o});bd=true;keepB();draw();clearTimeout(timer);timer=setTimeout(save,500)}
+$('prem').onclick=()=>setB({prem:!B.prem});
+document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{if(tab===e.dataset.tab)return;tab=e.dataset.tab;try{localStorage.setItem(TK,tab)}catch{}B=BS[tab];other=false;anchor=null;$('q').value='';draw();$('sc').scrollTop=0});
 $('mb').onchange=e=>setB({mb:e.target.value});$('mc').onchange=e=>setB({mc:e.target.value});$('bis').onclick=()=>setB({bis:!B.bis});
 $('srv').onchange=e=>{other=e.target.value==='x';if(other){draw();$('srvn').select()}else setB({srv:e.target.value})};
 $('srvn').oninput=e=>setB({srv:e.target.value});$('srvn').onblur=()=>showB();
-$('undo').onclick=()=>{const o=undo.pop();if(o)put(o)};
-$('clr').onclick=()=>{change(Object.fromEntries(Object.keys(S).map(k=>[k,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
+$('undo').onclick=()=>{const o=undos[tab].pop();if(o)put(o)};
+$('clr').onclick=()=>{change(Object.fromEntries(mine().filter(d=>S[d.id]).map(d=>[d.id,0])));$('msg').textContent='Marcações limpas. Use Desfazer para voltar.'};
 draw();
 (async()=>{
   try{
@@ -288,7 +347,7 @@ draw();
     ref=db.doc('data/users/'+id+'/progresso');
     ref.onSnapshot(s=>{
       if(s.metadata?.fromCache||busy||drag)return;
-      if(s.exists){if(!bd&&s.data().bonus){B=cleanB(s.data().bonus);try{localStorage.setItem(BK,JSON.stringify(B))}catch{}}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
+      if(s.exists){if(!bd){const x=s.data();if(x.bonus)BS.eden=cleanB(x.bonus);if(x.bonusEv)BS.ev=cleanB(x.bonusEv);B=BS[tab];keepB()}S={...clean(s.data().feitas)};for(const k in dirty)if(dirty[k])S[k]=dirty[k];else delete S[k];local();draw()}
       if(!ready){ready=true;$('msg').textContent='Marcações salvas na sua conta.';save()}
     },()=>{$('msg').textContent='Marcações salvas só neste navegador.'});
   }catch{$('msg').textContent='Marcações salvas só neste navegador.'}
