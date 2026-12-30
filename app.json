@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Quadro do Éden",
+    "slug": "quadro-do-eden",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#5d3520",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.github.matheusbs.quadrodoeden",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "io.github.matheusbs.quadrodoeden",
+      "adaptiveIcon": {
+        "backgroundColor": "#5d3520",
+        "foregroundImage": "./assets/icone-adaptavel.png"
+      },
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "allowBackup": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "lang": "pt-BR",
+      "name": "Quadro do Éden",
+      "description": "Checklist de missões e farm de Ragnarök Online LATAM: Grupo do Éden, Além do Limite, instâncias e Evento de Evolução.",
+      "themeColor": "#5d3520",
+      "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/eden-rag"
+    }
+  }
+}

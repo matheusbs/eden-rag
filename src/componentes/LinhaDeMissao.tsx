@@ -1,0 +1,216 @@
+import { memo } from 'react';
+import { Pressable, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+
+import { calcularExp } from '../dominio/experiencia';
+import { contar, formatarNumero } from '../dominio/texto';
+import type { Bonus, Marcacao, Missao } from '../dominio/tipos';
+import type { Executar } from '../estado/useQuadro';
+import { Botao } from './Botao';
+import { BotaoDeAcesso } from './BotaoDeAcesso';
+import { CaixaDeMarcar } from './CaixaDeMarcar';
+import { useCores } from './tema';
+import { Texto } from './Texto';
+
+export interface PropsDaLinhaDeMissao {
+  missao: Missao;
+  marcacao: Marcacao | undefined;
+  bonus: Bonus;
+  acessoLiberado: boolean;
+  foraDoNivel: boolean;
+  mostrarPremium: boolean;
+  telaLarga: boolean;
+  /** `emIntervalo` marca tudo desde a última linha tocada. */
+  aoMarcar: (id: string, emIntervalo: boolean) => void;
+  executar: Executar;
+}
+
+/** Na Web, o evento de toque traz as teclas pressionadas; no celular, não. */
+function segurouShift(evento: GestureResponderEvent): boolean {
+  return (evento.nativeEvent as { shiftKey?: boolean }).shiftKey === true;
+}
+
+function Recompensas({ missao, mostrarPremium }: { missao: Missao; mostrarPremium: boolean }) {
+  const cores = useCores();
+  const comuns = [
+    ...(missao.moedas
+      ? [contar(missao.moedas, 'Certificado de Missão', 'Certificados de Missão')]
+      : []),
+    ...(missao.recompensas ?? []),
+  ];
+  const premium = mostrarPremium ? (missao.recompensasPremium ?? []) : [];
+  if (!comuns.length && !premium.length) return <Texto suave>Só EXP</Texto>;
+  return (
+    <>
+      {comuns.map((recompensa) => (
+        <Texto key={recompensa}>{recompensa}</Texto>
+      ))}
+      {premium.map((recompensa) => (
+        <Texto key={recompensa} style={{ color: cores.carimbo }}>
+          {recompensa} (Premium)
+        </Texto>
+      ))}
+    </>
+  );
+}
+
+function Experiencia({ missao, marcacao = 1, bonus }: Pick<PropsDaLinhaDeMissao, 'missao' | 'marcacao' | 'bonus'>) {
+  if (!missao.expBase) {
+    return (
+      <Texto tamanho={13} suave>
+        sem EXP
+      </Texto>
+    );
+  }
+  const exp = calcularExp(missao, marcacao, bonus);
+  return (
+    <>
+      <Texto forte style={estilos.aDireita}>
+        {formatarNumero(exp.base)}
+      </Texto>
+      {exp.classe !== exp.base ? (
+        <Texto tamanho={13} suave style={estilos.aDireita}>
+          {exp.classe ? `classe ${formatarNumero(exp.classe)}` : 'só base'}
+        </Texto>
+      ) : null}
+      {missao.aba === 'eden' ? (
+        <Texto tamanho={13} suave style={estilos.aDireita}>
+          {contar(missao.moedas, 'moeda', 'moedas')}
+        </Texto>
+      ) : null}
+    </>
+  );
+}
+
+export const LinhaDeMissao = memo(function LinhaDeMissao({
+  missao,
+  marcacao,
+  bonus,
+  acessoLiberado,
+  foraDoNivel,
+  mostrarPremium,
+  telaLarga,
+  aoMarcar,
+  executar,
+}: PropsDaLinhaDeMissao) {
+  const cores = useCores();
+  const { id, nome, objetivos, detalhe, local, npc, posicao, acesso } = missao;
+  const ehDoEvento = missao.aba === 'evento';
+  const coluna = telaLarga ? estilos.coluna : undefined;
+
+  const entrada = ehDoEvento ? null : (
+    <View style={telaLarga ? estilos.colunaLarga : estilos.entradaEstreita}>
+      {acesso ? (
+        <BotaoDeAcesso
+          acesso={acesso}
+          liberado={acessoLiberado}
+          aoPressionar={() => executar({ tipo: 'alternarAcesso', acesso })}
+        />
+      ) : (
+        <Texto suave={!telaLarga}>{npc ?? 'Acesso livre'}</Texto>
+      )}
+      {posicao ? (
+        <Texto tamanho={13} suave>
+          {posicao}
+        </Texto>
+      ) : null}
+    </View>
+  );
+
+  return (
+    <View
+      style={[
+        estilos.linha,
+        {
+          borderColor: cores.linha,
+          backgroundColor: marcacao ? cores.marcado : cores.fundo,
+          opacity: foraDoNivel ? 0.6 : 1,
+        },
+      ]}
+    >
+      <View style={estilos.principal}>
+        <Pressable
+          role="checkbox"
+          aria-checked={!!marcacao}
+          aria-label={`${nome}, nível ${missao.nivel}`}
+          onPress={(evento) => aoMarcar(id, segurouShift(evento))}
+          onLongPress={() => aoMarcar(id, true)}
+          style={estilos.marcavel}
+        >
+          <CaixaDeMarcar marcada={!!marcacao} />
+          <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
+            <View style={coluna}>
+              <Texto forte style={marcacao && { color: cores.carimbo }}>
+                {ehDoEvento ? `Nv. ${missao.nivel} · ${nome}` : nome}
+              </Texto>
+            </View>
+            <View style={coluna}>
+              {objetivos?.map((objetivo) => <Texto key={objetivo}>{objetivo}</Texto>)}
+              {detalhe ? (
+                <Texto tamanho={13} suave>
+                  {detalhe}
+                </Texto>
+              ) : null}
+              {ehDoEvento ? <Recompensas missao={missao} mostrarPremium={mostrarPremium} /> : null}
+            </View>
+            {ehDoEvento ? null : (
+              <View style={coluna}>
+                <Texto suave={!telaLarga}>{local}</Texto>
+              </View>
+            )}
+          </View>
+        </Pressable>
+        {telaLarga ? null : entrada}
+      </View>
+      {telaLarga ? entrada : null}
+      <View style={estilos.exp}>
+        <Experiencia missao={missao} marcacao={marcacao} bonus={bonus} />
+      </View>
+      <View style={[estilos.acoes, telaLarga && missao.aba === 'eden' && estilos.acoesLargas]}>
+        {missao.temModoHistoria ? (
+          <Botao
+            titulo="2×"
+            descricao={`EXP em dobro pelo Modo História: ${nome}`}
+            ligado={marcacao === 2}
+            aoPressionar={() => executar({ tipo: 'alternarDobro', id })}
+            style={estilos.dobro}
+          />
+        ) : null}
+        <Pressable
+          role="button"
+          aria-label={`Não quero fazer: ${nome}`}
+          hitSlop={8}
+          onPress={() => executar({ tipo: 'tirarDaLista', id })}
+          style={estilos.tirar}
+        >
+          <Texto suave>✕</Texto>
+        </Pressable>
+      </View>
+    </View>
+  );
+});
+
+const estilos = StyleSheet.create({
+  linha: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderBottomWidth: 1,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    // Sem isto, Shift + clique no navegador seleciona o texto das linhas.
+    userSelect: 'none',
+  },
+  principal: { flex: 3 },
+  marcavel: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40 },
+  textos: { flex: 1 },
+  emColunas: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  coluna: { flex: 1 },
+  colunaLarga: { flex: 1.1 },
+  entradaEstreita: { paddingLeft: 36 },
+  exp: { width: 116, alignItems: 'flex-end' },
+  aDireita: { textAlign: 'right' },
+  acoes: { alignItems: 'center', gap: 2 },
+  acoesLargas: { flexDirection: 'row', width: 82, justifyContent: 'flex-end' },
+  dobro: { minHeight: 34, paddingHorizontal: 8 },
+  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
+});

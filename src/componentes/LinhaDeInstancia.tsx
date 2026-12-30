@@ -1,0 +1,209 @@
+import { memo, useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import { cacadasDaInstancia, trocasDaInstancia } from '../dados/catalogo';
+import { feitaHoje, NOMES_DAS_PLACAS } from '../dominio/liga';
+import { descreverRetorno } from '../dominio/tempo';
+import { contar, formatarNumero } from '../dominio/texto';
+import type { Estado, Instancia, ItemDaLiga, RegistroDeInstancia } from '../dominio/tipos';
+import type { Executar } from '../estado/useQuadro';
+import { Botao } from './Botao';
+import { BotaoDeAcesso } from './BotaoDeAcesso';
+import { useCores } from './tema';
+import { Texto } from './Texto';
+
+function descreverCacada({ placa, nome, observacao, moedas, exp, nivelMinimo }: ItemDaLiga) {
+  return [
+    NOMES_DAS_PLACAS[placa],
+    observacao ? `${nome} (${observacao})` : nome,
+    contar(moedas, 'moeda', 'moedas'),
+    `${formatarNumero(exp)} EXP`,
+    ...(nivelMinimo ? [`Nv. ${nivelMinimo}+`] : []),
+  ].join(' · ');
+}
+
+export interface PropsDaLinhaDeInstancia {
+  instancia: Instancia;
+  registro: RegistroDeInstancia | undefined;
+  liga: Estado['liga'];
+  /** Horário do início do dia do jogo: muda uma vez por dia, então não redesenha à toa. */
+  hoje: number;
+  situacao: string;
+  emEspera: boolean;
+  acessoLiberado: boolean;
+  nivelDoPersonagem: number;
+  foraDoNivel: boolean;
+  telaLarga: boolean;
+  executar: Executar;
+}
+
+export const LinhaDeInstancia = memo(function LinhaDeInstancia({
+  instancia,
+  registro,
+  liga,
+  hoje,
+  situacao,
+  emEspera,
+  acessoLiberado,
+  nivelDoPersonagem,
+  foraDoNivel,
+  telaLarga,
+  executar,
+}: PropsDaLinhaDeInstancia) {
+  const cores = useCores();
+  /** Só existe enquanto a pessoa digita; depois de registrar, volta a mostrar o último ganho. */
+  const [rascunho, definirRascunho] = useState<string | null>(null);
+  const [trocasAbertas, definirTrocasAbertas] = useState(false);
+  const { id, nome, nivel, episodio, modo, consumivel, acesso, premio } = instancia;
+  const cacadas = cacadasDaInstancia(id);
+  const trocas = trocasDaInstancia(id);
+  const disponivel = !emEspera && !foraDoNivel;
+  const detalhes = [
+    episodio && `EP ${episodio}`,
+    modo,
+    consumivel && `Requer ${consumivel}`,
+  ].filter(Boolean);
+
+  const registrar = () => {
+    executar({ tipo: 'registrar', id, ganho: Number(rascunho ?? registro?.ultimoGanho ?? 0) });
+    definirRascunho(null);
+  };
+
+  return (
+    <View
+      style={[
+        estilos.linha,
+        {
+          borderColor: cores.linha,
+          backgroundColor: emEspera ? cores.marcado : cores.fundo,
+          opacity: foraDoNivel ? 0.6 : 1,
+        },
+      ]}
+    >
+      <View style={[estilos.dados, telaLarga && estilos.emColunas]}>
+        <View style={telaLarga && estilos.colunaDoNome}>
+          <Texto forte suave={emEspera}>{`${nome} · Nv. ${nivel}`}</Texto>
+          {detalhes.length ? (
+            <Texto tamanho={13} suave>
+              {detalhes.join(' · ')}
+            </Texto>
+          ) : null}
+          {acesso ? (
+            <BotaoDeAcesso
+              acesso={acesso}
+              liberado={acessoLiberado}
+              aoPressionar={() => executar({ tipo: 'alternarAcesso', acesso })}
+            />
+          ) : null}
+        </View>
+        <View style={telaLarga && estilos.coluna}>
+          <Texto>{descreverRetorno(instancia)}</Texto>
+          <Texto tamanho={13} forte={disponivel} style={{ color: disponivel ? cores.carimbo : cores.suave }}>
+            {situacao}
+          </Texto>
+        </View>
+        <View style={telaLarga && estilos.coluna}>
+          <Texto>{premio}</Texto>
+          {registro?.vezes ? (
+            <Texto tamanho={13} suave>
+              {contar(registro.vezes, 'vez', 'vezes')}
+              {registro.totalGanho ? ` · total ${formatarNumero(registro.totalGanho)}` : ''}
+            </Texto>
+          ) : null}
+        </View>
+        <View style={[estilos.registro, telaLarga && estilos.registroNaColuna]}>
+          {instancia.premioContavel ? (
+            <TextInput
+              aria-label={`Ganho por vez em ${nome}`}
+              value={rascunho ?? (registro?.ultimoGanho ? String(registro.ultimoGanho) : '')}
+              onChangeText={(texto) => definirRascunho(texto.replace(/\D/g, ''))}
+              onSubmitEditing={registrar}
+              placeholder={premio === 'EXP' ? 'EXP' : 'Qtd.'}
+              placeholderTextColor={cores.suave}
+              keyboardType="number-pad"
+              maxLength={12}
+              style={[estilos.ganho, { color: cores.texto, borderColor: cores.linha }]}
+            />
+          ) : null}
+          <Botao
+            titulo="Registrar"
+            descricao={`Registrar ${nome}`}
+            destaque
+            aoPressionar={registrar}
+          />
+          <Pressable
+            role="button"
+            aria-label={`Não quero fazer: ${nome}`}
+            hitSlop={8}
+            onPress={() => executar({ tipo: 'tirarDaLista', id })}
+            style={estilos.tirar}
+          >
+            <Texto suave>✕</Texto>
+          </Pressable>
+        </View>
+      </View>
+      {cacadas.length ? (
+        <View style={estilos.liga}>
+          {cacadas.map((cacada) => (
+            <Botao
+              key={cacada.id}
+              titulo={descreverCacada(cacada)}
+              ligado={feitaHoje(cacada, liga, hoje)}
+              desativado={!!nivelDoPersonagem && nivelDoPersonagem < cacada.nivelMinimo}
+              aoPressionar={() => executar({ tipo: 'alternarCacada', id: cacada.id })}
+            />
+          ))}
+        </View>
+      ) : null}
+      {trocas.length ? (
+        <View>
+          <Pressable
+            role="button"
+            aria-expanded={trocasAbertas}
+            onPress={() => definirTrocasAbertas(!trocasAbertas)}
+            style={estilos.abrirTrocas}
+          >
+            <Texto tamanho={13} suave forte>
+              {`${trocasAbertas ? '▾' : '▸'} Trocar itens por moedas (${trocas.length})`}
+            </Texto>
+          </Pressable>
+          {trocasAbertas ? (
+            <View style={estilos.liga}>
+              {trocas.map((troca) => {
+                const vezes = liga[troca.id]?.vezes;
+                return (
+                  <Botao
+                    key={troca.id}
+                    titulo={`${troca.nome} · ${contar(troca.moedas, 'moeda', 'moedas')}${vezes ? ` · ${vezes}×` : ''}`}
+                    aoPressionar={() => executar({ tipo: 'trocarItem', id: troca.id })}
+                  />
+                );
+              })}
+            </View>
+          ) : null}
+        </View>
+      ) : null}
+    </View>
+  );
+});
+
+const estilos = StyleSheet.create({
+  linha: { borderBottomWidth: 1, paddingVertical: 8, paddingHorizontal: 8, gap: 6 },
+  dados: { gap: 4 },
+  emColunas: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  colunaDoNome: { flex: 1.3 },
+  coluna: { flex: 1 },
+  registro: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  registroNaColuna: { justifyContent: 'flex-end', minWidth: 216 },
+  ganho: {
+    width: 84,
+    minHeight: 40,
+    paddingHorizontal: 8,
+    borderWidth: 1,
+    borderRadius: 8,
+    fontSize: 16,
+  },
+  tirar: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
+  liga: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  abrirTrocas: { minHeight: 32, justifyContent: 'center' },
+});
