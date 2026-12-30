@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setStringAsync } from 'expo-clipboard';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import App from '../App';
 import { CHAVE, CHAVE_ANTIGA } from '../src/estado/armazenamento';
@@ -73,6 +74,27 @@ it('avisa quando não consegue salvar', async () => {
   await waitFor(() => expect(screen.getByText('Não consegui salvar neste aparelho.')).toBeTruthy());
 });
 
+it('tenta salvar de novo sozinho depois de uma falha', async () => {
+  jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('sem espaço'));
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  await avancar(500);
+  expect(screen.getByText('Não consegui salvar neste aparelho.')).toBeTruthy();
+  await avancar(30_000);
+  expect((await salvo()).marcacoes).toEqual({ '100-filtro-dos-sonhos': 1 });
+  expect(screen.queryByText('Não consegui salvar neste aparelho.')).toBeNull();
+});
+
+it('salva na hora ao sair do app, sem esperar', async () => {
+  const ouvir = jest.spyOn(AppState, 'addEventListener');
+  await abrir();
+  await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+  expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+  const mudarSituacao = ouvir.mock.calls.at(-1)?.[1] as (situacao: AppStateStatus) => void;
+  await act(async () => mudarSituacao('background'));
+  expect((await salvo()).marcacoes).toEqual({ '100-filtro-dos-sonhos': 1 });
+});
+
 it('zera as diárias às 4h com o app aberto', async () => {
   await abrir();
   await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
@@ -110,6 +132,36 @@ it('tira uma missão da lista e adiciona de volta', async () => {
   expect(screen.queryByRole('checkbox', { name: 'Filtro dos Sonhos, nível 100' })).toBeNull();
   await tocar('button', 'Adicionar de volta: Filtro dos Sonhos');
   expect(screen.getByText(/117 na lista$/)).toBeTruthy();
+});
+
+it('"Não quero fazer" recolhe por grupo e devolve tudo de uma vez', async () => {
+  await abrir();
+  await tocar('button', 'Não quero fazer: Filtro dos Sonhos');
+  await tocar('button', 'Não quero fazer: Dragões de Fogo');
+  await tocar('button', 'Nível 100, 2 missões');
+  expect(screen.queryByText('30 Pesadelo Sombrio')).toBeNull();
+  await tocar('button', 'Nível 100, 2 missões');
+  expect(screen.getByText('30 Pesadelo Sombrio')).toBeTruthy();
+  await tocar('button', 'Adicionar todas');
+  expect(screen.getByText(/117 na lista$/)).toBeTruthy();
+  expect(screen.queryByText(/Não quero fazer \(/)).toBeNull();
+});
+
+it('fora da lista, a instância mostra a caçada da Liga, mas não registra', async () => {
+  await abrir();
+  await tocar('tab', 'Instâncias');
+  await tocar('button', 'Não quero fazer: Vila dos Porings');
+  expect(screen.getByText(/^Liga C · 1 Rei Poring/)).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Registrar Vila dos Porings' })).toBeNull();
+});
+
+it('fecha a caixa de seleção sem escolher nada', async () => {
+  await abrir();
+  await tocar('button', /^Ordem: /);
+  expect(screen.getByRole('menuitem', { name: 'Maior EXP' })).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Fechar'));
+  expect(screen.queryByRole('menuitem', { name: 'Maior EXP' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Ordem: Ordem do wiki' })).toBeTruthy();
 });
 
 it('registra uma instância e mostra quando ela volta', async () => {

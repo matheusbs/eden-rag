@@ -1,5 +1,5 @@
 import { LIGA } from '../src/dados/catalogo';
-import { lerEstadoSalvo } from '../src/dominio/estado';
+import { lerEstadoSalvo, lerInteiro } from '../src/dominio/estado';
 import { AGORA, criarEstado } from './apoio';
 
 const ler = (valor: unknown) => lerEstadoSalvo(valor, AGORA);
@@ -90,4 +90,23 @@ it('traz o dia da semanal do formato antigo, de quando só havia uma', () => {
   const antigo = { marcacoes: { [id]: 1 }, diaDaSemanal: diaAtual - 3, diaAtual };
   expect(ler(antigo).diasDasSemanais).toEqual({ [id]: diaAtual - 3 });
   expect(ler({ ...antigo, marcacoes: {} }).diasDasSemanais).toEqual({});
+});
+
+describe('lerInteiro', () => {
+  it.each([
+    ['nulo', null, 0],
+    ['ausente', undefined, 0],
+    ['texto vazio', '', 0],
+    ['texto qualquer', 'abc', 0],
+    ['lista', [5], 0],
+    ['infinito', Infinity, 0],
+    ['NaN', NaN, 0],
+    ['negativo', -3, 0],
+    ['texto com número', '42', 42],
+    ['quebrado', 9.99, 9],
+    ['no limite', 100, 100],
+    ['acima do limite', 101, 100],
+  ])('%s', (_, valor, esperado) => {
+    expect(lerInteiro(valor, 100)).toBe(esperado);
+  });
 });
