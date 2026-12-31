@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { INSTANCIAS, MISSOES_DE_ACESSO, TODAS_AS_MISSOES } from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
 import {
   LIMITE_DE_PERSONAGENS,
@@ -12,33 +11,22 @@ import {
   type Elenco,
 } from '../dominio/elenco';
 import { NIVEL_MAXIMO } from '../dominio/estado';
-import { nivelPermite } from '../dominio/requisitos';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
-import { t, traduzirNome, traduzirOpcoes } from '../idioma/idioma';
+import { t, traduzirOpcoes } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
+import { acessosDoNivel, ListaDeAcessos } from './ListaDeAcessos';
 import { ModalDeConfirmacao } from './ModalDeConfirmacao';
 import { Seletor } from './Seletor';
 import { SeletorDeIdioma } from './SeletorDeIdioma';
 import { FONTES, RAIO, useAlturaDoControle, useCores, useTemPainel } from './tema';
-import { Texto } from './Texto';
 
 const OPCOES_DE_CLASSE = [
   { valor: '', nome: 'Classe' },
   ...[...CLASSES.keys()].map((classe) => ({ valor: classe, nome: classe })),
 ];
-
-/** Missões de acesso que fazem diferença no nível da pessoa. */
-function acessosDoNivel(estado: Estado): string[] {
-  const uteis = new Set(
-    [...INSTANCIAS, ...TODAS_AS_MISSOES]
-      .filter((i) => !estado.foraDaLista.includes(i.id) && nivelPermite(i, estado.personagem.nivel))
-      .map(({ acesso }) => acesso),
-  );
-  return MISSOES_DE_ACESSO.filter((acesso) => uteis.has(acesso));
-}
 
 interface Props {
   elenco: Elenco;
@@ -147,19 +135,7 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
     </>
   );
   const listaDeAcessos = acessosAbertos ? (
-    <View style={estilos.acessos}>
-      <Texto suave style={estilos.explicacao}>
-        {t('Missões de acesso que você já fez. Aparecem só as que o seu nível permite.')}
-      </Texto>
-      {acessos.map((acesso) => (
-        <Botao
-          key={acesso}
-          titulo={traduzirNome(acesso)}
-          ligado={personagem.acessos.includes(acesso)}
-          aoPressionar={() => executar({ tipo: 'alternarAcesso', acesso })}
-        />
-      ))}
-    </View>
+    <ListaDeAcessos acessos={acessos} feitos={personagem.acessos} executar={executar} />
   ) : null;
   const campoDoNome = (
     <TextInput
@@ -253,8 +229,6 @@ const estilos = StyleSheet.create({
   flexivel: { flex: 1 },
   edicao: { flexGrow: 0, maxHeight: 320 },
   camposDaEdicao: { gap: 8 },
-  acessos: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  explicacao: { width: '100%' },
   nome: {
     paddingHorizontal: 12,
     borderWidth: 1,

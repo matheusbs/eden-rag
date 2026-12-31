@@ -43,38 +43,38 @@ export function ehInstancia(item: Missao | Instancia): item is Instancia {
   return 'retorno' in item;
 }
 
-/** Texto pesquisável de cada item, montado uma vez só. */
-const textoDeBusca = new Map<string, string>();
-for (const { itens } of Object.values(GRUPOS).flat()) {
-  for (const item of itens) {
-    const partes = ehInstancia(item)
-      ? [
-          item.nome,
-          item.premio,
-          item.acesso,
-          item.consumivel,
-          item.episodio && `ep ${item.episodio}`,
-          item.modo,
-          ...ligaDaInstancia(item.id).map(({ nome }) => nome),
-        ]
-      : [
-          item.nome,
-          item.detalhe,
-          item.local,
-          item.npc,
-          item.posicao,
-          item.acesso,
-          ...(item.objetivos ?? []),
-          ...(item.recompensas ?? []),
-          ...(item.recompensasPremium ?? []),
-        ];
-    textoDeBusca.set(
-      item.id,
-      normalizar(
-        partes.flatMap((parte) => (parte ? [nomeEmTodosOsIdiomas(String(parte))] : [])).join(' '),
-      ),
-    );
-  }
+const textosDeBusca = new Map<string, string>();
+
+/** Texto pesquisável de um item nos três idiomas, montado só na primeira busca. */
+function textoDeBusca(item: Missao | Instancia): string {
+  const pronto = textosDeBusca.get(item.id);
+  if (pronto !== undefined) return pronto;
+  const partes = ehInstancia(item)
+    ? [
+        item.nome,
+        item.premio,
+        item.acesso,
+        item.consumivel,
+        item.episodio && `ep ${item.episodio}`,
+        item.modo,
+        ...ligaDaInstancia(item.id).map(({ nome }) => nome),
+      ]
+    : [
+        item.nome,
+        item.detalhe,
+        item.local,
+        item.npc,
+        item.posicao,
+        item.acesso,
+        ...(item.objetivos ?? []),
+        ...(item.recompensas ?? []),
+        ...(item.recompensasPremium ?? []),
+      ];
+  const texto = normalizar(
+    partes.flatMap((parte) => (parte ? [nomeEmTodosOsIdiomas(parte)] : [])).join(' '),
+  );
+  textosDeBusca.set(item.id, texto);
+  return texto;
 }
 
 const idsPorPlaca = new Map<string, Set<string>>();
@@ -155,7 +155,7 @@ export function montarSecoes(estado: Estado, filtros: Filtros, agora: number): S
       (item) =>
         !foraDaLista.has(item.id) &&
         combinaComPersonagem(item, estado) &&
-        (!busca || !!textoDeBusca.get(item.id)?.includes(busca)) &&
+        (!busca || textoDeBusca(item).includes(busca)) &&
         (ehInstancia(item)
           ? instanciaPassa(item, filtros, estado, agora)
           : missaoPassa(item, filtros, estado)),

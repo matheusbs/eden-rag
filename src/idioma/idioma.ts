@@ -30,21 +30,19 @@ export function definirIdioma(idioma: Idioma): void {
   for (const avisar of ouvintes) avisar();
 }
 
-/** Redesenha quem usa quando o idioma muda. */
-export function useIdioma(): Idioma {
-  return useSyncExternalStore(
-    (avisar) => {
-      ouvintes.add(avisar);
-      return () => ouvintes.delete(avisar);
-    },
-    idiomaAtual,
-    idiomaAtual,
-  );
+function assinar(avisar: () => void): () => void {
+  ouvintes.add(avisar);
+  return () => ouvintes.delete(avisar);
 }
 
-function procurar(traducoes: Traducoes, texto: string): string | undefined {
-  if (atual === 'pt' || !Object.hasOwn(traducoes, texto)) return undefined;
-  return traducoes[texto][atual === 'en' ? 0 : 1];
+/** Redesenha quem usa quando o idioma muda. */
+export function useIdioma(): Idioma {
+  return useSyncExternalStore(assinar, idiomaAtual, idiomaAtual);
+}
+
+function procurar(traducoes: Traducoes, texto: string, idioma: Idioma): string | undefined {
+  if (idioma === 'pt' || !Object.hasOwn(traducoes, texto)) return undefined;
+  return traducoes[texto][idioma === 'en' ? 0 : 1];
 }
 
 /**
@@ -52,58 +50,62 @@ function procurar(traducoes: Traducoes, texto: string): string | undefined {
  * `t('{0} de {1}', feitas, total)`. Sem tradução, fica em português.
  */
 export function t(texto: string, ...valores: (string | number)[]): string {
-  return (procurar(TEXTOS, texto) ?? texto).replace(/\{(\d)\}/g, (_, posicao: string) =>
+  return (procurar(TEXTOS, texto, atual) ?? texto).replace(/\{(\d)\}/g, (_, posicao: string) =>
     String(valores[Number(posicao)]),
   );
 }
 
-const E = { pt: ' e ', en: ' and ', es: ' y ' };
-const ITEM = { pt: '(item)', en: '(item)', es: '(objeto)' };
-const andar = (numero: string) => (atual === 'en' ? `${numero}F` : `${numero}.º piso`);
+/** Pedaços fixos dos nomes compostos. */
+const PARTES = {
+  pt: { e: 'e', nivel: 'Nível', nv: 'Nv.', ate: 'a', monstrosEm: 'monstros em', item: '(item)' },
+  en: { e: 'and', nivel: 'Level', nv: 'Lv.', ate: 'to', monstrosEm: 'monsters in', item: '(item)' },
+  es: { e: 'y', nivel: 'Nivel', nv: 'Nv.', ate: 'a', monstrosEm: 'monstruos en', item: '(objeto)' },
+};
+
+function traduzirPara(idioma: Idioma, texto: string): string {
+  if (idioma === 'pt') return texto;
+  const direto = procurar(NOMES, texto, idioma) ?? procurar(TEXTOS, texto, idioma);
+  if (direto !== undefined) return direto;
+
+  const traduzir = (parte: string) => traduzirPara(idioma, parte);
+  const { e, nivel, nv, ate, monstrosEm, item } = PARTES[idioma];
+
+  if (texto.includes(' + ')) return texto.split(' + ').map(traduzir).join(' + ');
+  const partes = texto.split(/(?:, | e )(?=\d+ \S)/);
+  if (partes.length > 1) {
+    const ultima = traduzir(partes.pop()!);
+    return `${partes.map(traduzir).join(', ')} ${e} ${ultima}`;
+  }
+  let achado = /^(.+) · Nv\. (\d+)$/.exec(texto);
+  if (achado) return `${traduzir(achado[1])} · ${nv} ${achado[2]}`;
+  achado = /^Nível (\d+)(?: a (\d+))?$/.exec(texto);
+  if (achado) return `${nivel} ${achado[1]}${achado[2] ? ` ${ate} ${achado[2]}` : ''}`;
+  achado = /^Agência: (.+)$/.exec(texto);
+  if (achado) return traduzir(achado[1]);
+  achado = /^monstros em (.+)$/.exec(texto);
+  if (achado) return `${monstrosEm} ${achado[1]}`;
+  achado = /^(\d[\d.]*) (.+)$/.exec(texto);
+  if (achado) return `${achado[1]} ${traduzir(achado[2])}`;
+  achado = /^(.+) \(item\)$/.exec(texto);
+  if (achado) return `${traduzir(achado[1])} ${item}`;
+  achado = /^(.+?) \((.+)\)$/.exec(texto);
+  if (achado) return `${traduzir(achado[1])} (${traduzir(achado[2])})`;
+  achado = /^(.+) (\d+)º (?:piso|andar)$/.exec(texto);
+  if (achado) {
+    const andar = idioma === 'en' ? `${achado[2]}F` : `${achado[2]}.º piso`;
+    return `${traduzir(achado[1])} ${andar}`;
+  }
+  return texto;
+}
 
 /** Traduz um dado do jogo, inclusive os compostos, como "30 Pesadelo Sombrio" ou "Rudus 3º andar". */
 export function traduzirNome(texto: string): string {
-  if (atual === 'pt') return texto;
-  const direto = procurar(NOMES, texto) ?? procurar(TEXTOS, texto);
-  if (direto !== undefined) return direto;
-
-  if (texto.includes(' + ')) return texto.split(' + ').map(traduzirNome).join(' + ');
-  const partes = texto.split(/(?:, | e )(?=\d+ \S)/);
-  if (partes.length > 1) {
-    const traduzidas = partes.map(traduzirNome);
-    const ultima = traduzidas.pop();
-    return traduzidas.join(', ') + E[atual] + ultima;
-  }
-  let achado = /^(.+) · Nv\. (\d+)$/.exec(texto);
-  if (achado) return t('{0} · Nv. {1}', traduzirNome(achado[1]), achado[2]);
-  achado = /^Nível (\d+)(?: a (\d+))?$/.exec(texto);
-  if (achado) {
-    const ate = achado[2] ? ` ${atual === 'en' ? 'to' : 'a'} ${achado[2]}` : '';
-    return `${atual === 'en' ? 'Level' : 'Nivel'} ${achado[1]}${ate}`;
-  }
-  achado = /^Agência: (.+)$/.exec(texto);
-  if (achado) return traduzirNome(achado[1]);
-  achado = /^monstros em (.+)$/.exec(texto);
-  if (achado) return `${atual === 'en' ? 'monsters in' : 'monstruos en'} ${achado[1]}`;
-  achado = /^(\d[\d.]*º?) (.+)$/.exec(texto);
-  if (achado && !achado[1].endsWith('º')) return `${achado[1]} ${traduzirNome(achado[2])}`;
-  if (texto.endsWith(' (item)')) return `${traduzirNome(texto.slice(0, -7))} ${ITEM[atual]}`;
-  achado = /^(.+?) \((.+)\)$/.exec(texto);
-  if (achado) return `${traduzirNome(achado[1])} (${traduzirNome(achado[2])})`;
-  achado = /^(.+) (\d+)º (?:piso|andar)$/.exec(texto);
-  if (achado) return `${traduzirNome(achado[1])} ${andar(achado[2])}`;
-  return texto;
+  return traduzirPara(atual, texto);
 }
 
 /** Todas as versões de um nome, para a busca achar em qualquer idioma. */
 export function nomeEmTodosOsIdiomas(texto: string): string {
-  const antes = atual;
-  const versoes = IDIOMAS.map(({ valor }) => {
-    atual = valor;
-    return traduzirNome(texto);
-  });
-  atual = antes;
-  return [...new Set(versoes)].join(' ');
+  return [...new Set(IDIOMAS.map(({ valor }) => traduzirPara(valor, texto)))].join(' ');
 }
 
 /** Traduz os nomes de uma lista de opções fixa. */

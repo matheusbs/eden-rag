@@ -26,6 +26,7 @@ import type { Aba, AbaDeMissao, Bonus, Estado, Personagem } from './tipos';
 
 export type Acao =
   | { tipo: 'tique' }
+  | { tipo: 'limparMensagem' }
   | { tipo: 'mudarAba'; aba: Aba }
   | { tipo: 'marcar'; ids: string[]; cumprida: boolean }
   | { tipo: 'alternarDobro'; id: string }
@@ -318,6 +319,8 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
   switch (acao.tipo) {
     case 'tique':
       return quadro;
+    case 'limparMensagem':
+      return quadro.mensagem ? { ...quadro, mensagem: '' } : quadro;
     case 'mudarAba':
       return mudar(quadro, { aba: acao.aba }, '');
     case 'marcar':

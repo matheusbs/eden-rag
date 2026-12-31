@@ -10,21 +10,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ABAS, itensDaAba } from '../dados/catalogo';
 import { AGENTE_JOEL, ENTRADAS } from '../dados/entradas';
-import { calcularExp } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
 import {
   ehInstancia,
-  estaDisponivel,
   montarSecoes,
   retornoDaInstancia,
   SEM_FILTROS,
   type Filtros,
   type Secao,
 } from '../dominio/listagem';
-import { NIVEL_MAXIMO } from '../dominio/estado';
 import { acessoLiberado, nivelPermite, resumirLiberados } from '../dominio/requisitos';
-import { diaDoJogo, formatarRetorno, inicioDoDia } from '../dominio/tempo';
-import { formatarNumero } from '../dominio/texto';
+import { descreverSituacao, resumirGrupo } from '../dominio/situacao';
+import { diaDoJogo, inicioDoDia } from '../dominio/tempo';
 import type { Estado, Instancia, Missao } from '../dominio/tipos';
 import { useQuadro } from '../estado/useQuadro';
 import { t, traduzirNome, useIdioma } from '../idioma/idioma';
@@ -45,48 +42,6 @@ import { Texto } from './Texto';
 import type { PropsDoTopo } from './topo';
 import { TopoCompacto } from './TopoCompacto';
 import { Vidro } from './Vidro';
-
-function descreverSituacao(instancia: Instancia, volta: number, nivel: number, agora: number) {
-  if (volta) return t('Volta {0}', formatarRetorno(volta, agora));
-  if (nivelPermite(instancia, nivel)) return t('Disponível');
-  return nivel < instancia.nivel
-    ? t('A partir do nível {0}', instancia.nivel)
-    : t('Só até o nível {0}', instancia.nivelMaximo ?? NIVEL_MAXIMO);
-}
-
-function resumirGrupo({ grupo }: Secao, estado: Estado, agora: number): string {
-  const considerados = grupo.itens.filter(
-    ({ id }) => !estado.foraDaLista.includes(id) || estado.marcacoes[id],
-  );
-  if (grupo.aba === 'instancias') {
-    const instancias = considerados.filter(ehInstancia);
-    const disponiveis = instancias.filter((i) => estaDisponivel(i, estado, agora)).length;
-    const vezes = grupo.itens.reduce(
-      (soma, { id }) => soma + (estado.registros[id]?.vezes ?? 0),
-      0,
-    );
-    return t(
-      '{0} de {1} disponíveis · {2} registros',
-      disponiveis,
-      instancias.length,
-      formatarNumero(vezes),
-    );
-  }
-  const bonus = estado.bonus[grupo.aba];
-  const missoes = grupo.itens as Missao[];
-  let cumpridas = 0;
-  let expBase = 0;
-  for (const missao of missoes) {
-    const marcacao = estado.marcacoes[missao.id];
-    if (!marcacao) continue;
-    cumpridas++;
-    expBase += calcularExp(missao, marcacao, bonus).base;
-  }
-  const progresso = t('{0} de {1}', cumpridas, considerados.length);
-  return missoes.some((missao) => missao.expBase)
-    ? t('{0} · {1} de EXP base', progresso, formatarNumero(expBase))
-    : progresso;
-}
 
 function situacaoDaCaixa(ids: string[], marcacoes: Estado['marcacoes']): SituacaoDaCaixa {
   const marcados = ids.filter((id) => marcacoes[id]).length;
@@ -139,6 +94,11 @@ export function Quadro() {
     ultimaTocada.current = null;
     lista.current?.getScrollResponder()?.scrollTo({ y: 0, animated: false });
   }, [aba, elenco.ativo]);
+
+  // A última mensagem foi escrita no idioma anterior.
+  useEffect(() => {
+    executar({ tipo: 'limparMensagem' });
+  }, [idioma, executar]);
 
   const aoMarcar = useCallback(
     (id: string, emIntervalo: boolean) => {
@@ -292,7 +252,7 @@ export function Quadro() {
                 <>
                   <CabecalhoDeGrupo
                     nome={traduzirNome(section.grupo.nome)}
-                    resumo={resumirGrupo(section, estado, agora)}
+                    resumo={resumirGrupo(section.grupo, estado, agora)}
                     aberto={section.aberta}
                     aoAlternar={() => {
                       if (!filtros.busca) executar({ tipo: 'alternarGrupo', id: section.grupo.id });
