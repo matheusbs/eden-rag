@@ -7,10 +7,17 @@ import App from '../App';
 import { CHAVE, CHAVE_ANTIGA } from '../src/estado/armazenamento';
 import { AGORA, criarEstado, horario } from './apoio';
 
+function usarLargura(width: number) {
+  jest
+    .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+    .mockReturnValue({ width, height: 800, scale: 1, fontScale: 1 });
+}
+
 beforeEach(async () => {
   jest.useFakeTimers({ now: AGORA });
   await AsyncStorage.clear();
   jest.clearAllMocks();
+  usarLargura(1600);
 });
 
 afterEach(() => {
@@ -26,6 +33,10 @@ async function abrir() {
 const avancar = (tempo: number) => act(async () => jest.advanceTimersByTime(tempo));
 const tocar = (papel: 'checkbox' | 'button' | 'tab', nome: string | RegExp) =>
   fireEvent.press(screen.getByRole(papel, { name: nome }));
+async function escolher(caixa: RegExp, nome: string) {
+  await tocar('button', caixa);
+  await fireEvent.press(screen.getByRole('menuitem', { name: nome }));
+}
 async function escolherPersonagem(nome: string) {
   await tocar('button', /^Personagem: /);
   await fireEvent.press(screen.getByRole('menuitem', { name: nome }));
@@ -187,6 +198,7 @@ it('buscar mostra só o que combina e avisa quando não acha', async () => {
 it('2× dobra a EXP, e o manual e a biscoiteira se somam', async () => {
   await abrir();
   await tocar('button', 'EXP em dobro pelo Modo História: Filtro dos Sonhos');
+  await tocar('button', /^Bônus de EXP/);
   await tocar('button', /^Manual de EXP de base/);
   await fireEvent.press(screen.getByRole('menuitem', { name: '+100%' }));
   await tocar('button', 'Kafra dos Biscoitos: +5% de EXP de classe');
@@ -198,6 +210,7 @@ it('2× dobra a EXP, e o manual e a biscoiteira se somam', async () => {
 
 it('aceita um bônus de servidor fora das opções prontas', async () => {
   await abrir();
+  await tocar('button', /^Bônus de EXP/);
   await tocar('button', /^Bônus do servidor Freya/);
   await fireEvent.press(screen.getByRole('menuitem', { name: 'Outro' }));
   await fireEvent.changeText(screen.getByLabelText('Bônus do servidor em porcentagem'), '25');
@@ -218,7 +231,7 @@ it('marcar o grupo recolhe, e limpar pode ser desfeito', async () => {
 
 it('os filtros de uma aba não passam para a outra', async () => {
   await abrir();
-  await tocar('button', 'Nv. 130 a 190');
+  await escolher(/^Faixa: /, 'Nv. 130 a 190');
   await tocar('button', 'Só pendentes');
   expect(await screen.findByText(/33 na lista$/)).toBeTruthy();
   await tocar('tab', 'Além do Limite');
@@ -332,7 +345,7 @@ it('troca de personagem sem perder o que cada um tinha, nem ao reabrir', async (
   await fireEvent.changeText(screen.getByLabelText('Nível de base'), '165');
   await avancar(600);
   await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
-  await tocar('button', 'Editar o nome do personagem');
+  await tocar('button', 'Editar o personagem');
   await fireEvent.changeText(screen.getByLabelText('Nome do personagem'), 'Matador');
 
   await tocar('button', 'Criar outro personagem');
@@ -375,18 +388,13 @@ it('nas cavernas ilusionais, mostra a entrada até liberar o acesso e filtra a A
   expect(screen.getByText('Missão de acesso: Anciã Sanyul')).toBeTruthy();
   await tocar('button', 'Já tenho acesso: Ilusão da Lua · Nv. 100');
   expect(screen.queryByText('Missão de acesso: Anciã Sanyul')).toBeNull();
-  await tocar('button', 'Agência Ilusional');
+  await escolher(/^Faixa: /, 'Agência Ilusional');
   expect(await screen.findByText(/9 na lista$/)).toBeTruthy();
   await tocar('button', 'Marcar toda a lista');
   expect(screen.getByText('214.500.000')).toBeTruthy();
 });
 
 describe('no computador, com o painel lateral', () => {
-  beforeEach(() => {
-    const janela = { width: 1600, height: 900, scale: 1, fontScale: 1 };
-    jest.spyOn(jest.requireActual('react-native'), 'useWindowDimensions').mockReturnValue(janela);
-  });
-
   it('separa os blocos e deixa as ações junto da lista', async () => {
     await abrir();
     expect(screen.getByText('Personagem')).toBeTruthy();
@@ -411,5 +419,83 @@ describe('no computador, com o painel lateral', () => {
     expect(await screen.findByText(/2 na lista$/)).toBeTruthy();
     await tocar('button', 'Limpar filtros');
     expect(await screen.findByText(/117 na lista$/)).toBeTruthy();
+  });
+});
+
+describe('no celular', () => {
+  beforeEach(() => usarLargura(390));
+
+  async function abrirNoCelular() {
+    await render(<App />);
+    await screen.findByRole('tab', { name: 'Grupo do Éden' });
+  }
+
+  it('começa só com o essencial e abre os detalhes do progresso', async () => {
+    await abrirNoCelular();
+    await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+    expect(screen.getByText('1 de 117')).toBeTruthy();
+    expect(screen.queryByText('EXP classe')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Linha da classe/ })).toBeNull();
+    await tocar('button', 'Progresso: 1 de 117 missões cumpridas');
+    expect(screen.getByText('EXP classe')).toBeTruthy();
+  });
+
+  it('os filtros abrem embaixo, e o botão diz quantos estão valendo', async () => {
+    await abrirNoCelular();
+    await tocar('button', 'Filtros');
+    await tocar('button', 'Só pendentes');
+    await tocar('button', 'Pronto');
+    expect(screen.queryByRole('button', { name: 'Só pendentes' })).toBeNull();
+    await tocar('button', 'Filtros (1)');
+    await tocar('button', 'Limpar filtros');
+    await fireEvent.press(screen.getByLabelText('Fechar Filtros'));
+    expect(screen.getByRole('button', { name: 'Filtros' })).toBeTruthy();
+  });
+
+  it('o botão de bônus mostra o que está valendo', async () => {
+    await abrirNoCelular();
+    await tocar('button', 'Bônus');
+    await tocar('button', 'Kafra dos Biscoitos: +5% de EXP de classe');
+    await tocar('button', 'Pronto');
+    expect(screen.getByRole('button', { name: 'Bônus +5%' })).toBeTruthy();
+  });
+
+  it('nas instâncias, o bônus dá lugar à Liga', async () => {
+    await abrirNoCelular();
+    await tocar('tab', 'Instâncias');
+    await tocar('button', 'Liga');
+    expect(screen.getByText(/^Hoje: 0 de 50 missões/)).toBeTruthy();
+  });
+
+  it('avisa o que aconteceu, some sozinho e repete na ação seguinte', async () => {
+    const aviso = 'Foi para “Não quero fazer”, no fim da lista.';
+    await abrirNoCelular();
+    await tocar('button', 'Não quero fazer: Filtro dos Sonhos');
+    expect(screen.getByText(aviso)).toBeTruthy();
+    await avancar(4000);
+    expect(screen.queryByText(aviso)).toBeNull();
+    await tocar('button', 'Não quero fazer: Dragões de Fogo');
+    expect(screen.getByText(aviso)).toBeTruthy();
+    await tocar('checkbox', 'Pobre Palhaço, nível 100');
+    expect(screen.queryByText(aviso)).toBeNull();
+  });
+
+  it('classe, novo personagem e reset ficam no botão de editar', async () => {
+    await abrirNoCelular();
+    await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+    await tocar('button', 'Editar o personagem');
+    expect(screen.getByRole('button', { name: /^Linha da classe/ })).toBeTruthy();
+    await tocar('button', 'Resetar tudo');
+    await tocar('button', 'Confirmar: Apagar tudo de Personagem 1, sem volta');
+    expect(await screen.findByText('0 de 117')).toBeTruthy();
+    expect(screen.queryByLabelText('Nome do personagem')).toBeNull();
+  });
+
+  it('avisa quando não consegue salvar', async () => {
+    jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('sem espaço'));
+    await abrirNoCelular();
+    await tocar('checkbox', 'Filtro dos Sonhos, nível 100');
+    await avancar(500);
+    expect(await screen.findByText('Não consegui salvar neste aparelho.')).toBeTruthy();
   });
 });

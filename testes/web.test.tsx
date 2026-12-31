@@ -15,6 +15,9 @@ let ouvintes: Set<Ouvinte>;
 beforeEach(async () => {
   jest.useFakeTimers({ now: AGORA });
   jest.replaceProperty(Platform, 'OS', 'web');
+  jest
+    .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+    .mockReturnValue({ width: 1600, height: 800, scale: 1, fontScale: 1 });
   ouvintes = new Set();
   // O ambiente dos testes é o do celular, que não tem os eventos do navegador.
   Object.assign(window, {

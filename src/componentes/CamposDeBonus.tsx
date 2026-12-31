@@ -1,4 +1,4 @@
-import { useContext, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BONUS_MAXIMO_DO_SERVIDOR } from '../dominio/estado';
@@ -7,10 +7,7 @@ import type { AbaDeMissao, Bonus } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { Botao } from './Botao';
 import { CampoDeNumero } from './CampoDeNumero';
-import { Faixa } from './Faixa';
-import { Secao } from './Secao';
 import { Seletor } from './Seletor';
-import { DentroDoPainel } from './tema';
 import { Texto } from './Texto';
 
 const MANUAIS = [
@@ -26,14 +23,11 @@ const OPCOES_DO_SERVIDOR = [
   { valor: OUTRO, nome: 'Outro' },
 ];
 
-/** O nome e a caixa dele. Mudam de linha juntos; no painel, a caixa vai para a direita. */
+/** O nome à esquerda e a caixa dele à direita. */
 function Campo({ nome, children }: { nome: string; children: ReactNode }) {
-  const noPainel = useContext(DentroDoPainel);
   return (
-    <View style={[estilos.campo, noPainel && estilos.campoDoPainel]}>
-      <Texto forte={!noPainel} style={noPainel && estilos.nomeNoPainel}>
-        {nome}
-      </Texto>
+    <View style={estilos.campo}>
+      <Texto style={estilos.nome}>{nome}</Texto>
       {children}
     </View>
   );
@@ -45,14 +39,14 @@ interface Props {
   executar: Executar;
 }
 
-function CamposDeBonus({ aba, bonus, executar }: Props) {
-  const noPainel = useContext(DentroDoPainel);
+/** Manual, servidor e biscoiteira da aba. */
+export function CamposDeBonus({ aba, bonus, executar }: Props) {
   const [escolheuOutro, definirEscolheuOutro] = useState(false);
   const servidor = String(bonus.servidor);
   const usaOutro = escolheuOutro || !BONUS_DO_SERVIDOR.includes(servidor);
   const mudar = (mudanca: Partial<Bonus>) => executar({ tipo: 'mudarBonus', aba, mudanca });
-  const campos = (
-    <>
+  return (
+    <View style={estilos.campos}>
       <Campo nome="Manual base">
         <Seletor
           descricao="Manual de EXP de base"
@@ -69,7 +63,7 @@ function CamposDeBonus({ aba, bonus, executar }: Props) {
           aoEscolher={(valor) => mudar({ manualClasse: Number(valor) })}
         />
       </Campo>
-      <Campo nome={noPainel ? 'Servidor Freya' : 'Freya'}>
+      <Campo nome="Servidor Freya">
         <Seletor
           descricao="Bônus do servidor Freya"
           valor={usaOutro ? OUTRO : servidor}
@@ -95,35 +89,18 @@ function CamposDeBonus({ aba, bonus, executar }: Props) {
         ligado={bonus.biscoiteira}
         aoPressionar={() => mudar({ biscoiteira: !bonus.biscoiteira })}
       />
-    </>
+    </View>
   );
-  return noPainel ? <View style={estilos.colunaDoPainel}>{campos}</View> : <Faixa>{campos}</Faixa>;
 }
 
 /** Diz, com o bloco fechado, o que está valendo. */
-function descreverBonus(bonus: Bonus): string {
+export function descreverBonus(bonus: Bonus): string {
   const { base, classe } = percentuaisDeBonus(bonus);
   return base || classe ? `+${base}% base, +${classe}% classe` : 'nenhum';
 }
 
-/** Manual, servidor e biscoiteira da aba. No painel, abre e fecha pelo título. */
-export function BonusDeExp({ aba, bonus, executar }: Props) {
-  const [aberto, definirAberto] = useState(false);
-  return (
-    <Secao
-      titulo="Bônus de EXP"
-      nota={descreverBonus(bonus)}
-      aberta={aberto}
-      aoAlternar={() => definirAberto(!aberto)}
-    >
-      <CamposDeBonus key={aba} aba={aba} bonus={bonus} executar={executar} />
-    </Secao>
-  );
-}
-
 const estilos = StyleSheet.create({
-  campo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  campoDoPainel: { gap: 12 },
-  nomeNoPainel: { flex: 1 },
-  colunaDoPainel: { gap: 8 },
+  campos: { gap: 8 },
+  campo: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  nome: { flex: 1 },
 });

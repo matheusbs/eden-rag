@@ -31,6 +31,13 @@ export const SEM_FILTROS: Filtros = {
   soDisponiveis: false,
 };
 
+/** Quantos filtros estão valendo, sem contar a busca, que fica sempre à vista. */
+export function contarFiltros(filtros: Filtros): number {
+  const chaves = Object.keys(SEM_FILTROS) as (keyof Filtros)[];
+  return chaves.filter((chave) => chave !== 'busca' && filtros[chave] !== SEM_FILTROS[chave])
+    .length;
+}
+
 export function ehInstancia(item: Missao | Instancia): item is Instancia {
   return 'retorno' in item;
 }

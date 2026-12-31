@@ -1,7 +1,7 @@
-import { useContext, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { DentroDoPainel, useCores } from './tema';
+import { useCores } from './tema';
 import { Texto } from './Texto';
 
 interface Props {
@@ -14,10 +14,9 @@ interface Props {
   children: ReactNode;
 }
 
-/** Bloco com título no painel lateral. Fora dele não há espaço para isso, e mostra só o conteúdo. */
+/** Bloco com título do painel lateral. */
 export function Secao({ titulo, nota, aberta = true, aoAlternar, children }: Props) {
   const cores = useCores();
-  if (!useContext(DentroDoPainel)) return children;
   const cabecalho = (
     <>
       <Texto

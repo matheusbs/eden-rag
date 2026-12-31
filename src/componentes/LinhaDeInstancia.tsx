@@ -73,6 +73,16 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
     definirRascunho(null);
   };
 
+  const tirarOuVoltar = (
+    <BotaoTirarOuVoltar
+      foraDaLista={foraDaLista}
+      descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+      aoPressionar={() =>
+        executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
+      }
+    />
+  );
+
   return (
     <View
       style={[
@@ -85,7 +95,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
       ]}
     >
       <View style={[estilos.dados, telaLarga && estilos.emColunas]}>
-        <View style={telaLarga && estilos.colunaDoNome}>
+        <View style={telaLarga ? estilos.colunaDoNome : estilos.nomeEstreito}>
           <Texto forte suave={emEspera}>{`${nome} · Nv. ${nivel}`}</Texto>
           {detalhes.length ? (
             <Texto tamanho={13} suave>
@@ -100,7 +110,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             />
           ) : null}
         </View>
-        <View style={telaLarga && estilos.coluna}>
+        <View style={telaLarga ? estilos.coluna : estilos.lado}>
           <Texto>{descreverRetorno(instancia)}</Texto>
           <Texto
             tamanho={13}
@@ -110,7 +120,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             {situacao}
           </Texto>
         </View>
-        <View style={telaLarga && estilos.coluna}>
+        <View style={telaLarga ? estilos.coluna : estilos.lado}>
           <Texto>{premio}</Texto>
           {registro?.vezes ? (
             <Texto tamanho={13} suave>
@@ -119,12 +129,8 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             </Texto>
           ) : null}
         </View>
-        <View
-          style={[
-            estilos.registro,
-            telaLarga ? estilos.registroNaColuna : foraDaLista && estilos.noCanto,
-          ]}
-        >
+        {telaLarga ? null : <View style={estilos.noCanto}>{tirarOuVoltar}</View>}
+        <View style={[estilos.registro, telaLarga && estilos.registroNaColuna]}>
           {instancia.premioContavel && !foraDaLista ? (
             <TextInput
               aria-label={`Ganho por vez em ${nome}`}
@@ -137,6 +143,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
               maxLength={12}
               style={[
                 estilos.ganho,
+                !telaLarga && estilos.ganhoEstreito,
                 {
                   color: cores.texto,
                   borderColor: cores.borda,
@@ -153,13 +160,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
               aoPressionar={registrar}
             />
           )}
-          <BotaoTirarOuVoltar
-            foraDaLista={foraDaLista}
-            descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
-            aoPressionar={() =>
-              executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
-            }
-          />
+          {telaLarga ? tirarOuVoltar : null}
         </View>
       </View>
       {foraDaLista
@@ -220,9 +221,13 @@ const estilos = StyleSheet.create({
   emColunas: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   colunaDoNome: { flex: 1.3 },
   coluna: { flex: 1 },
+  /** No celular, o par fica na mesma linha. */
+  lado: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
+  nomeEstreito: { paddingRight: 40 },
+  ganhoEstreito: { flexGrow: 1 },
   registro: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   registroNaColuna: { justifyContent: 'flex-end', minWidth: 216 },
-  // No celular, sem o campo e o Registrar, o + sobe para a direita do nome.
+  // No celular, o ✕ fica no canto de cima, como nas missões.
   noCanto: { position: 'absolute', top: 0, right: 0 },
   ganho: {
     width: 84,

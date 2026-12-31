@@ -17,7 +17,6 @@ export function Seletor<T extends string>({
       style={{
         minHeight: altura,
         minWidth: 0,
-        maxWidth: 220,
         padding: '0 8px',
         borderRadius: RAIO,
         border: `1px solid ${cores.borda}`,

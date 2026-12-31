@@ -153,72 +153,90 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
     </>
   );
 
-  return (
-    <View
-      style={[
-        estilos.linha,
-        {
-          borderColor: cores.linha,
-          backgroundColor: marcacao ? cores.acentoLeve : 'transparent',
-          opacity: foraDoNivel ? 0.6 : 1,
-        },
-      ]}
+  const marcavel = foraDaLista ? (
+    <View style={[estilos.marcavel, !telaLarga && estilos.noTopo]}>{conteudo}</View>
+  ) : (
+    <Pressable
+      role="checkbox"
+      aria-checked={!!marcacao}
+      aria-label={`${nome}, nível ${missao.nivel}`}
+      onPress={(evento) => aoMarcar(id, segurouShift(evento))}
+      onLongPress={() => aoMarcar(id, true)}
+      {...aoTeclarEspaco((comShift) => aoMarcar(id, comShift))}
+      style={[estilos.marcavel, !telaLarga && estilos.noTopo]}
     >
-      <View style={estilos.principal}>
-        {foraDaLista ? (
-          <View style={estilos.marcavel}>{conteudo}</View>
-        ) : (
-          <Pressable
-            role="checkbox"
-            aria-checked={!!marcacao}
-            aria-label={`${nome}, nível ${missao.nivel}`}
-            onPress={(evento) => aoMarcar(id, segurouShift(evento))}
-            onLongPress={() => aoMarcar(id, true)}
-            {...aoTeclarEspaco((comShift) => aoMarcar(id, comShift))}
-            style={estilos.marcavel}
-          >
-            {conteudo}
-          </Pressable>
-        )}
-        {telaLarga ? null : entrada}
+      {conteudo}
+    </Pressable>
+  );
+  const dobro =
+    missao.temModoHistoria && !foraDaLista ? (
+      <Botao
+        titulo="2×"
+        descricao={`EXP em dobro pelo Modo História: ${nome}`}
+        ligado={marcacao === 2}
+        aoPressionar={() => executar({ tipo: 'alternarDobro', id })}
+        style={estilos.dobro}
+      />
+    ) : null;
+  const tirarOuVoltar = (
+    <BotaoTirarOuVoltar
+      foraDaLista={foraDaLista}
+      descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+      aoPressionar={() =>
+        executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
+      }
+    />
+  );
+  const exp = <Experiencia missao={missao} marcacao={marcacao} bonus={bonus} />;
+  const fundo = {
+    borderColor: cores.linha,
+    backgroundColor: marcacao ? cores.acentoLeve : 'transparent',
+    opacity: foraDoNivel ? 0.6 : 1,
+  };
+
+  if (telaLarga) {
+    return (
+      <View style={[estilos.linha, estilos.tabela, fundo]}>
+        <View style={estilos.principal}>{marcavel}</View>
+        {entrada}
+        <View style={estilos.exp}>{exp}</View>
+        <View style={[estilos.acoes, missao.aba === 'eden' && estilos.acoesLargas]}>
+          {dobro}
+          {tirarOuVoltar}
+        </View>
       </View>
-      {telaLarga ? entrada : null}
-      <View style={estilos.exp}>
-        <Experiencia missao={missao} marcacao={marcacao} bonus={bonus} />
+    );
+  }
+  return (
+    <View style={[estilos.linha, fundo]}>
+      <View style={estilos.parteDeCima}>
+        <View style={estilos.principal}>{marcavel}</View>
+        <View style={estilos.expEstreita}>{exp}</View>
+        {tirarOuVoltar}
       </View>
-      <View style={[estilos.acoes, telaLarga && missao.aba === 'eden' && estilos.acoesLargas]}>
-        {missao.temModoHistoria && !foraDaLista ? (
-          <Botao
-            titulo="2×"
-            descricao={`EXP em dobro pelo Modo História: ${nome}`}
-            ligado={marcacao === 2}
-            aoPressionar={() => executar({ tipo: 'alternarDobro', id })}
-            style={estilos.dobro}
-          />
-        ) : null}
-        <BotaoTirarOuVoltar
-          foraDaLista={foraDaLista}
-          descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
-          aoPressionar={() =>
-            executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
-          }
-        />
-      </View>
+      {entrada || dobro ? (
+        <View style={estilos.parteDeBaixo}>
+          {entrada}
+          {dobro}
+        </View>
+      ) : null}
     </View>
   );
 });
 
 const estilos = StyleSheet.create({
   linha: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
     borderBottomWidth: 1,
     paddingVertical: 6,
     paddingHorizontal: 8,
     // Sem isto, Shift + clique no navegador seleciona o texto das linhas.
     userSelect: 'none',
   },
+  tabela: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  parteDeCima: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  /** Começa embaixo do nome, depois da caixa de marcar. */
+  parteDeBaixo: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 34 },
+  noTopo: { alignItems: 'flex-start' },
   principal: { flex: 3 },
   marcavel: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40 },
   // Guarda o lugar da caixa, para as colunas baterem com as da lista.
@@ -227,8 +245,15 @@ const estilos = StyleSheet.create({
   emColunas: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   coluna: { flex: 1 },
   colunaLarga: { flex: 1.1, alignItems: 'flex-start' },
-  entradaEstreita: { paddingLeft: 34, alignItems: 'flex-start' },
+  entradaEstreita: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: 8,
+  },
   exp: { width: 116, alignItems: 'flex-end' },
+  expEstreita: { minWidth: 76, alignItems: 'flex-end' },
   aDireita: { textAlign: 'right' },
   acoes: { alignItems: 'center', gap: 2 },
   acoesLargas: { flexDirection: 'row', width: 82, justifyContent: 'flex-end' },

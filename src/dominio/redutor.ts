@@ -143,7 +143,7 @@ function mudar(quadro: Quadro, mudanca: Partial<Estado>, mensagem = quadro.mensa
 }
 
 /** Igual a `mudar`, mas guarda como estava para o Desfazer da aba aberta. */
-function mudarComVolta(quadro: Quadro, mudanca: Partial<Estado>, mensagem?: string): Quadro {
+function mudarComVolta(quadro: Quadro, mudanca: Partial<Estado>, mensagem = ''): Quadro {
   const { aba, marcacoes, foraDaLista, registros, liga, diasDasSemanais } = quadro.estado;
   const anteriores = [
     ...quadro.desfazer[aba],

@@ -1,7 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  ScrollView,
   SectionList,
   StyleSheet,
   View,
@@ -11,7 +10,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ABAS, itensDaAba } from '../dados/catalogo';
 import { AGENTE_JOEL, ENTRADAS } from '../dados/entradas';
-import { nomeDoAtivo } from '../dominio/elenco';
 import { calcularExp } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
 import {
@@ -23,33 +21,27 @@ import {
   type Filtros,
   type Secao,
 } from '../dominio/listagem';
-import { acessoLiberado, nivelPermite } from '../dominio/requisitos';
+import { acessoLiberado, nivelPermite, resumirLiberados } from '../dominio/requisitos';
 import { diaDoJogo, formatarRetorno, inicioDoDia } from '../dominio/tempo';
 import { formatarNumero } from '../dominio/texto';
 import type { Estado, Instancia, Missao } from '../dominio/tipos';
 import { useQuadro } from '../estado/useQuadro';
-import { BarraDeFiltros } from './BarraDeFiltros';
+import { AbasDeBaixo } from './AbasDeBaixo';
 import { AcoesDaLista } from './AcoesDaLista';
-import { Botao } from './Botao';
+import { Aviso } from './Aviso';
 import { BotaoDeMapa } from './BotaoDeMapa';
-import { Cabecalho } from './Cabecalho';
 import { CabecalhoDeGrupo } from './CabecalhoDeGrupo';
 import type { SituacaoDaCaixa } from './CaixaDeMarcar';
 import { EntradaDaCaverna } from './EntradaDaCaverna';
 import { LinhaDeInstancia } from './LinhaDeInstancia';
 import { LinhaDeMissao } from './LinhaDeMissao';
 import { Paisagem } from './Paisagem';
-import { Resumo } from './Resumo';
+import { PainelLateral } from './PainelLateral';
 import { RodapeDaLista } from './RodapeDaLista';
-import {
-  DentroDoPainel,
-  LARGURA_DO_PAINEL,
-  RAIO,
-  useCores,
-  useTelaLarga,
-  useTemPainel,
-} from './tema';
+import { RAIO, useCores, useTelaLarga, useTemPainel } from './tema';
 import { Texto } from './Texto';
+import type { PropsDoTopo } from './topo';
+import { TopoCompacto } from './TopoCompacto';
 import { Vidro } from './Vidro';
 
 function descreverSituacao(instancia: Instancia, volta: number, nivel: number, agora: number) {
@@ -219,65 +211,52 @@ export function Quadro() {
   const podeLimpar =
     aba === 'instancias' ? temRegistros : itensDaAba(aba).some(({ id }) => marcacoes[id]);
 
-  const marcarTudo =
-    aba !== 'instancias' && idsNaLista.length ? (
-      <Botao
-        titulo={
-          situacaoDaCaixa(idsNaLista, marcacoes) === true
-            ? 'Desmarcar toda a lista'
-            : 'Marcar toda a lista'
-        }
-        aoPressionar={() => marcarTodos(idsNaLista)}
-      />
-    ) : null;
-
-  const topo = (
-    <>
-      <Cabecalho
-        key={`topo-${chaveDosCampos}`}
-        elenco={elenco}
-        estado={estado}
-        executar={executar}
-      />
-      <Resumo
-        key={`resumo-${chaveDosCampos}`}
-        estado={estado}
-        agora={agora}
-        naLista={idsNaLista.length}
-        executar={executar}
-        mensagem={
-          falhaAoSalvar
-            ? 'Não consegui salvar neste aparelho.'
-            : mensagem || 'Salvo neste aparelho.'
-        }
-      />
-      <BarraDeFiltros
-        key={`filtros-${chaveDosCampos}`}
-        nomeDoPersonagem={nomeDoAtivo(elenco)}
-        aoResetar={resetarTudo}
-        estado={estado}
-        agora={agora}
-        filtros={filtros}
-        mudarFiltros={mudarFiltros}
-        podeDesfazer={desfazer[aba].length > 0}
-        podeLimpar={podeLimpar}
-        executar={executar}
-      />
-    </>
+  const acoes = (
+    <AcoesDaLista
+      estado={estado}
+      buscando={!!filtros.busca}
+      podeDesfazer={desfazer[aba].length > 0}
+      podeLimpar={podeLimpar}
+      marcarTudo={
+        aba !== 'instancias' && idsNaLista.length
+          ? {
+              todasMarcadas: situacaoDaCaixa(idsNaLista, marcacoes) === true,
+              aoPressionar: () => marcarTodos(idsNaLista),
+            }
+          : undefined
+      }
+      executar={executar}
+    />
   );
+  const abas = ABAS.map((item) => {
+    const itens = itensDaAba(item.id).filter(({ id }) => !estado.foraDaLista.includes(id));
+    return {
+      ...item,
+      liberados: personagem.nivel ? resumirLiberados(itens, personagem.nivel).liberados : undefined,
+    };
+  });
+  const propsDoTopo: PropsDoTopo = {
+    elenco,
+    estado,
+    agora,
+    abas,
+    naLista: idsNaLista.length,
+    filtros,
+    mudarFiltros,
+    mensagem,
+    falhaAoSalvar,
+    aoResetar: resetarTudo,
+    executar,
+  };
 
   return (
     <View style={[estilos.tela, { backgroundColor: cores.opaco, paddingTop: margens.top }]}>
       <Paisagem />
       <View style={[estilos.tela, temPainel && estilos.ladoALado]}>
         {temPainel ? (
-          <DentroDoPainel.Provider value>
-            <Vidro role="complementary" style={[estilos.moldura, estilos.painel]}>
-              <ScrollView keyboardShouldPersistTaps="handled">{topo}</ScrollView>
-            </Vidro>
-          </DentroDoPainel.Provider>
+          <PainelLateral key={chaveDosCampos} {...propsDoTopo} />
         ) : (
-          <Vidro role="banner">{topo}</Vidro>
+          <TopoCompacto key={chaveDosCampos} {...propsDoTopo} />
         )}
         <Vidro role="main" style={[estilos.tela, temPainel && estilos.moldura]}>
           {temPainel ? (
@@ -285,14 +264,7 @@ export function Quadro() {
               <Texto role="heading" aria-level={2} tamanho={22} titulo style={estilos.nomeDaAba}>
                 {ABAS.find(({ id }) => id === aba)?.nome}
               </Texto>
-              {marcarTudo}
-              <AcoesDaLista
-                estado={estado}
-                buscando={!!filtros.busca}
-                podeDesfazer={desfazer[aba].length > 0}
-                podeLimpar={podeLimpar}
-                executar={executar}
-              />
+              {acoes}
             </View>
           ) : null}
           <SectionList
@@ -344,8 +316,11 @@ export function Quadro() {
             }}
             ListHeaderComponent={
               <View style={estilos.indicacao}>
-                <Texto style={estilos.frase}>{indicarConteudo(estado, agora)}</Texto>
-                {temPainel ? null : marcarTudo}
+                {/* No celular, a indicação fica nos detalhes do progresso. */}
+                {temPainel || !personagem.nivel ? (
+                  <Texto style={estilos.frase}>{indicarConteudo(estado, agora)}</Texto>
+                ) : null}
+                {temPainel ? null : <View style={estilos.acoes}>{acoes}</View>}
                 {aba === 'ilusao' ? (
                   <View style={estilos.agencia}>
                     <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
@@ -368,9 +343,17 @@ export function Quadro() {
             initialNumToRender={20}
             keyboardShouldPersistTaps="handled"
             style={estilos.lista}
-            contentContainerStyle={[estilos.conteudo, { paddingBottom: margens.bottom }]}
+            contentContainerStyle={temPainel ? estilos.conteudo : estilos.conteudoEstreito}
           />
+          {temPainel ? null : <Aviso mensagem={mensagem} acao={desfazer[aba]} />}
         </Vidro>
+        {temPainel ? null : (
+          <AbasDeBaixo
+            abas={abas}
+            ativa={aba}
+            aoEscolher={(escolhida) => executar({ tipo: 'mudarAba', aba: escolhida })}
+          />
+        )}
       </View>
     </View>
   );
@@ -380,10 +363,11 @@ const estilos = StyleSheet.create({
   tela: { flex: 1 },
   ladoALado: { flexDirection: 'row', gap: 16, padding: 16 },
   moldura: { borderWidth: 1, borderRadius: RAIO + 1, overflow: 'hidden' },
-  painel: { width: LARGURA_DO_PAINEL },
   carregando: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   lista: { flex: 1 },
   conteudo: { width: '100%', paddingHorizontal: 16 },
+  conteudoEstreito: { width: '100%', paddingHorizontal: 12 },
+  acoes: { width: '100%', flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   barraDaLista: {
     flexDirection: 'row',
     alignItems: 'center',

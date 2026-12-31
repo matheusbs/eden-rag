@@ -1,4 +1,3 @@
-import { createContext, useContext } from 'react';
 import { Platform, useColorScheme, useWindowDimensions } from 'react-native';
 
 /** Manhã de neblina. As transparências deixam a paisagem aparecer. */
@@ -66,14 +65,6 @@ const LARGURA_PARA_COLUNAS = 700;
 const LARGURA_PARA_PAINEL = 1200;
 export const LARGURA_DO_PAINEL = 400;
 
-/** Verdadeiro para o que está dentro do painel lateral, que é estreito como um celular. */
-export const DentroDoPainel = createContext(false);
-
-/** No painel, usado com mouse, os controles podem ser mais baixos do que para o dedo. */
-export function useAlturaDoControle(): number {
-  return useContext(DentroDoPainel) ? 36 : 40;
-}
-
 /** Com espaço sobrando dos lados, o topo vira um painel e a lista ganha a altura toda. */
 export function useTemPainel(): boolean {
   return useWindowDimensions().width >= LARGURA_PARA_PAINEL;
@@ -81,6 +72,10 @@ export function useTemPainel(): boolean {
 
 /** Em telas largas a lista vira tabela, com uma coluna para cada informação. */
 export function useTelaLarga(): boolean {
-  const { width } = useWindowDimensions();
-  return !useContext(DentroDoPainel) && width >= LARGURA_PARA_COLUNAS;
+  return useWindowDimensions().width >= LARGURA_PARA_COLUNAS;
+}
+
+/** Com o painel usa-se o mouse; sem ele, os controles precisam do tamanho do dedo. */
+export function useAlturaDoControle(): number {
+  return useTemPainel() ? 36 : 44;
 }

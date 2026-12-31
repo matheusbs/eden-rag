@@ -11,6 +11,25 @@ import { Texto } from './Texto';
 
 const descrever = ({ nivel, porcentagem }: Previsao) => `nível ${nivel} (${porcentagem}%)`;
 
+function preverDaAba({ personagem, marcacoes, bonus }: Estado, aba: AbaDeMissao) {
+  const ganhos = MISSOES[aba].flatMap((missao) => {
+    const marcacao = marcacoes[missao.id];
+    return marcacao ? [calcularExp(missao, marcacao, bonus[aba]).base] : [];
+  });
+  return { temMarcadas: ganhos.length > 0, previsao: preverNivel(personagem, ganhos) };
+}
+
+const descreverFinal = (somada: Previsao) =>
+  somada.nivel === ULTIMO_NIVEL_DA_TABELA
+    ? `nível ${ULTIMO_NIVEL_DA_TABELA} ou mais`
+    : descrever(somada);
+
+/** "nível 166 (12%)", ou nada sem o nível informado ou fora da tabela. */
+export function descreverNivelFinal(estado: Estado, aba: AbaDeMissao): string | undefined {
+  const { previsao } = preverDaAba(estado, aba);
+  return previsao ? descreverFinal(previsao.somada) : undefined;
+}
+
 /** Em que nível o personagem fica ao entregar as missões marcadas da aba. */
 export function PrevisaoDeNivel({
   aba,
@@ -22,17 +41,13 @@ export function PrevisaoDeNivel({
   executar: Executar;
 }) {
   const cores = useCores();
-  const { personagem, marcacoes } = estado;
+  const { personagem } = estado;
   const suave = { color: cores.suave };
 
   if (!personagem.nivel) {
     return <Texto style={suave}>Informe seu nível no topo para ver em qual você vai ficar.</Texto>;
   }
-  const ganhos = MISSOES[aba].flatMap((missao) => {
-    const marcacao = marcacoes[missao.id];
-    return marcacao ? [calcularExp(missao, marcacao, estado.bonus[aba]).base] : [];
-  });
-  const previsao = preverNivel(personagem, ganhos);
+  const { temMarcadas, previsao } = preverDaAba(estado, aba);
   if (!previsao) {
     return (
       <Texto style={suave}>
@@ -42,17 +57,16 @@ export function PrevisaoDeNivel({
   }
   const { somada, umNivelPorMissao } = previsao;
   const mudaComLimite = descrever(somada) !== descrever(umNivelPorMissao);
-  const chegouAoFim = somada.nivel === ULTIMO_NIVEL_DA_TABELA;
 
   return (
     <View style={estilos.linha}>
       <View style={estilos.resultado}>
         <Texto style={{ color: cores.texto }}>
-          {ganhos.length
+          {temMarcadas
             ? 'Com as marcadas, você fica no '
             : 'Marque missões para ver o nível final. Agora: '}
           <Texto forte style={{ color: cores.ouro }}>
-            {chegouAoFim ? `nível ${ULTIMO_NIVEL_DA_TABELA} ou mais` : descrever(somada)}
+            {descreverFinal(somada)}
           </Texto>
         </Texto>
         {mudaComLimite ? (
