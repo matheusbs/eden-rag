@@ -18,6 +18,7 @@ import {
 } from '../src/idioma/idioma';
 import nomes from '../src/idioma/nomes.json';
 import textos from '../src/idioma/textos.json';
+import { carregarIdioma, salvarIdioma } from '../src/estado/armazenamento';
 import { AGORA, criarEstado } from './apoio';
 
 const CHAVE_DO_IDIOMA = 'quadro-do-eden:idioma';
@@ -163,6 +164,34 @@ describe('escolha do idioma', () => {
     expect(screen.getByRole('button', { name: 'Language: EN' })).toBeTruthy();
     expect(await AsyncStorage.getItem(CHAVE_DO_IDIOMA)).toBe('en');
     await screen.unmount();
+  });
+
+  it('não deixa na tela a mensagem do idioma anterior', async () => {
+    jest
+      .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+      .mockReturnValue({ width: 1600, height: 900, scale: 1, fontScale: 1 });
+    await AsyncStorage.setItem(CHAVE_DO_IDIOMA, 'pt');
+    await render(<App />);
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Não quero fazer: Filtro dos Sonhos' }),
+    );
+    expect(screen.getByText(/^Foi para/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Idioma: PT' }));
+    await fireEvent.press(screen.getByRole('menuitem', { name: 'ES' }));
+    expect(screen.queryByText(/^Foi para/)).toBeNull();
+    expect(screen.getByText('Guardado en este dispositivo.')).toBeTruthy();
+    await screen.unmount();
+  });
+
+  it('se a leitura do idioma falhar, usa o do aparelho', async () => {
+    comIdioma('es-AR');
+    jest.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('sem acesso'));
+    await expect(carregarIdioma()).resolves.toBe('es');
+  });
+
+  it('se não der para guardar o idioma, não quebra', async () => {
+    jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('sem espaço'));
+    await expect(salvarIdioma('en')).resolves.toBeUndefined();
   });
 
   it('ignora um idioma salvo que não existe', async () => {
