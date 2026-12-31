@@ -5,6 +5,7 @@ import { calcularExp } from '../dominio/experiencia';
 import { contar, formatarNumero } from '../dominio/texto';
 import type { Bonus, Marcacao, Missao } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t, traduzirNome } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
 import { BotaoDeMapa } from './BotaoDeMapa';
@@ -38,15 +39,15 @@ function Recompensas({ missao, mostrarPremium }: { missao: Missao; mostrarPremiu
     ...(missao.recompensas ?? []),
   ];
   const premium = mostrarPremium ? (missao.recompensasPremium ?? []) : [];
-  if (!comuns.length && !premium.length) return <Texto suave>Só EXP</Texto>;
+  if (!comuns.length && !premium.length) return <Texto suave>{t('Só EXP')}</Texto>;
   return (
     <>
       {comuns.map((recompensa) => (
-        <Texto key={recompensa}>{recompensa}</Texto>
+        <Texto key={recompensa}>{traduzirNome(recompensa)}</Texto>
       ))}
       {premium.map((recompensa) => (
         <Texto key={recompensa} style={{ color: cores.acento }}>
-          {recompensa} (Premium)
+          {traduzirNome(recompensa)} (Premium)
         </Texto>
       ))}
     </>
@@ -61,7 +62,7 @@ function Experiencia({
   if (!missao.expBase) {
     return (
       <Texto tamanho={13} suave>
-        sem EXP
+        {t('sem EXP')}
       </Texto>
     );
   }
@@ -73,7 +74,7 @@ function Experiencia({
       </Texto>
       {exp.classe !== exp.base ? (
         <Texto tamanho={13} suave style={estilos.aDireita}>
-          {exp.classe ? `classe ${formatarNumero(exp.classe)}` : 'só base'}
+          {exp.classe ? t('classe {0}', formatarNumero(exp.classe)) : t('só base')}
         </Texto>
       ) : null}
       {missao.aba === 'eden' || (missao.aba === 'ilusao' && missao.moedas) ? (
@@ -100,7 +101,8 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
   executar,
 }: PropsDaLinhaDeMissao) {
   const cores = useCores();
-  const { id, nome, objetivos, detalhe, local, npc, posicao, acesso } = missao;
+  const { id, objetivos, detalhe, local, npc, posicao, acesso } = missao;
+  const nome = traduzirNome(missao.nome);
   const ehDoEvento = missao.aba === 'evento';
   const coluna = telaLarga ? estilos.coluna : undefined;
 
@@ -114,7 +116,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
           aoPressionar={() => executar({ tipo: 'alternarAcesso', acesso })}
         />
       ) : (
-        <Texto suave={!telaLarga}>{npc ?? 'Acesso livre'}</Texto>
+        <Texto suave={!telaLarga}>{npc ? traduzirNome(npc) : t('Acesso livre')}</Texto>
       )}
       {posicao ? <BotaoDeMapa posicao={posicao} /> : null}
     </View>
@@ -130,23 +132,23 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
       <View style={[estilos.textos, telaLarga && estilos.emColunas]}>
         <View style={coluna}>
           <Texto forte style={marcacao && { color: cores.acento }}>
-            {ehDoEvento ? `Nv. ${missao.nivel} · ${nome}` : nome}
+            {ehDoEvento ? t('Nv. {0} · {1}', missao.nivel, nome) : nome}
           </Texto>
         </View>
         <View style={coluna}>
           {objetivos?.map((objetivo) => (
-            <Texto key={objetivo}>{objetivo}</Texto>
+            <Texto key={objetivo}>{traduzirNome(objetivo)}</Texto>
           ))}
           {detalhe ? (
             <Texto tamanho={13} suave>
-              {detalhe}
+              {traduzirNome(detalhe)}
             </Texto>
           ) : null}
           {ehDoEvento ? <Recompensas missao={missao} mostrarPremium={mostrarPremium} /> : null}
         </View>
         {ehDoEvento ? null : (
           <View style={coluna}>
-            <Texto suave={!telaLarga}>{local}</Texto>
+            <Texto suave={!telaLarga}>{local && traduzirNome(local)}</Texto>
           </View>
         )}
       </View>
@@ -159,7 +161,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
     <Pressable
       role="checkbox"
       aria-checked={!!marcacao}
-      aria-label={`${nome}, nível ${missao.nivel}`}
+      aria-label={t('{0}, nível {1}', nome, missao.nivel)}
       onPress={(evento) => aoMarcar(id, segurouShift(evento))}
       onLongPress={() => aoMarcar(id, true)}
       {...aoTeclarEspaco((comShift) => aoMarcar(id, comShift))}
@@ -172,7 +174,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
     missao.temModoHistoria && !foraDaLista ? (
       <Botao
         titulo="2×"
-        descricao={`EXP em dobro pelo Modo História: ${nome}`}
+        descricao={t('EXP em dobro pelo Modo História: {0}', nome)}
         ligado={marcacao === 2}
         aoPressionar={() => executar({ tipo: 'alternarDobro', id })}
         style={estilos.dobro}
@@ -181,7 +183,7 @@ export const LinhaDeMissao = memo(function LinhaDeMissao({
   const tirarOuVoltar = (
     <BotaoTirarOuVoltar
       foraDaLista={foraDaLista}
-      descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+      descricao={`${foraDaLista ? t('Adicionar de volta') : t('Não quero fazer')}: ${nome}`}
       aoPressionar={() =>
         executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
       }

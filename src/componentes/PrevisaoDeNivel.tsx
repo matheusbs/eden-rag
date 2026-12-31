@@ -5,11 +5,12 @@ import { calcularExp } from '../dominio/experiencia';
 import { preverNivel, ULTIMO_NIVEL_DA_TABELA, type Previsao } from '../dominio/niveis';
 import type { AbaDeMissao, Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t } from '../idioma/idioma';
 import { CampoDeNumero } from './CampoDeNumero';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 
-const descrever = ({ nivel, porcentagem }: Previsao) => `nível ${nivel} (${porcentagem}%)`;
+const descrever = ({ nivel, porcentagem }: Previsao) => t('nível {0} ({1}%)', nivel, porcentagem);
 
 function preverDaAba({ personagem, marcacoes, bonus }: Estado, aba: AbaDeMissao) {
   const ganhos = MISSOES[aba].flatMap((missao) => {
@@ -21,7 +22,7 @@ function preverDaAba({ personagem, marcacoes, bonus }: Estado, aba: AbaDeMissao)
 
 const descreverFinal = (somada: Previsao) =>
   somada.nivel === ULTIMO_NIVEL_DA_TABELA
-    ? `nível ${ULTIMO_NIVEL_DA_TABELA} ou mais`
+    ? t('nível {0} ou mais', ULTIMO_NIVEL_DA_TABELA)
     : descrever(somada);
 
 /** "nível 166 (12%)", ou nada sem o nível informado ou fora da tabela. */
@@ -45,13 +46,15 @@ export function PrevisaoDeNivel({
   const suave = { color: cores.suave };
 
   if (!personagem.nivel) {
-    return <Texto style={suave}>Informe seu nível no topo para ver em qual você vai ficar.</Texto>;
+    return (
+      <Texto style={suave}>{t('Informe seu nível no topo para ver em qual você vai ficar.')}</Texto>
+    );
   }
   const { temMarcadas, previsao } = preverDaAba(estado, aba);
   if (!previsao) {
     return (
       <Texto style={suave}>
-        {`A tabela oficial de EXP vai só até o nível ${ULTIMO_NIVEL_DA_TABELA}.`}
+        {t('A tabela oficial de EXP vai só até o nível {0}.', ULTIMO_NIVEL_DA_TABELA)}
       </Texto>
     );
   }
@@ -63,24 +66,24 @@ export function PrevisaoDeNivel({
       <View style={estilos.resultado}>
         <Texto style={{ color: cores.texto }}>
           {temMarcadas
-            ? 'Com as marcadas, você fica no '
-            : 'Marque missões para ver o nível final. Agora: '}
+            ? t('Com as marcadas, você fica no ')
+            : t('Marque missões para ver o nível final. Agora: ')}
           <Texto forte style={{ color: cores.ouro }}>
             {descreverFinal(somada)}
           </Texto>
         </Texto>
         {mudaComLimite ? (
           <Texto tamanho={13} style={suave}>
-            {`Se cada entrega subir no máximo 1 nível: ${descrever(umNivelPorMissao)}`}
+            {t('Se cada entrega subir no máximo 1 nível: {0}', descrever(umNivelPorMissao))}
           </Texto>
         ) : null}
       </View>
       <View style={estilos.atual}>
         <Texto tamanho={13} style={suave}>
-          EXP atual %
+          {t('EXP atual %')}
         </Texto>
         <CampoDeNumero
-          descricao="Porcentagem de EXP no nível atual"
+          descricao={t('Porcentagem de EXP no nível atual')}
           valor={personagem.progresso}
           aoConfirmar={(progresso) => executar({ tipo: 'mudarPersonagem', mudanca: { progresso } })}
           dica="0"

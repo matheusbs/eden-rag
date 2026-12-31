@@ -1,4 +1,5 @@
 import { GRUPOS, LIGA, ligaDaInstancia, type Grupo } from '../dados/catalogo';
+import { idiomaAtual, nomeEmTodosOsIdiomas, traduzirNome } from '../idioma/idioma';
 import { cacadasPendentes } from './liga';
 import { combinaComPersonagem, nivelPermite } from './requisitos';
 import { calcularRetorno } from './tempo';
@@ -67,7 +68,12 @@ for (const { itens } of Object.values(GRUPOS).flat()) {
           ...(item.recompensas ?? []),
           ...(item.recompensasPremium ?? []),
         ];
-    textoDeBusca.set(item.id, normalizar(partes.filter(Boolean).join(' ')));
+    textoDeBusca.set(
+      item.id,
+      normalizar(
+        partes.flatMap((parte) => (parte ? [nomeEmTodosOsIdiomas(String(parte))] : [])).join(' '),
+      ),
+    );
   }
 }
 
@@ -116,13 +122,16 @@ export function estaDisponivel(instancia: Instancia, estado: Estado, agora: numb
   );
 }
 
+const porTexto = (ler: (missao: Missao) => string | undefined) => (a: Missao, b: Missao) =>
+  traduzirNome(ler(a) ?? '').localeCompare(traduzirNome(ler(b) ?? ''), idiomaAtual());
+
 function ordenar(itens: Grupo['itens'], ordem: Ordem): Grupo['itens'] {
   if (ordem === 'padrao') return itens;
   const comparar = {
     exp: (a: Missao, b: Missao) => b.expBase - a.expBase,
-    nome: (a: Missao, b: Missao) => a.nome.localeCompare(b.nome, 'pt-BR'),
-    local: (a: Missao, b: Missao) => (a.local ?? '').localeCompare(b.local ?? '', 'pt-BR'),
-    npc: (a: Missao, b: Missao) => (a.npc ?? '').localeCompare(b.npc ?? '', 'pt-BR'),
+    nome: porTexto(({ nome }) => nome),
+    local: porTexto(({ local }) => local),
+    npc: porTexto(({ npc }) => npc),
   }[ordem];
   return [...(itens as Missao[])].sort(comparar);
 }

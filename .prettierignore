@@ -5,3 +5,5 @@ coverage
 package-lock.json
 # Dados gerados a partir do wiki
 src/dados/*.json
+# Uma tradução por linha
+src/idioma/*.json

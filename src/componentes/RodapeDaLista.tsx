@@ -8,6 +8,7 @@ import { contar, formatarNumero } from '../dominio/texto';
 import type { Aba, Estado, Instancia, Missao } from '../dominio/tipos';
 import type { Acao } from '../dominio/redutor';
 import type { Executar } from '../estado/useQuadro';
+import { idiomaAtual, t, traduzirNome } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { CabecalhoDeGrupo } from './CabecalhoDeGrupo';
 import { useCores } from './tema';
@@ -15,7 +16,9 @@ import { Texto } from './Texto';
 
 const REGISTROS_VISIVEIS = 30;
 const WIKI = 'https://browiki.org/wiki/';
-const TABELA_DE_EXP = 'https://ro.gnjoyamericas.com/pt/intro/guide?cate=3-35';
+const TABELA_DE_EXP = '/intro/guide?cate=3-35';
+const SITE_OFICIAL = 'https://ro.gnjoyamericas.com/';
+const BASE_DE_NOMES = 'https://ragnaplace.com/';
 
 const AJUDA: Record<Aba, string[]> = {
   eden: [
@@ -89,17 +92,20 @@ function NaoQueroFazer({ estado, executar, desenharForaDaLista }: PropsDoRodape)
         onPress={() => definirAberta(!aberta)}
         style={estilos.abrir}
       >
-        <Texto tamanho={16} forte>{`${aberta ? '▾' : '▸'} Não quero fazer (${ids.length})`}</Texto>
+        <Texto tamanho={16} forte>
+          {t('{0} Não quero fazer ({1})', aberta ? '▾' : '▸', ids.length)}
+        </Texto>
       </Pressable>
       {aberta ? (
         <>
           <View style={estilos.item}>
             <Texto suave style={estilos.descricao}>
-              Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h. O + traz de
-              volta.
+              {t(
+                'Ficam fora da lista, das contagens e das sugestões, mesmo depois das 4h. O + traz de volta.',
+              )}
             </Texto>
             <Botao
-              titulo="Adicionar todas"
+              titulo={t('Adicionar todas')}
               destaque
               aoPressionar={() => executar({ tipo: 'devolverParaLista', ids })}
             />
@@ -110,7 +116,7 @@ function NaoQueroFazer({ estado, executar, desenharForaDaLista }: PropsDoRodape)
               <View key={idDoGrupo}>
                 <CabecalhoDeGrupo
                   foraDaLista
-                  nome={nome}
+                  nome={traduzirNome(nome)}
                   resumo={
                     estado.aba === 'instancias'
                       ? contar(itens.length, 'instância', 'instâncias')
@@ -157,8 +163,8 @@ function montarHistorico({ registros, liga }: Estado): LinhaDoHistorico[] {
       linhas.push({
         chave: `${id}-${horario}-${indice}`,
         horario,
-        titulo: nome,
-        detalhe: ganho ? `${formatarNumero(ganho)} ${premio}` : '',
+        titulo: traduzirNome(nome),
+        detalhe: ganho ? `${formatarNumero(ganho)} ${traduzirNome(premio)}` : '',
         apagar: { tipo: 'apagarRegistro', id, horario },
       });
     });
@@ -168,7 +174,7 @@ function montarHistorico({ registros, liga }: Estado): LinhaDoHistorico[] {
       linhas.push({
         chave: `${id}-${horario}-${indice}`,
         horario,
-        titulo: `${NOMES_DAS_PLACAS[placa]}: ${nome}`,
+        titulo: `${t(NOMES_DAS_PLACAS[placa])}: ${traduzirNome(nome)}`,
         detalhe: [contar(moedas, 'moeda', 'moedas'), exp ? `${formatarNumero(exp)} EXP` : '']
           .filter(Boolean)
           .join(' · '),
@@ -185,9 +191,9 @@ function UltimosRegistros({ estado, executar }: { estado: Estado; executar: Exec
   return (
     <View style={estilos.secao}>
       <Texto role="heading" tamanho={18} forte>
-        Últimos registros
+        {t('Últimos registros')}
       </Texto>
-      {linhas.length ? null : <Texto suave>Nenhum registro ainda.</Texto>}
+      {linhas.length ? null : <Texto suave>{t('Nenhum registro ainda.')}</Texto>}
       {linhas.map(({ chave, horario, titulo, detalhe, apagar }) => (
         <View key={chave} style={[estilos.item, estilos.comLinha, { borderColor: cores.linha }]}>
           <View style={estilos.descricao}>
@@ -198,7 +204,7 @@ function UltimosRegistros({ estado, executar }: { estado: Estado; executar: Exec
           </View>
           <Botao
             titulo="×"
-            descricao={`Apagar registro: ${titulo}`}
+            descricao={t('Apagar registro: {0}', titulo)}
             aoPressionar={() => executar(apagar)}
           />
         </View>
@@ -222,16 +228,17 @@ export function RodapeDaLista({ estado, executar, desenharForaDaLista }: PropsDo
       {aba === 'instancias' ? <UltimosRegistros estado={estado} executar={executar} /> : null}
       <View style={estilos.ajuda}>
         <Texto suave>
-          Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. O ✕ do título tira o
-          grupo inteiro.
+          {t(
+            'Para tirar da lista o que você não quer mais fazer, use o ✕ da linha. O ✕ do título tira o grupo inteiro.',
+          )}
         </Texto>
         {ajuda.map((paragrafo) => (
           <Texto key={paragrafo} suave>
-            {paragrafo}
+            {t(paragrafo)}
           </Texto>
         ))}
         <Texto suave>
-          Dados do bROWiki, em 30/12/2026:{' '}
+          {t('Dados do bROWiki, em 30/12/2026:')}{' '}
           {FONTES[aba].map(({ nome, pagina }, indice) => (
             <Texto
               key={pagina}
@@ -239,21 +246,29 @@ export function RodapeDaLista({ estado, executar, desenharForaDaLista }: PropsDo
               onPress={() => void Linking.openURL(WIKI + pagina)}
               style={{ color: cores.acento }}
             >
-              {indice ? `, ${nome}` : nome}
+              {indice ? `, ${t(nome)}` : t(nome)}
             </Texto>
           ))}
           {aba === 'instancias' ? null : (
             <>
-              {'. EXP por nível: '}
+              {t('. EXP por nível: ')}
               <Texto
                 role="link"
-                onPress={() => void Linking.openURL(TABELA_DE_EXP)}
+                onPress={() => void Linking.openURL(SITE_OFICIAL + idiomaAtual() + TABELA_DE_EXP)}
                 style={{ color: cores.acento }}
               >
-                site oficial
+                {t('site oficial')}
               </Texto>
             </>
           )}
+          {t('. Nomes em inglês e espanhol: ')}
+          <Texto
+            role="link"
+            onPress={() => void Linking.openURL(BASE_DE_NOMES)}
+            style={{ color: cores.acento }}
+          >
+            RagnaPlace
+          </Texto>
         </Texto>
       </View>
     </View>

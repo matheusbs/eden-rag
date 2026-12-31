@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Texto } from './Texto';
 import { CORTINA, RAIO, useAlturaDoControle, useCores } from './tema';
+import { t } from '../idioma/idioma';
 
 export interface Opcao<T extends string> {
   valor: T;
@@ -50,7 +51,7 @@ export function Seletor<T extends string>({
         <View style={estilos.tela}>
           {/* Atrás da lista, e não em volta: em volta, o VoiceOver leria tudo como um botão só. */}
           <Pressable
-            aria-label="Fechar"
+            aria-label={t('Fechar')}
             style={[StyleSheet.absoluteFill, estilos.cortina]}
             onPress={() => definirAberto(false)}
           />

@@ -7,6 +7,7 @@ import { descreverRetorno } from '../dominio/tempo';
 import { contar, formatarNumero } from '../dominio/texto';
 import type { Estado, Instancia, ItemDaLiga, RegistroDeInstancia } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t, traduzirNome } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { BotaoDeAcesso } from './BotaoDeAcesso';
 import { BotaoTirarOuVoltar } from './BotaoTirarOuVoltar';
@@ -15,11 +16,11 @@ import { Texto } from './Texto';
 
 function descreverCacada({ placa, nome, observacao, moedas, exp, nivelMinimo }: ItemDaLiga) {
   return [
-    NOMES_DAS_PLACAS[placa],
-    observacao ? `${nome} (${observacao})` : nome,
+    t(NOMES_DAS_PLACAS[placa]),
+    traduzirNome(observacao ? `${nome} (${observacao})` : nome),
     contar(moedas, 'moeda', 'moedas'),
     `${formatarNumero(exp)} EXP`,
-    ...(nivelMinimo ? [`Nv. ${nivelMinimo}+`] : []),
+    ...(nivelMinimo ? [t('Nv. {0}+', nivelMinimo)] : []),
   ].join(' · ');
 }
 
@@ -58,14 +59,16 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
   /** Só existe enquanto a pessoa digita; depois de registrar, volta a mostrar o último ganho. */
   const [rascunho, definirRascunho] = useState<string | null>(null);
   const [trocasAbertas, definirTrocasAbertas] = useState(false);
-  const { id, nome, nivel, episodio, modo, consumivel, acesso, premio } = instancia;
+  const { id, nivel, episodio, modo, consumivel, acesso } = instancia;
+  const nome = traduzirNome(instancia.nome);
+  const premio = traduzirNome(instancia.premio);
   const cacadas = cacadasDaInstancia(id);
   const trocas = trocasDaInstancia(id);
   const disponivel = !emEspera && !foraDoNivel;
   const detalhes = [
-    episodio && `EP ${episodio}`,
-    modo,
-    consumivel && `Requer ${consumivel}`,
+    episodio && t('EP {0}', episodio),
+    modo && traduzirNome(modo),
+    consumivel && t('Requer {0}', traduzirNome(consumivel)),
   ].filter(Boolean);
 
   const registrar = () => {
@@ -76,7 +79,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
   const tirarOuVoltar = (
     <BotaoTirarOuVoltar
       foraDaLista={foraDaLista}
-      descricao={`${foraDaLista ? 'Adicionar de volta' : 'Não quero fazer'}: ${nome}`}
+      descricao={`${foraDaLista ? t('Adicionar de volta') : t('Não quero fazer')}: ${nome}`}
       aoPressionar={() =>
         executar({ tipo: foraDaLista ? 'devolverParaLista' : 'tirarDaLista', ids: [id] })
       }
@@ -96,7 +99,9 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
     >
       <View style={[estilos.dados, telaLarga && estilos.emColunas]}>
         <View style={telaLarga ? estilos.colunaDoNome : estilos.nomeEstreito}>
-          <Texto forte suave={emEspera}>{`${nome} · Nv. ${nivel}`}</Texto>
+          <Texto forte suave={emEspera}>
+            {t('{0} · Nv. {1}', nome, nivel)}
+          </Texto>
           {detalhes.length ? (
             <Texto tamanho={13} suave>
               {detalhes.join(' · ')}
@@ -125,7 +130,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
           {registro?.vezes ? (
             <Texto tamanho={13} suave>
               {contar(registro.vezes, 'vez', 'vezes')}
-              {registro.totalGanho ? ` · total ${formatarNumero(registro.totalGanho)}` : ''}
+              {registro.totalGanho ? t(' · total {0}', formatarNumero(registro.totalGanho)) : ''}
             </Texto>
           ) : null}
         </View>
@@ -133,11 +138,11 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
         <View style={[estilos.registro, telaLarga && estilos.registroNaColuna]}>
           {instancia.premioContavel && !foraDaLista ? (
             <TextInput
-              aria-label={`Ganho por vez em ${nome}`}
+              aria-label={t('Ganho por vez em {0}', nome)}
               value={rascunho ?? (registro?.ultimoGanho ? String(registro.ultimoGanho) : '')}
               onChangeText={(texto) => definirRascunho(texto.replace(/\D/g, ''))}
               onSubmitEditing={registrar}
-              placeholder={premio === 'EXP' ? 'EXP' : 'Qtd.'}
+              placeholder={premio === 'EXP' ? 'EXP' : t('Qtd.')}
               placeholderTextColor={cores.suave}
               keyboardType="number-pad"
               maxLength={12}
@@ -154,8 +159,8 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
           ) : null}
           {foraDaLista ? null : (
             <Botao
-              titulo="Registrar"
-              descricao={`Registrar ${nome}`}
+              titulo={t('Registrar')}
+              descricao={t('Registrar {0}', nome)}
               destaque
               aoPressionar={registrar}
             />
@@ -192,7 +197,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
             style={estilos.abrirTrocas}
           >
             <Texto tamanho={13} suave forte>
-              {`${trocasAbertas ? '▾' : '▸'} Trocar itens por moedas (${trocas.length})`}
+              {t('{0} Trocar itens por moedas ({1})', trocasAbertas ? '▾' : '▸', trocas.length)}
             </Texto>
           </Pressable>
           {trocasAbertas ? (
@@ -202,7 +207,7 @@ export const LinhaDeInstancia = memo(function LinhaDeInstancia({
                 return (
                   <Botao
                     key={troca.id}
-                    titulo={`${troca.nome} · ${contar(troca.moedas, 'moeda', 'moedas')}${vezes ? ` · ${vezes}×` : ''}`}
+                    titulo={`${traduzirNome(troca.nome)} · ${contar(troca.moedas, 'moeda', 'moedas')}${vezes ? ` · ${vezes}×` : ''}`}
                     aoPressionar={() => executar({ tipo: 'trocarItem', id: troca.id })}
                   />
                 );

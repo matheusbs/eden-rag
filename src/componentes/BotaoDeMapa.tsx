@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { comandoDeNavegacao } from '../dominio/navegacao';
+import { t } from '../idioma/idioma';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 
@@ -31,16 +32,16 @@ export function BotaoDeMapa({ posicao }: { posicao: string }) {
   const copiar = async () => {
     try {
       const copiou = await setStringAsync(comando);
-      definirAviso(copiou ? '✓ /navi copiado' : 'Não consegui copiar');
+      definirAviso(copiou ? t('✓ /navi copiado') : t('Não consegui copiar'));
     } catch {
-      definirAviso('Não consegui copiar');
+      definirAviso(t('Não consegui copiar'));
     }
   };
 
   return (
     <Pressable
       role="button"
-      aria-label={`Copiar ${comando}`}
+      aria-label={t('Copiar {0}', comando)}
       hitSlop={6}
       onPress={copiar}
       style={({ pressed }) => [estilos.botao, pressed && estilos.pressionado]}

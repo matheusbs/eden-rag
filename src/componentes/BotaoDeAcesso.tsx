@@ -2,6 +2,7 @@ import { Pressable } from 'react-native';
 
 import { aoTeclarEspaco } from './teclado';
 import { Texto } from './Texto';
+import { t, traduzirNome } from '../idioma/idioma';
 
 interface Props {
   acesso: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function BotaoDeAcesso({ acesso, liberado, aoPressionar }: Props) {
+  const nome = traduzirNome(acesso);
   return (
     <Pressable
       role="checkbox"
@@ -23,7 +25,7 @@ export function BotaoDeAcesso({ acesso, liberado, aoPressionar }: Props) {
         suave={!liberado}
         style={!liberado && { textDecorationLine: 'underline' }}
       >
-        {liberado ? `✓ ${acesso}` : `Requer ${acesso}`}
+        {liberado ? `✓ ${nome}` : t('Requer {0}', nome)}
       </Texto>
     </Pressable>
   );

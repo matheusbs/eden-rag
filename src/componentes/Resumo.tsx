@@ -7,6 +7,7 @@ import { diaDoJogo } from '../dominio/tempo';
 import { formatarNumero } from '../dominio/texto';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t } from '../idioma/idioma';
 import { descreverNivelFinal, PrevisaoDeNivel } from './PrevisaoDeNivel';
 import { useCores, useTemPainel } from './tema';
 import { Texto } from './Texto';
@@ -26,7 +27,7 @@ const NOMES_DAS_MOEDAS: Partial<Record<keyof typeof MISSOES, string>> = {
 };
 
 const comPercentual = (nome: string, percentual: number) =>
-  percentual ? `${nome} (+${percentual}%)` : nome;
+  percentual ? t('{0} (+{1}%)', nome, percentual) : nome;
 
 function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado): DadosDoResumo {
   const bonus = estado.bonus[aba];
@@ -37,17 +38,17 @@ function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado): DadosDoResum
     ({ id }) => !estado.foraDaLista.includes(id) || estado.marcacoes[id],
   ).length;
   const numeros = [
-    { nome: comPercentual('EXP base', percentuais.base), valor: totais.base },
-    { nome: comPercentual('EXP classe', percentuais.classe), valor: totais.classe },
+    { nome: comPercentual(t('EXP base'), percentuais.base), valor: totais.base },
+    { nome: comPercentual(t('EXP classe'), percentuais.classe), valor: totais.classe },
   ];
   const nomeDasMoedas = NOMES_DAS_MOEDAS[aba];
-  if (nomeDasMoedas) numeros.push({ nome: nomeDasMoedas, valor: totais.moedas });
+  if (nomeDasMoedas) numeros.push({ nome: t(nomeDasMoedas), valor: totais.moedas });
   return {
     numeros,
     progresso: totais.cumpridas / (consideradas || 1),
-    descricao: `${totais.cumpridas} de ${consideradas} missões cumpridas`,
+    descricao: t('{0} de {1} missões cumpridas', totais.cumpridas, consideradas),
     emUmaLinha: [
-      `${totais.cumpridas} de ${consideradas}`,
+      t('{0} de {1}', totais.cumpridas, consideradas),
       `${formatarNumero(totais.base)} EXP`,
       descreverNivelFinal(estado, aba) ?? '',
     ],
@@ -66,13 +67,17 @@ function resumirInstancias(estado: Estado, agora: number): DadosDoResumo {
   const disponiveis = naLista.filter((i) => estaDisponivel(i, estado, agora)).length;
   return {
     numeros: [
-      { nome: 'Vezes registradas', valor: vezes },
-      { nome: 'Hoje', valor: vezesHoje },
-      { nome: 'Disponíveis', valor: disponiveis },
+      { nome: t('Vezes registradas'), valor: vezes },
+      { nome: t('Hoje'), valor: vezesHoje },
+      { nome: t('Disponíveis'), valor: disponiveis },
     ],
     progresso: emEspera / (naLista.length || 1),
-    descricao: `${emEspera} de ${naLista.length} em espera`,
-    emUmaLinha: [`${disponiveis} disponíveis`, `${vezesHoje} hoje`, `${emEspera} em espera`],
+    descricao: t('{0} de {1} em espera', emEspera, naLista.length),
+    emUmaLinha: [
+      t('{0} disponíveis', disponiveis),
+      t('{0} hoje', vezesHoje),
+      t('{0} em espera', emEspera),
+    ],
   };
 }
 
@@ -130,7 +135,7 @@ export function Resumo({ estado, agora, naLista, executar }: Props) {
         ))}
       </View>
       {temPainel ? <BarraDeProgresso progresso={progresso} descricao={descricao} /> : null}
-      <Texto suave>{`${descricao} · ${naLista} na lista`}</Texto>
+      <Texto suave>{t('{0} · {1} na lista', descricao, naLista)}</Texto>
       {estado.aba === 'instancias' ? null : (
         <PrevisaoDeNivel aba={estado.aba} estado={estado} executar={executar} />
       )}

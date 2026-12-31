@@ -6,6 +6,7 @@ import { aoTeclarEspaco } from './teclado';
 import { useCores } from './tema';
 import { Texto } from './Texto';
 import { Vidro } from './Vidro';
+import { t } from '../idioma/idioma';
 
 interface Props {
   nome: string;
@@ -35,7 +36,7 @@ export function CabecalhoDeGrupo({
         <Pressable
           role="checkbox"
           aria-checked={marcacao.situacao}
-          aria-label={`Marcar ${nome}`}
+          aria-label={t('Marcar {0}', nome)}
           hitSlop={10}
           onPress={marcacao.aoMarcar}
           {...aoTeclarEspaco(marcacao.aoMarcar)}
@@ -59,7 +60,7 @@ export function CabecalhoDeGrupo({
       </Pressable>
       <BotaoTirarOuVoltar
         foraDaLista={foraDaLista}
-        descricao={`${foraDaLista ? 'Adicionar o grupo de volta' : 'Não quero fazer o grupo inteiro'}: ${nome}`}
+        descricao={`${foraDaLista ? t('Adicionar o grupo de volta') : t('Não quero fazer o grupo inteiro')}: ${nome}`}
         forte
         aoPressionar={aoTirarOuVoltar}
       />

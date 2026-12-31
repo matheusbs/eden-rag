@@ -10,6 +10,7 @@ import {
 } from '../dominio/listagem';
 import type { Aba, AbaDeMissao, Estado, FiltroDePersonagem } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t, traduzirOpcoes } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { Grade } from './Grade';
 import { Seletor, type Opcao } from './Seletor';
@@ -60,7 +61,7 @@ const LOCAIS = Object.fromEntries(
     return [
       aba,
       [
-        { valor: '', nome: 'Todos os locais' },
+        { valor: '', nome: t('Todos os locais') },
         ...locais.map((local) => ({ valor: local, nome: local })),
       ],
     ];
@@ -84,75 +85,75 @@ export function CamposDeFiltro({ estado, filtros, mudarFiltros, executar }: Prop
     <Grade>
       {faixas && (
         <Seletor
-          descricao="Faixa"
+          descricao={t('Faixa')}
           valor={filtros.faixa}
-          opcoes={faixas}
+          opcoes={traduzirOpcoes(faixas)}
           aoEscolher={(faixa) => mudarFiltros({ faixa })}
         />
       )}
       {locais && (
         <Seletor
-          descricao="Local"
+          descricao={t('Local')}
           valor={filtros.local}
-          opcoes={locais}
+          opcoes={traduzirOpcoes(locais)}
           aoEscolher={(local) => mudarFiltros({ local })}
         />
       )}
       {locais && (
         <Seletor
-          descricao="Ordem"
+          descricao={t('Ordem')}
           valor={filtros.ordem}
-          opcoes={ORDENS}
+          opcoes={traduzirOpcoes(ORDENS)}
           aoEscolher={(ordem) => mudarFiltros({ ordem })}
         />
       )}
       {ehInstancias && (
         <Seletor
-          descricao="Retorno"
+          descricao={t('Retorno')}
           valor={filtros.retorno}
-          opcoes={RETORNOS}
+          opcoes={traduzirOpcoes(RETORNOS)}
           aoEscolher={(retorno) => mudarFiltros({ retorno })}
         />
       )}
       {ehInstancias && (
         <Seletor
-          descricao="Liga dos Desbravadores"
+          descricao={t('Liga dos Desbravadores')}
           valor={filtros.liga}
-          opcoes={FILTROS_DA_LIGA}
+          opcoes={traduzirOpcoes(FILTROS_DA_LIGA)}
           aoEscolher={(liga) => mudarFiltros({ liga })}
         />
       )}
       {personagem.nivel > 0 && (
         <Seletor
-          descricao="Filtrar pelo personagem"
+          descricao={t('Filtrar pelo personagem')}
           valor={personagem.filtro}
-          opcoes={FILTROS_DO_PERSONAGEM}
+          opcoes={traduzirOpcoes(FILTROS_DO_PERSONAGEM)}
           aoEscolher={(filtro) => executar({ tipo: 'mudarPersonagem', mudanca: { filtro } })}
         />
       )}
       {ehInstancias ? (
         <Botao
-          titulo="Só disponíveis"
+          titulo={t('Só disponíveis')}
           ligado={filtros.soDisponiveis}
           aoPressionar={() => mudarFiltros({ soDisponiveis: !filtros.soDisponiveis })}
         />
       ) : (
         <Botao
-          titulo="Só pendentes"
+          titulo={t('Só pendentes')}
           ligado={filtros.soPendentes}
           aoPressionar={() => mudarFiltros({ soPendentes: !filtros.soPendentes })}
         />
       )}
       {aba === 'evento' && (
         <Botao
-          titulo="Sino Premium"
-          descricao="Mostrar as recompensas do Sino de Apoio Premium"
+          titulo={t('Sino Premium')}
+          descricao={t('Mostrar as recompensas do Sino de Apoio Premium')}
           ligado={estado.sinoPremium}
           aoPressionar={() => executar({ tipo: 'alternarSinoPremium' })}
         />
       )}
       <Botao
-        titulo="Limpar filtros"
+        titulo={t('Limpar filtros')}
         desativado={!filtros.busca && !contarFiltros(filtros)}
         aoPressionar={() => mudarFiltros(SEM_FILTROS)}
       />

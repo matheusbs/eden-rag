@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import type { Entrada } from '../dados/entradas';
+import { t, traduzirNome } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { BotaoDeMapa } from './BotaoDeMapa';
 import { useCores } from './tema';
@@ -19,11 +20,13 @@ export function EntradaDaCaverna({ caverna, entrada, aoLiberar }: Props) {
   const cores = useCores();
   return (
     <Vidro forte style={[estilos.entrada, { borderColor: cores.linha }]}>
-      <Texto suave>{`${aoLiberar ? 'Missão de acesso' : 'Entrada'}: ${entrada.onde}`}</Texto>
+      <Texto
+        suave
+      >{`${aoLiberar ? t('Missão de acesso') : t('Entrada')}: ${traduzirNome(entrada.onde)}`}</Texto>
       <BotaoDeMapa posicao={entrada.posicao} />
       {aoLiberar ? (
         <Botao
-          titulo="Já tenho acesso"
+          titulo={t('Já tenho acesso')}
           descricao={`Já tenho acesso: ${caverna}`}
           aoPressionar={aoLiberar}
           style={estilos.botao}

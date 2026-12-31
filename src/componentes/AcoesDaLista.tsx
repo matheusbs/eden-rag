@@ -1,6 +1,7 @@
 import { GRUPOS } from '../dados/catalogo';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { useTemPainel } from './tema';
 
@@ -25,36 +26,40 @@ export function AcoesDaLista({
 }: Props) {
   const temPainel = useTemPainel();
   const temAberto = GRUPOS[estado.aba].some(({ id }) => !estado.gruposRecolhidos.includes(id));
-  const recolher = temAberto ? 'Recolher' : 'Expandir';
-  const marcar = marcarTudo?.todasMarcadas ? 'Desmarcar' : 'Marcar';
+  const recolher = temAberto ? t('Recolher') : t('Expandir');
+  const recolherTudo = temAberto ? t('Recolher tudo') : t('Expandir tudo');
+  const marcarALista = marcarTudo?.todasMarcadas
+    ? t('Desmarcar toda a lista')
+    : t('Marcar toda a lista');
+  const marcarCurto = marcarTudo?.todasMarcadas ? t('Desmarcar tudo') : t('Marcar tudo');
   // Na tela estreita os quatro cabem numa linha só com nomes curtos.
   const estilo = temPainel ? undefined : { flexGrow: 1, paddingHorizontal: 6 };
   return (
     <>
       {marcarTudo ? (
         <Botao
-          titulo={temPainel ? `${marcar} toda a lista` : `${marcar} tudo`}
-          descricao={`${marcar} toda a lista`}
+          titulo={temPainel ? marcarALista : marcarCurto}
+          descricao={marcarALista}
           aoPressionar={marcarTudo.aoPressionar}
           style={estilo}
         />
       ) : null}
       <Botao
-        titulo={temPainel ? `${recolher} tudo` : recolher}
-        descricao={`${recolher} tudo`}
+        titulo={temPainel ? recolherTudo : recolher}
+        descricao={recolherTudo}
         desativado={buscando}
         aoPressionar={() => executar({ tipo: 'recolherTudo', recolher: temAberto })}
         style={estilo}
       />
       <Botao
-        titulo="Desfazer"
+        titulo={t('Desfazer')}
         desativado={!podeDesfazer}
         aoPressionar={() => executar({ tipo: 'desfazer' })}
         style={estilo}
       />
       <Botao
-        titulo={temPainel ? 'Limpar aba' : 'Limpar'}
-        descricao="Limpar aba"
+        titulo={temPainel ? t('Limpar aba') : t('Limpar')}
+        descricao={t('Limpar aba')}
         desativado={!podeLimpar}
         aoPressionar={() => executar({ tipo: 'limparAba' })}
         style={estilo}

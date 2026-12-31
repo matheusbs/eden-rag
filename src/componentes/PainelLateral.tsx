@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { nomeDoAtivo } from '../dominio/elenco';
+import { t } from '../idioma/idioma';
 import { AbasDoPainel } from './AbasDoPainel';
 import { BlocoDaLiga } from './BlocoDaLiga';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
@@ -11,6 +12,7 @@ import { CamposDeFiltro } from './CamposDeFiltro';
 import { Personagem } from './Personagem';
 import { Resumo } from './Resumo';
 import { Secao } from './Secao';
+import { SeletorDeIdioma } from './SeletorDeIdioma';
 import { LARGURA_DO_PAINEL, RAIO } from './tema';
 import { Texto } from './Texto';
 import type { PropsDoTopo } from './topo';
@@ -35,15 +37,18 @@ export function PainelLateral({
   return (
     <Vidro role="complementary" style={estilos.painel}>
       <ScrollView keyboardShouldPersistTaps="handled">
-        <Texto role="heading" tamanho={30} titulo style={estilos.titulo}>
-          Rag Quests Track
-        </Texto>
-        <Secao titulo="Personagem">
+        <View style={estilos.topo}>
+          <Texto role="heading" tamanho={30} titulo style={estilos.titulo}>
+            Rag Quests Track
+          </Texto>
+          <SeletorDeIdioma curto />
+        </View>
+        <Secao titulo={t('Personagem')}>
           <Personagem elenco={elenco} estado={estado} aoResetar={aoResetar} executar={executar} />
         </Secao>
         <Secao
-          titulo="Listas"
-          nota={personagem.nivel ? `liberadas no nível ${personagem.nivel}` : undefined}
+          titulo={t('Listas')}
+          nota={personagem.nivel ? t('liberadas no nível {0}', personagem.nivel) : undefined}
         >
           <AbasDoPainel
             abas={abas}
@@ -52,16 +57,16 @@ export function PainelLateral({
           />
         </Secao>
         <Secao
-          titulo="Progresso"
+          titulo={t('Progresso')}
           nota={
             falhaAoSalvar
-              ? 'Não consegui salvar neste aparelho.'
-              : mensagem || 'Salvo neste aparelho.'
+              ? t('Não consegui salvar neste aparelho.')
+              : mensagem || t('Salvo neste aparelho.')
           }
         >
           <Resumo estado={estado} agora={agora} naLista={naLista} executar={executar} />
         </Secao>
-        <Secao titulo="Filtros">
+        <Secao titulo={t('Filtros')}>
           <CampoDeBusca busca={filtros.busca} aoBuscar={(busca) => mudarFiltros({ busca })} />
           <CamposDeFiltro
             estado={estado}
@@ -71,12 +76,12 @@ export function PainelLateral({
           />
         </Secao>
         {aba === 'instancias' ? (
-          <Secao titulo="Liga dos Desbravadores">
+          <Secao titulo={t('Liga dos Desbravadores')}>
             <BlocoDaLiga estado={estado} agora={agora} executar={executar} />
           </Secao>
         ) : (
           <Secao
-            titulo="Bônus de EXP"
+            titulo={t('Bônus de EXP')}
             nota={descreverBonus(estado.bonus[aba])}
             aberta={bonusAberto}
             aoAlternar={() => definirBonusAberto(!bonusAberto)}
@@ -87,8 +92,8 @@ export function PainelLateral({
         <View style={estilos.resetar}>
           <BotaoComConfirmacao
             key={aba}
-            titulo="Resetar tudo"
-            confirmacao={`Apagar tudo de ${nomeDoAtivo(elenco)}`}
+            titulo={t('Resetar tudo')}
+            confirmacao={t('Apagar tudo de {0}', nomeDoAtivo(elenco))}
             aoConfirmar={aoResetar}
           />
         </View>
@@ -104,7 +109,8 @@ const estilos = StyleSheet.create({
     borderRadius: RAIO + 1,
     overflow: 'hidden',
   },
-  titulo: { paddingHorizontal: 16, paddingVertical: 8 },
+  topo: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 8 },
+  titulo: { flex: 1 },
   resetar: {
     flexDirection: 'row',
     flexWrap: 'wrap',

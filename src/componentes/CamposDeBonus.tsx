@@ -5,6 +5,7 @@ import { BONUS_MAXIMO_DO_SERVIDOR } from '../dominio/estado';
 import { percentuaisDeBonus } from '../dominio/experiencia';
 import type { AbaDeMissao, Bonus } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t, traduzirOpcoes } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { Seletor } from './Seletor';
@@ -19,7 +20,10 @@ const MANUAIS = [
 const OUTRO = 'outro';
 const BONUS_DO_SERVIDOR = ['0', '10', '50', '100', '200', '300'];
 const OPCOES_DO_SERVIDOR = [
-  ...BONUS_DO_SERVIDOR.map((valor) => ({ valor, nome: valor === '0' ? 'Normal' : `+${valor}%` })),
+  ...BONUS_DO_SERVIDOR.map((valor) => ({
+    valor,
+    nome: valor === '0' ? t('Normal') : `+${valor}%`,
+  })),
   { valor: OUTRO, nome: 'Outro' },
 ];
 
@@ -47,27 +51,27 @@ export function CamposDeBonus({ aba, bonus, executar }: Props) {
   const mudar = (mudanca: Partial<Bonus>) => executar({ tipo: 'mudarBonus', aba, mudanca });
   return (
     <View style={estilos.campos}>
-      <Campo nome="Manual base">
+      <Campo nome={t('Manual base')}>
         <Seletor
-          descricao="Manual de EXP de base"
+          descricao={t('Manual de EXP de base')}
           valor={String(bonus.manualBase)}
-          opcoes={MANUAIS}
+          opcoes={traduzirOpcoes(MANUAIS)}
           aoEscolher={(valor) => mudar({ manualBase: Number(valor) })}
         />
       </Campo>
-      <Campo nome="Manual classe">
+      <Campo nome={t('Manual classe')}>
         <Seletor
-          descricao="Manual de EXP de classe"
+          descricao={t('Manual de EXP de classe')}
           valor={String(bonus.manualClasse)}
-          opcoes={MANUAIS}
+          opcoes={traduzirOpcoes(MANUAIS)}
           aoEscolher={(valor) => mudar({ manualClasse: Number(valor) })}
         />
       </Campo>
-      <Campo nome="Servidor Freya">
+      <Campo nome={t('Servidor Freya')}>
         <Seletor
-          descricao="Bônus do servidor Freya"
+          descricao={t('Bônus do servidor Freya')}
           valor={usaOutro ? OUTRO : servidor}
-          opcoes={OPCOES_DO_SERVIDOR}
+          opcoes={traduzirOpcoes(OPCOES_DO_SERVIDOR)}
           aoEscolher={(valor) => {
             definirEscolheuOutro(valor === OUTRO);
             if (valor !== OUTRO) mudar({ servidor: Number(valor) });
@@ -75,7 +79,7 @@ export function CamposDeBonus({ aba, bonus, executar }: Props) {
         />
         {usaOutro ? (
           <CampoDeNumero
-            descricao="Bônus do servidor em porcentagem"
+            descricao={t('Bônus do servidor em porcentagem')}
             valor={bonus.servidor}
             aoConfirmar={(valor) => mudar({ servidor: valor })}
             dica="%"
@@ -84,8 +88,8 @@ export function CamposDeBonus({ aba, bonus, executar }: Props) {
         ) : null}
       </Campo>
       <Botao
-        titulo="Biscoiteira +5%"
-        descricao="Kafra dos Biscoitos: +5% de EXP de classe"
+        titulo={t('Biscoiteira +5%')}
+        descricao={t('Kafra dos Biscoitos: +5% de EXP de classe')}
         ligado={bonus.biscoiteira}
         aoPressionar={() => mudar({ biscoiteira: !bonus.biscoiteira })}
       />
@@ -96,7 +100,7 @@ export function CamposDeBonus({ aba, bonus, executar }: Props) {
 /** Diz, com o bloco fechado, o que está valendo. */
 export function descreverBonus(bonus: Bonus): string {
   const { base, classe } = percentuaisDeBonus(bonus);
-  return base || classe ? `+${base}% base, +${classe}% classe` : 'nenhum';
+  return base || classe ? t('+{0}% base, +{1}% classe', base, classe) : t('nenhum');
 }
 
 const estilos = StyleSheet.create({

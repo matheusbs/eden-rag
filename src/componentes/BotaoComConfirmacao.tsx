@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { Botao } from './Botao';
+import { t } from '../idioma/idioma';
 
 interface Props {
   titulo: string;
@@ -17,13 +18,13 @@ export function BotaoComConfirmacao({ titulo, confirmacao, aoConfirmar }: Props)
   return (
     <>
       <Botao
-        titulo="Cancelar"
-        descricao={`Cancelar: ${titulo}`}
+        titulo={t('Cancelar')}
+        descricao={t('Cancelar: {0}', titulo)}
         aoPressionar={() => definirConfirmando(false)}
       />
       <Botao
         titulo={confirmacao}
-        descricao={`Confirmar: ${confirmacao}, sem volta`}
+        descricao={t('Confirmar: {0}, sem volta', confirmacao)}
         perigo
         aoPressionar={aoConfirmar}
       />

@@ -8,6 +8,7 @@ import {
   MISSOES_QUE_VOLTAM,
   TODAS_AS_MISSOES,
 } from '../dados/catalogo';
+import { t, traduzirNome } from '../idioma/idioma';
 import {
   criarEstadoInicial,
   GANHO_MAXIMO,
@@ -96,7 +97,7 @@ function virarDia(quadro: Quadro, agora: number): Quadro {
       diasDasSemanais,
     },
     desfazer: { ...quadro.desfazer, eden: [], limite: [], ilusao: [] },
-    mensagem: zerouAlguma ? 'Novo dia: diárias zeradas às 4h.' : quadro.mensagem,
+    mensagem: zerouAlguma ? t('Novo dia: diárias zeradas às 4h.') : quadro.mensagem,
   };
 }
 
@@ -124,7 +125,8 @@ function ajustarGrupos(quadro: Quadro, agora: number): Quadro {
     if (completo) {
       completos.add(grupo.id);
       recolhidos.add(grupo.id);
-      if (grupo.aba === estado.aba) mensagem = `${grupo.nome}: tudo feito, grupo recolhido.`;
+      if (grupo.aba === estado.aba)
+        mensagem = t('{0}: tudo feito, grupo recolhido.', traduzirNome(grupo.nome));
     } else {
       completos.delete(grupo.id);
       recolhidos.delete(grupo.id);
@@ -181,7 +183,7 @@ function desfazer(quadro: Quadro): Quadro {
     mudanca.liga = anterior.liga;
   }
   return {
-    ...mudar(quadro, mudanca, 'Alteração desfeita.'),
+    ...mudar(quadro, mudanca, t('Alteração desfeita.')),
     desfazer: { ...quadro.desfazer, [estado.aba]: quadro.desfazer[estado.aba].slice(0, -1) },
   };
 }
@@ -254,12 +256,16 @@ function registrar(quadro: Quadro, id: string, ganhoInformado: number, agora: nu
     const [unica] = pendentes;
     if (unica && possiveis.length === 1) {
       liga = incluirNaLiga(liga, unica.id, agora);
-      complemento = `, +${contar(unica.moedas, 'moeda', 'moedas')} da Liga.`;
+      complemento = t(', +{0} da Liga.', contar(unica.moedas, 'moeda', 'moedas'));
     } else if (pendentes.length) {
-      complemento = '. Marque a missão da Liga que você fez.';
+      complemento = t('. Marque a missão da Liga que você fez.');
     }
   }
-  return mudarComVolta(quadro, { registros, liga }, `${instancia.nome} registrada${complemento}`);
+  return mudarComVolta(
+    quadro,
+    { registros, liga },
+    t('{0} registrada{1}', traduzirNome(instancia.nome), complemento),
+  );
 }
 
 function apagarRegistro(quadro: Quadro, id: string, horario: number): Quadro {
@@ -296,7 +302,7 @@ function limparAba(quadro: Quadro): Quadro {
     return mudarComVolta(
       quadro,
       { registros: {}, liga: {} },
-      'Registros apagados. Use Desfazer para voltar.',
+      t('Registros apagados. Use Desfazer para voltar.'),
     );
   }
   const limpo = marcar(
@@ -304,7 +310,7 @@ function limparAba(quadro: Quadro): Quadro {
     MISSOES[estado.aba].map(({ id }) => id),
     false,
   );
-  return { ...limpo, mensagem: 'Marcações limpas. Use Desfazer para voltar.' };
+  return { ...limpo, mensagem: t('Marcações limpas. Use Desfazer para voltar.') };
 }
 
 function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
@@ -340,7 +346,10 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
         ...mudarPersonagem(quadro, {
           acessos: tinha ? acessos.filter((a) => a !== acao.acesso) : [...acessos, acao.acesso],
         }),
-        mensagem: `Acesso ${tinha ? 'desmarcado' : 'marcado'}: ${acao.acesso}.`,
+        mensagem: t(
+          tinha ? 'Acesso desmarcado: {0}.' : 'Acesso marcado: {0}.',
+          traduzirNome(acao.acesso),
+        ),
       };
     }
     case 'tirarDaLista': {
@@ -350,15 +359,17 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
         quadro,
         { foraDaLista: [...estado.foraDaLista, ...novos] },
         novos.length > 1
-          ? `${novos.length} foram para “Não quero fazer”, no fim da lista.`
-          : 'Foi para “Não quero fazer”, no fim da lista.',
+          ? t('{0} foram para “Não quero fazer”, no fim da lista.', novos.length)
+          : t('Foi para “Não quero fazer”, no fim da lista.'),
       );
     }
     case 'devolverParaLista':
       return mudarComVolta(
         quadro,
         { foraDaLista: estado.foraDaLista.filter((id) => !acao.ids.includes(id)) },
-        acao.ids.length > 1 ? `${acao.ids.length} voltaram para a lista.` : 'Voltou para a lista.',
+        acao.ids.length > 1
+          ? t('{0} voltaram para a lista.', acao.ids.length)
+          : t('Voltou para a lista.'),
       );
     case 'alternarGrupo':
       return mudar(quadro, {
@@ -383,12 +394,12 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
         ? mudarComVolta(
             quadro,
             { liga: retirarDaLiga(estado.liga, acao.id, ultimo) },
-            'Missão da Liga desmarcada.',
+            t('Missão da Liga desmarcada.'),
           )
         : mudarComVolta(
             quadro,
             { liga: incluirNaLiga(estado.liga, acao.id, agora) },
-            `+${contar(cacada.moedas, 'moeda', 'moedas')} da Liga.`,
+            t('+{0} da Liga.', contar(cacada.moedas, 'moeda', 'moedas')),
           );
     }
     case 'trocarItem': {
@@ -397,7 +408,7 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
       return mudarComVolta(
         quadro,
         { liga: incluirNaLiga(estado.liga, acao.id, agora) },
-        `${troca.nome}: +${contar(troca.moedas, 'moeda', 'moedas')}.`,
+        `${traduzirNome(troca.nome)}: +${contar(troca.moedas, 'moeda', 'moedas')}.`,
       );
     }
     case 'apagarRegistroDaLiga':
@@ -411,14 +422,14 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
     case 'resetarTudo':
       return {
         ...criarQuadro({ ...criarEstadoInicial(agora), aba: estado.aba }),
-        mensagem: 'Tudo apagado. O quadro voltou ao início.',
+        mensagem: t('Tudo apagado. O quadro voltou ao início.'),
       };
     case 'desfazer':
       return desfazer(quadro);
   }
 }
 
-/** Puro: o horário vem de fora, então o mesmo quadro e a mesma ação dão sempre o mesmo resultado. */
+/** O horário vem de fora: o mesmo quadro e a mesma ação dão sempre o mesmo resultado, e só o idioma das mensagens varia. */
 export function reduzir(quadro: Quadro, { agora, ...acao }: Acao & { agora: number }): Quadro {
   return ajustarGrupos(aplicar(virarDia(quadro, agora), acao as Acao, agora), agora);
 }

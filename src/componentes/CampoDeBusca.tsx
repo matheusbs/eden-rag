@@ -1,6 +1,7 @@
 import { StyleSheet, TextInput } from 'react-native';
 
 import { FONTES, RAIO, useAlturaDoControle, useCores, useTemPainel } from './tema';
+import { t } from '../idioma/idioma';
 
 interface Props {
   busca: string;
@@ -14,10 +15,10 @@ export function CampoDeBusca({ busca, aoBuscar }: Props) {
   return (
     <TextInput
       role="searchbox"
-      aria-label="Buscar"
+      aria-label={t('Buscar')}
       value={busca}
       onChangeText={aoBuscar}
-      placeholder={temPainel ? 'Buscar missão, monstro ou item' : 'Buscar'}
+      placeholder={temPainel ? t('Buscar missão, monstro ou item') : t('Buscar')}
       placeholderTextColor={cores.suave}
       maxLength={60}
       autoCorrect={false}

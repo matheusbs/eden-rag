@@ -14,6 +14,7 @@ import { Botao } from './Botao';
 import { CORTINA, RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 import { Vidro } from './Vidro';
+import { t } from '../idioma/idioma';
 
 interface Props {
   aberta: boolean;
@@ -39,7 +40,7 @@ export function Folha({ aberta, titulo, aoFechar, children }: Props) {
         style={estilos.tela}
       >
         <Pressable
-          aria-label={`Fechar ${titulo}`}
+          aria-label={t('Fechar {0}', titulo)}
           tabIndex={-1}
           style={[StyleSheet.absoluteFill, estilos.cortina]}
           onPress={aoFechar}
@@ -49,7 +50,7 @@ export function Folha({ aberta, titulo, aoFechar, children }: Props) {
             <Texto role="heading" aria-level={2} tamanho={18} forte style={estilos.titulo}>
               {titulo}
             </Texto>
-            <Botao titulo="Pronto" destaque aoPressionar={aoFechar} />
+            <Botao titulo={t('Pronto')} destaque aoPressionar={aoFechar} />
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={estilos.conteudo}>
             {children}

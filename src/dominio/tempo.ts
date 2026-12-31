@@ -1,4 +1,5 @@
 import type { Instancia } from './tipos';
+import { idiomaAtual, t } from '../idioma/idioma';
 
 const MINUTO = 60_000;
 const HORA = 60 * MINUTO;
@@ -59,37 +60,43 @@ export function calcularRetorno(
   return volta > agora ? volta : 0;
 }
 
+const MESES_EM_INGLES = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+
 const doisDigitos = (valor: number) => String(valor).padStart(2, '0');
 
-/** "31/12, 04:00", no fuso do aparelho. */
+/** "31/12, 04:00", ou "Dec 31, 04:00" em inglês, no fuso do aparelho. */
 export function formatarDataEHora(horario: number): string {
   const data = new Date(horario);
-  return `${doisDigitos(data.getDate())}/${doisDigitos(data.getMonth() + 1)}, ${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}`;
+  const dia =
+    idiomaAtual() === 'en'
+      ? `${MESES_EM_INGLES[data.getMonth()]} ${data.getDate()}`
+      : `${doisDigitos(data.getDate())}/${doisDigitos(data.getMonth() + 1)}`;
+  return `${dia}, ${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}`;
 }
 
 /** "em 2h 15min" quando falta menos de um dia; senão "sáb. 02/01, 04:00". */
 export function formatarRetorno(volta: number, agora: number): string {
   const minutos = Math.ceil((volta - agora) / MINUTO);
   if (minutos >= 24 * 60) {
-    return `${NOMES_DOS_DIAS[new Date(volta).getDay()]} ${formatarDataEHora(volta)}`;
+    return `${t(NOMES_DOS_DIAS[new Date(volta).getDay()])} ${formatarDataEHora(volta)}`;
   }
   const partes = [];
   if (minutos >= 60) partes.push(`${Math.floor(minutos / 60)}h`);
   if (minutos % 60) partes.push(`${minutos % 60}min`);
-  return `em ${partes.join(' ')}`;
+  return t('em {0}', partes.join(' '));
 }
 
 export function descreverRetorno({ retorno }: Pick<Instancia, 'retorno'>): string {
   switch (retorno.tipo) {
     case 'diario':
-      return 'Diário';
+      return t('Diário');
     case 'dias':
-      return retorno.quantidade === 7 ? '1 semana' : `${retorno.quantidade} dias`;
+      return retorno.quantidade === 7 ? t('1 semana') : t('{0} dias', retorno.quantidade);
     case 'horas':
-      return retorno.quantidade === 1 ? '1 hora' : `${retorno.quantidade} horas`;
+      return retorno.quantidade === 1 ? t('1 hora') : t('{0} horas', retorno.quantidade);
     case 'fimDeSemana':
-      return 'Sábado e domingo';
+      return t('Sábado e domingo');
     case 'diaDaSemana':
-      return retorno.dias.includes(4) ? 'Quinta-feira' : 'Sexta-feira';
+      return retorno.dias.includes(4) ? t('Quinta-feira') : t('Sexta-feira');
   }
 }

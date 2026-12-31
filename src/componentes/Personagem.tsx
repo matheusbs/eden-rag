@@ -15,11 +15,13 @@ import { NIVEL_MAXIMO } from '../dominio/estado';
 import { nivelPermite } from '../dominio/requisitos';
 import type { Estado } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
+import { t, traduzirNome, traduzirOpcoes } from '../idioma/idioma';
 import { Botao } from './Botao';
 import { BotaoComConfirmacao } from './BotaoComConfirmacao';
 import { CampoDeNumero } from './CampoDeNumero';
 import { ModalDeConfirmacao } from './ModalDeConfirmacao';
 import { Seletor } from './Seletor';
+import { SeletorDeIdioma } from './SeletorDeIdioma';
 import { FONTES, RAIO, useAlturaDoControle, useCores, useTemPainel } from './tema';
 import { Texto } from './Texto';
 
@@ -68,7 +70,7 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   const seletor = (
     <View style={estilos.flexivel}>
       <Seletor
-        descricao="Personagem"
+        descricao={t('Personagem')}
         valor={ativo}
         opcoes={personagens.map((item, posicao) => {
           const { nivel } = item.quadro.estado.personagem;
@@ -82,16 +84,16 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   const nivel = (
     <>
       <CampoDeNumero
-        descricao="Nível de base"
+        descricao={t('Nível de base')}
         valor={personagem.nivel}
         aoConfirmar={(valor) => executar({ tipo: 'mudarPersonagem', mudanca: { nivel: valor } })}
-        dica="Nv."
+        dica={t('Nv.')}
         digitos={3}
       />
       {personagem.nivel > 0 && personagem.nivel < NIVEL_MAXIMO ? (
         <Botao
           titulo="+1"
-          descricao="Subir um nível"
+          descricao={t('Subir um nível')}
           aoPressionar={() =>
             executar({ tipo: 'mudarPersonagem', mudanca: { nivel: personagem.nivel + 1 } })
           }
@@ -102,23 +104,23 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   const editar = (
     <Botao
       titulo="✎"
-      descricao="Editar o personagem"
+      descricao={t('Editar o personagem')}
       ligado={editando}
       aoPressionar={() => definirEditando(!editando)}
     />
   );
   const excluir = (
     <Botao
-      titulo="Excluir"
-      descricao="Excluir este personagem"
+      titulo={t('Excluir')}
+      descricao={t('Excluir este personagem')}
       desativado={personagens.length === 1}
       aoPressionar={() => definirExcluindo(true)}
     />
   );
   const novo = (
     <Botao
-      titulo="+ Novo"
-      descricao="Criar outro personagem"
+      titulo={t('+ Novo')}
+      descricao={t('Criar outro personagem')}
       desativado={personagens.length >= LIMITE_DE_PERSONAGENS}
       aoPressionar={() => mudarDePersonagem({ tipo: 'criarPersonagem' })}
     />
@@ -130,15 +132,15 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
     <>
       <View style={estilos.flexivel}>
         <Seletor
-          descricao="Linha da classe"
+          descricao={t('Linha da classe')}
           valor={personagem.classe}
-          opcoes={OPCOES_DE_CLASSE}
+          opcoes={traduzirOpcoes(OPCOES_DE_CLASSE)}
           aoEscolher={(classe) => executar({ tipo: 'mudarPersonagem', mudanca: { classe } })}
         />
       </View>
       <Botao
-        titulo={`Acessos ${feitos}/${acessos.length}`}
-        descricao={`Missões de acesso feitas: ${feitos} de ${acessos.length}`}
+        titulo={t('Acessos {0}/{1}', feitos, acessos.length)}
+        descricao={t('Missões de acesso feitas: {0} de {1}', feitos, acessos.length)}
         ligado={acessosAbertos}
         aoPressionar={() => definirAcessosAbertos(!acessosAbertos)}
       />
@@ -147,12 +149,12 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   const listaDeAcessos = acessosAbertos ? (
     <View style={estilos.acessos}>
       <Texto suave style={estilos.explicacao}>
-        Missões de acesso que você já fez. Aparecem só as que o seu nível permite.
+        {t('Missões de acesso que você já fez. Aparecem só as que o seu nível permite.')}
       </Texto>
       {acessos.map((acesso) => (
         <Botao
           key={acesso}
-          titulo={acesso}
+          titulo={traduzirNome(acesso)}
           ligado={personagem.acessos.includes(acesso)}
           aoPressionar={() => executar({ tipo: 'alternarAcesso', acesso })}
         />
@@ -161,11 +163,11 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   ) : null;
   const campoDoNome = (
     <TextInput
-      aria-label="Nome do personagem"
+      aria-label={t('Nome do personagem')}
       value={personagemAtivo(elenco).nome}
       onChangeText={(nome) => executar({ tipo: 'renomearPersonagem', nome })}
       onSubmitEditing={() => definirEditando(false)}
-      placeholder="Nome do personagem"
+      placeholder={t('Nome do personagem')}
       placeholderTextColor={cores.suave}
       maxLength={TAMANHO_DO_NOME}
       autoCorrect={false}
@@ -183,9 +185,11 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
   const modal = (
     <ModalDeConfirmacao
       aberto={excluindo}
-      titulo={`Excluir ${nomeDoAtivo(elenco)}?`}
-      mensagem="As marcações, os registros e tudo mais deste personagem serão apagados. Não dá para desfazer."
-      confirmacao="Excluir personagem"
+      titulo={t('Excluir {0}?', nomeDoAtivo(elenco))}
+      mensagem={t(
+        'As marcações, os registros e tudo mais deste personagem serão apagados. Não dá para desfazer.',
+      )}
+      confirmacao={t('Excluir personagem')}
       aoConfirmar={() => executar({ tipo: 'excluirPersonagem' })}
       aoCancelar={() => definirExcluindo(false)}
     />
@@ -224,14 +228,15 @@ export function Personagem({ elenco, estado, aoResetar, executar }: Props) {
           contentContainerStyle={estilos.camposDaEdicao}
         >
           <View style={estilos.linha}>{classeEAcessos}</View>
+          <SeletorDeIdioma />
           {listaDeAcessos}
           {campoDoNome}
           <View style={[estilos.linha, estilos.quebra]}>
             {novo}
             {excluir}
             <BotaoComConfirmacao
-              titulo="Resetar tudo"
-              confirmacao={`Apagar tudo de ${nomeDoAtivo(elenco)}`}
+              titulo={t('Resetar tudo')}
+              confirmacao={t('Apagar tudo de {0}', nomeDoAtivo(elenco))}
               aoConfirmar={aoResetar}
             />
           </View>

@@ -69,6 +69,7 @@ export function Botao({
 
 const estilos = StyleSheet.create({
   botao: {
+    maxWidth: '100%',
     paddingHorizontal: 11,
     paddingVertical: 6,
     borderWidth: 1,

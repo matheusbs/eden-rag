@@ -20,11 +20,13 @@ beforeEach(async () => {
     .mockReturnValue({ width: 1600, height: 800, scale: 1, fontScale: 1 });
   ouvintes = new Set();
   // O ambiente dos testes é o do celular, que não tem os eventos do navegador.
+  Object.assign(globalThis, { document: { documentElement: {} } });
   Object.assign(window, {
     addEventListener: (_: string, ouvinte: Ouvinte) => ouvintes.add(ouvinte),
     removeEventListener: (_: string, ouvinte: Ouvinte) => ouvintes.delete(ouvinte),
   });
   await AsyncStorage.clear();
+  await AsyncStorage.setItem('quadro-do-eden:idioma', 'pt');
   jest.clearAllMocks();
 });
 

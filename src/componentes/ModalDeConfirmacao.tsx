@@ -4,6 +4,7 @@ import { Botao } from './Botao';
 import { CORTINA, RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 import { Vidro } from './Vidro';
+import { t } from '../idioma/idioma';
 
 interface Props {
   aberto: boolean;
@@ -34,7 +35,7 @@ export function ModalDeConfirmacao({
     >
       <View style={estilos.tela}>
         <Pressable
-          aria-label="Fechar sem confirmar"
+          aria-label={t('Fechar sem confirmar')}
           tabIndex={-1}
           style={[StyleSheet.absoluteFill, estilos.cortina]}
           onPress={aoCancelar}
@@ -45,7 +46,7 @@ export function ModalDeConfirmacao({
           </Texto>
           <Texto>{mensagem}</Texto>
           <View style={estilos.botoes}>
-            <Botao titulo="Cancelar" aoPressionar={aoCancelar} />
+            <Botao titulo={t('Cancelar')} aoPressionar={aoCancelar} />
             <Botao titulo={confirmacao} perigo aoPressionar={aoConfirmar} />
           </View>
         </Vidro>

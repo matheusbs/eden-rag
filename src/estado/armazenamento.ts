@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
 import { lerElencoSalvo, type Elenco } from '../dominio/elenco';
+import { idiomaDoAparelho, IDIOMAS, type Idioma } from '../idioma/idioma';
 
 /** O nome antigo do app fica aqui de propósito: trocar a chave apagaria o que já está salvo. */
 export const CHAVE = 'quadro-do-eden:v2';
@@ -32,4 +33,17 @@ export function aoSalvarEmOutraAba(avisar: () => void): () => void {
   };
   window.addEventListener('storage', ouvir);
   return () => window.removeEventListener('storage', ouvir);
+}
+
+const CHAVE_DO_IDIOMA = 'quadro-do-eden:idioma';
+
+/** O escolhido ou, na primeira vez, o do aparelho. */
+export async function carregarIdioma(): Promise<Idioma> {
+  const salvo = await AsyncStorage.getItem(CHAVE_DO_IDIOMA).catch(() => null);
+  return IDIOMAS.find(({ valor }) => valor === salvo)?.valor ?? idiomaDoAparelho();
+}
+
+/** Se não der para salvar, o idioma vale até fechar o app. */
+export async function salvarIdioma(idioma: Idioma): Promise<void> {
+  await AsyncStorage.setItem(CHAVE_DO_IDIOMA, idioma).catch(() => {});
 }

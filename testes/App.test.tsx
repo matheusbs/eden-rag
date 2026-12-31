@@ -16,6 +16,7 @@ function usarLargura(width: number) {
 beforeEach(async () => {
   jest.useFakeTimers({ now: AGORA });
   await AsyncStorage.clear();
+  await AsyncStorage.setItem('quadro-do-eden:idioma', 'pt');
   jest.clearAllMocks();
   usarLargura(1600);
 });
@@ -69,7 +70,10 @@ it('abre normalmente com dados corrompidos', async () => {
 });
 
 it('se a leitura falhar, avisa e não grava por cima do que existe', async () => {
-  jest.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('sem acesso'));
+  jest
+    .spyOn(AsyncStorage, 'getItem')
+    .mockResolvedValueOnce('pt')
+    .mockRejectedValueOnce(new Error('sem acesso'));
   await abrir();
   expect(screen.getByText('Não consegui salvar neste aparelho.')).toBeTruthy();
   await tocar('checkbox', 'Filtro dos Sonhos, nível 100');

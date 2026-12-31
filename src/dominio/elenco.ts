@@ -1,6 +1,7 @@
 import { criarEstadoInicial, lerEstadoSalvo } from './estado';
 import { criarQuadro, reduzir, type Acao, type Quadro } from './redutor';
 import type { Estado } from './tipos';
+import { t, traduzirNome } from '../idioma/idioma';
 
 export const LIMITE_DE_PERSONAGENS = 20;
 export const TAMANHO_DO_NOME = 24;
@@ -45,7 +46,9 @@ export function personagemAtivo({ ativo, personagens }: Elenco): PersonagemDoEle
 }
 
 export function nomeDeExibicao({ nome, quadro }: PersonagemDoElenco, posicao: number): string {
-  return nome.trim() || quadro.estado.personagem.classe || `Personagem ${posicao + 1}`;
+  return (
+    nome.trim() || traduzirNome(quadro.estado.personagem.classe) || t('Personagem {0}', posicao + 1)
+  );
 }
 
 export function nomeDoAtivo(elenco: Elenco): string {

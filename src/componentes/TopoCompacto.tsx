@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { percentuaisDeBonus } from '../dominio/experiencia';
 import { indicarConteudo } from '../dominio/indicacao';
 import { contarFiltros } from '../dominio/listagem';
+import { t } from '../idioma/idioma';
 import { BlocoDaLiga } from './BlocoDaLiga';
 import { Botao } from './Botao';
 import { CampoDeBusca } from './CampoDeBusca';
@@ -46,12 +47,12 @@ export function TopoCompacto({
       <View style={estilos.linha}>
         <CampoDeBusca busca={filtros.busca} aoBuscar={(busca) => mudarFiltros({ busca })} />
         <Botao
-          titulo={quantosFiltros ? `Filtros (${quantosFiltros})` : 'Filtros'}
+          titulo={quantosFiltros ? t('Filtros ({0})', quantosFiltros) : t('Filtros')}
           ligado={quantosFiltros > 0}
           aoPressionar={() => definirFolha('filtros')}
         />
         <Botao
-          titulo={bonus ? (maiorBonus ? `Bônus +${maiorBonus}%` : 'Bônus') : 'Liga'}
+          titulo={bonus ? (maiorBonus ? t('Bônus +{0}%', maiorBonus) : t('Bônus')) : t('Liga')}
           ligado={maiorBonus > 0}
           aoPressionar={() => definirFolha('extra')}
         />
@@ -59,7 +60,7 @@ export function TopoCompacto({
       <Pressable
         role="button"
         aria-expanded={detalhado}
-        aria-label={`Progresso: ${descricao}`}
+        aria-label={t('Progresso: {0}', descricao)}
         onPress={() => definirDetalhado(!detalhado)}
         style={estilos.resumo}
       >
@@ -80,7 +81,7 @@ export function TopoCompacto({
       </Pressable>
       {falhaAoSalvar ? (
         <Texto aria-live="polite" forte style={{ color: cores.perigo }}>
-          Não consegui salvar neste aparelho.
+          {t('Não consegui salvar neste aparelho.')}
         </Texto>
       ) : null}
       {detalhado ? (
@@ -90,18 +91,18 @@ export function TopoCompacto({
         </>
       ) : null}
 
-      <Folha aberta={folha === 'filtros'} titulo="Filtros" aoFechar={fechar}>
+      <Folha aberta={folha === 'filtros'} titulo={t('Filtros')} aoFechar={fechar}>
         <CamposDeFiltro
           estado={estado}
           filtros={filtros}
           mudarFiltros={mudarFiltros}
           executar={executar}
         />
-        <Texto suave>{`${naLista} na lista`}</Texto>
+        <Texto suave>{t('{0} na lista', naLista)}</Texto>
       </Folha>
       <Folha
         aberta={folha === 'extra'}
-        titulo={bonus ? 'Bônus de EXP' : 'Liga dos Desbravadores'}
+        titulo={bonus ? t('Bônus de EXP') : t('Liga dos Desbravadores')}
         aoFechar={fechar}
       >
         {aba === 'instancias' ? (

@@ -1,5 +1,6 @@
 import { itensDaAba } from '../dados/catalogo';
 import { CLASSES } from '../dados/classes';
+import { t, traduzirNome } from '../idioma/idioma';
 import { cacadasPendentes } from './liga';
 import { ehInstancia, estaDisponivel } from './listagem';
 import { acessoLiberado, nivelPermite, resumirLiberados } from './requisitos';
@@ -19,8 +20,8 @@ function sugerirInstancia(instancias: Instancia[], estado: Estado, agora: number
     .sort((a, b) => b.moedas - a.moedas || b.instancia.nivel - a.instancia.nivel);
   const [melhor] = comMoedas;
   if (!melhor) return '';
-  const moedas = melhor.moedas ? ` (${contar(melhor.moedas, 'moeda', 'moedas')} na Liga)` : '';
-  return `Sugestão: ${melhor.instancia.nome}${moedas}.`;
+  const moedas = melhor.moedas ? t(' ({0} na Liga)', contar(melhor.moedas, 'moeda', 'moedas')) : '';
+  return t('Sugestão: {0}{1}.', traduzirNome(melhor.instancia.nome), moedas);
 }
 
 function sugerirMissao(missoes: Missao[], estado: Estado): string {
@@ -28,28 +29,40 @@ function sugerirMissao(missoes: Missao[], estado: Estado): string {
     .filter((m) => m.expBase > 0 && !estado.marcacoes[m.id] && acessoLiberado(m, estado))
     .sort((a, b) => b.expBase - a.expBase);
   if (!melhor) return '';
-  return `Maior EXP pendente: ${melhor.nome} (${formatarNumero(melhor.expBase)} base).`;
+  return t(
+    'Maior EXP pendente: {0} ({1} base).',
+    traduzirNome(melhor.nome),
+    formatarNumero(melhor.expBase),
+  );
 }
 
 /** Frase que diz o que o nível libera e por onde começar. */
 export function indicarConteudo(estado: Estado, agora: number): string {
   const { nivel, classe } = estado.personagem;
   if (!nivel) {
-    return 'Informe o nível e a classe no topo para ver só o que dá para fazer com o seu personagem.';
+    return t(
+      'Informe o nível e a classe no topo para ver só o que dá para fazer com o seu personagem.',
+    );
   }
   const itens = itensDaAba(estado.aba).filter(({ id }) => !estado.foraDaLista.includes(id));
   const { liberados, proximoNivel, abremNoProximo } = resumirLiberados(itens, nivel);
   const noNivel = itens.filter((item) => nivelPermite(item, nivel));
-  const nomeDosItens = estado.aba === 'instancias' ? 'instâncias' : 'missões';
+  const nomeDosItens = estado.aba === 'instancias' ? t('instâncias') : t('missões');
 
   const frases = [
     liberados
-      ? `${liberados} de ${itens.length} ${nomeDosItens} no seu nível.`
-      : `Nada liberado no nível ${nivel} ainda.`,
+      ? t('{0} de {1} {2} no seu nível.', liberados, itens.length, nomeDosItens)
+      : t('Nada liberado no nível {0} ainda.', nivel),
   ];
   if (proximoNivel) {
-    const verbo = abremNoProximo > 1 ? 'abrem' : 'abre';
-    frases.push(`No nível ${proximoNivel} ${verbo} ${liberados ? 'mais ' : ''}${abremNoProximo}.`);
+    const frase = liberados
+      ? abremNoProximo > 1
+        ? 'No nível {0} abrem mais {1}.'
+        : 'No nível {0} abre mais {1}.'
+      : abremNoProximo > 1
+        ? 'No nível {0} abrem {1}.'
+        : 'No nível {0} abre {1}.';
+    frases.push(t(frase, proximoNivel, abremNoProximo));
   }
   frases.push(
     estado.aba === 'instancias'
@@ -64,15 +77,20 @@ export function indicarConteudo(estado: Estado, agora: number): string {
   if (semAcesso) {
     const comoLiberar =
       estado.aba === 'ilusao'
-        ? 'toque em “Já tenho acesso” na caverna se já fez'
-        : 'toque em “Requer” se já fez';
-    const verbo = semAcesso > 1 ? 'pedem uma missão' : 'pede uma missão';
-    frases.push(`${semAcesso} ${verbo} de acesso: ${comoLiberar}.`);
+        ? t('toque em “Já tenho acesso” na caverna se já fez')
+        : t('toque em “Requer” se já fez');
+    const verbo = semAcesso > 1 ? t('pedem uma missão') : t('pede uma missão');
+    frases.push(t('{0} {1} de acesso: {2}.', semAcesso, verbo, comoLiberar));
   }
   const apoio = estado.aba === 'evento' ? CLASSES.get(classe) : undefined;
   if (apoio) {
     frases.push(
-      `Armas de Apoio de ${classe}: ${apoio.armas.join(' ou ')}. Manopla Sombria de Apoio ${apoio.manopla}.`,
+      t(
+        'Armas de Apoio de {0}: {1}. Manopla Sombria de Apoio {2}.',
+        traduzirNome(classe),
+        apoio.armas.map(traduzirNome).join(t(' ou ')),
+        traduzirNome(apoio.manopla),
+      ),
     );
   }
   return frases.filter(Boolean).join(' ');

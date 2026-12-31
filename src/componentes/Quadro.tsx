@@ -21,11 +21,13 @@ import {
   type Filtros,
   type Secao,
 } from '../dominio/listagem';
+import { NIVEL_MAXIMO } from '../dominio/estado';
 import { acessoLiberado, nivelPermite, resumirLiberados } from '../dominio/requisitos';
 import { diaDoJogo, formatarRetorno, inicioDoDia } from '../dominio/tempo';
 import { formatarNumero } from '../dominio/texto';
 import type { Estado, Instancia, Missao } from '../dominio/tipos';
 import { useQuadro } from '../estado/useQuadro';
+import { t, traduzirNome, useIdioma } from '../idioma/idioma';
 import { AbasDeBaixo } from './AbasDeBaixo';
 import { AcoesDaLista } from './AcoesDaLista';
 import { Aviso } from './Aviso';
@@ -45,11 +47,11 @@ import { TopoCompacto } from './TopoCompacto';
 import { Vidro } from './Vidro';
 
 function descreverSituacao(instancia: Instancia, volta: number, nivel: number, agora: number) {
-  if (volta) return `Volta ${formatarRetorno(volta, agora)}`;
-  if (nivelPermite(instancia, nivel)) return 'Disponível';
+  if (volta) return t('Volta {0}', formatarRetorno(volta, agora));
+  if (nivelPermite(instancia, nivel)) return t('Disponível');
   return nivel < instancia.nivel
-    ? `A partir do nível ${instancia.nivel}`
-    : `Só até o nível ${instancia.nivelMaximo}`;
+    ? t('A partir do nível {0}', instancia.nivel)
+    : t('Só até o nível {0}', instancia.nivelMaximo ?? NIVEL_MAXIMO);
 }
 
 function resumirGrupo({ grupo }: Secao, estado: Estado, agora: number): string {
@@ -63,7 +65,12 @@ function resumirGrupo({ grupo }: Secao, estado: Estado, agora: number): string {
       (soma, { id }) => soma + (estado.registros[id]?.vezes ?? 0),
       0,
     );
-    return `${disponiveis} de ${instancias.length} disponíveis · ${formatarNumero(vezes)} registros`;
+    return t(
+      '{0} de {1} disponíveis · {2} registros',
+      disponiveis,
+      instancias.length,
+      formatarNumero(vezes),
+    );
   }
   const bonus = estado.bonus[grupo.aba];
   const missoes = grupo.itens as Missao[];
@@ -75,9 +82,9 @@ function resumirGrupo({ grupo }: Secao, estado: Estado, agora: number): string {
     cumpridas++;
     expBase += calcularExp(missao, marcacao, bonus).base;
   }
-  const progresso = `${cumpridas} de ${considerados.length}`;
+  const progresso = t('{0} de {1}', cumpridas, considerados.length);
   return missoes.some((missao) => missao.expBase)
-    ? `${progresso} · ${formatarNumero(expBase)} de EXP base`
+    ? t('{0} · {1} de EXP base', progresso, formatarNumero(expBase))
     : progresso;
 }
 
@@ -89,6 +96,8 @@ function situacaoDaCaixa(ids: string[], marcacoes: Estado['marcacoes']): Situaca
 
 export function Quadro() {
   const cores = useCores();
+  // Faz parte das chaves abaixo: trocar o idioma refaz a tela, inclusive as linhas memorizadas.
+  const idioma = useIdioma();
   const telaLarga = useTelaLarga();
   const temPainel = useTemPainel();
   const margens = useSafeAreaInsets();
@@ -103,7 +112,7 @@ export function Quadro() {
   );
   /** Muda a cada reset. Com o personagem, forma a chave para recriar os campos e apagar também o que só estava digitado. */
   const [versao, definirVersao] = useState(0);
-  const chaveDosCampos = `${elenco.ativo}-${versao}`;
+  const chaveDosCampos = `${idioma}-${elenco.ativo}-${versao}`;
   const donoDosFiltros = `${elenco.ativo}-${aba}`;
   const [ultimoDono, definirUltimoDono] = useState(donoDosFiltros);
   if (ultimoDono !== donoDosFiltros) {
@@ -151,7 +160,7 @@ export function Quadro() {
   if (!carregado) {
     return (
       <View style={[estilos.carregando, { backgroundColor: cores.opaco }]}>
-        <ActivityIndicator color={cores.acento} aria-label="Carregando" />
+        <ActivityIndicator color={cores.acento} aria-label={t('Carregando')} />
       </View>
     );
   }
@@ -231,7 +240,9 @@ export function Quadro() {
   const abas = ABAS.map((item) => {
     const itens = itensDaAba(item.id).filter(({ id }) => !estado.foraDaLista.includes(id));
     return {
-      ...item,
+      id: item.id,
+      nome: t(item.nome),
+      nomeCurto: t(item.nomeCurto),
       liberados: personagem.nivel ? resumirLiberados(itens, personagem.nivel).liberados : undefined,
     };
   });
@@ -262,7 +273,7 @@ export function Quadro() {
           {temPainel ? (
             <View style={[estilos.barraDaLista, { borderColor: cores.linha }]}>
               <Texto role="heading" aria-level={2} tamanho={22} titulo style={estilos.nomeDaAba}>
-                {ABAS.find(({ id }) => id === aba)?.nome}
+                {abas.find(({ id }) => id === aba)?.nome}
               </Texto>
               {acoes}
             </View>
@@ -280,7 +291,7 @@ export function Quadro() {
               return (
                 <>
                   <CabecalhoDeGrupo
-                    nome={section.grupo.nome}
+                    nome={traduzirNome(section.grupo.nome)}
                     resumo={resumirGrupo(section, estado, agora)}
                     aberto={section.aberta}
                     aoAlternar={() => {
@@ -304,7 +315,7 @@ export function Quadro() {
                   />
                   {entrada && !(acesso && personagem.acessos.includes(acesso)) ? (
                     <EntradaDaCaverna
-                      caverna={section.grupo.nome}
+                      caverna={traduzirNome(section.grupo.nome)}
                       entrada={entrada}
                       aoLiberar={
                         acesso ? () => executar({ tipo: 'alternarAcesso', acesso }) : undefined
@@ -323,14 +334,16 @@ export function Quadro() {
                 {temPainel ? null : <View style={estilos.acoes}>{acoes}</View>}
                 {aba === 'ilusao' ? (
                   <View style={estilos.agencia}>
-                    <Texto>{`Agência: antes da primeira missão, fale com ${AGENTE_JOEL.onde}`}</Texto>
+                    <Texto>
+                      {t('Agência: antes da primeira missão, fale com {0}', AGENTE_JOEL.onde)}
+                    </Texto>
                     <BotaoDeMapa posicao={AGENTE_JOEL.posicao} />
                   </View>
                 ) : null}
               </View>
             }
             ListEmptyComponent={
-              <Texto style={estilos.vazia}>Nada encontrado com esses filtros.</Texto>
+              <Texto style={estilos.vazia}>{t('Nada encontrado com esses filtros.')}</Texto>
             }
             ListFooterComponent={
               <RodapeDaLista
