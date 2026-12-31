@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { Cortina } from './Cortina';
 import { Texto } from './Texto';
-import { CORTINA, RAIO, useAlturaDoControle, useCores } from './tema';
+import { RAIO, useAlturaDoControle, useCores } from './tema';
 import { t } from '../idioma/idioma';
 
 export interface Opcao<T extends string> {
@@ -49,12 +50,7 @@ export function Seletor<T extends string>({
         onRequestClose={() => definirAberto(false)}
       >
         <View style={estilos.tela}>
-          {/* Atrás da lista, e não em volta: em volta, o VoiceOver leria tudo como um botão só. */}
-          <Pressable
-            aria-label={t('Fechar')}
-            style={[StyleSheet.absoluteFill, estilos.cortina]}
-            onPress={() => definirAberto(false)}
-          />
+          <Cortina descricao={t('Fechar')} aoFechar={() => definirAberto(false)} />
           <View style={[estilos.lista, { backgroundColor: cores.opaco }]}>
             <ScrollView>
               {opcoes.map((opcao) => (
@@ -90,7 +86,6 @@ const estilos = StyleSheet.create({
     flexShrink: 1,
   },
   tela: { flex: 1, justifyContent: 'center', padding: 24 },
-  cortina: { backgroundColor: CORTINA },
   lista: { maxHeight: '80%', borderRadius: RAIO, overflow: 'hidden' },
   opcao: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 18, borderBottomWidth: 1 },
 });

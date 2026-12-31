@@ -13,7 +13,7 @@ import { CamposDeFiltro } from './CamposDeFiltro';
 import { Folha } from './Folha';
 import { Personagem } from './Personagem';
 import { BarraDeProgresso, Resumo, resumirAba } from './Resumo';
-import { useCores } from './tema';
+import { useCores, useTelaLarga } from './tema';
 import { Texto } from './Texto';
 import type { PropsDoTopo } from './topo';
 import { Vidro } from './Vidro';
@@ -31,6 +31,7 @@ export function TopoCompacto({
   executar,
 }: PropsDoTopo) {
   const cores = useCores();
+  const telaLarga = useTelaLarga();
   const [folha, definirFolha] = useState<'filtros' | 'extra' | null>(null);
   const [detalhado, definirDetalhado] = useState(false);
   const fechar = () => definirFolha(null);
@@ -43,19 +44,24 @@ export function TopoCompacto({
 
   return (
     <Vidro role="banner" style={[estilos.topo, { borderColor: cores.linha }]}>
-      <Personagem elenco={elenco} estado={estado} aoResetar={aoResetar} executar={executar} />
-      <View style={estilos.linha}>
-        <CampoDeBusca busca={filtros.busca} aoBuscar={(busca) => mudarFiltros({ busca })} />
-        <Botao
-          titulo={quantosFiltros ? t('Filtros ({0})', quantosFiltros) : t('Filtros')}
-          ligado={quantosFiltros > 0}
-          aoPressionar={() => definirFolha('filtros')}
-        />
-        <Botao
-          titulo={bonus ? (maiorBonus ? t('Bônus +{0}%', maiorBonus) : t('Bônus')) : t('Liga')}
-          ligado={maiorBonus > 0}
-          aoPressionar={() => definirFolha('extra')}
-        />
+      {/* Lado a lado quando cabe: com o celular deitado, sobra pouca altura para a lista. */}
+      <View style={telaLarga ? estilos.ladoALado : estilos.empilhados}>
+        <View style={[estilos.empilhados, telaLarga && estilos.metade]}>
+          <Personagem elenco={elenco} estado={estado} aoResetar={aoResetar} executar={executar} />
+        </View>
+        <View style={[estilos.linha, telaLarga && estilos.metade]}>
+          <CampoDeBusca busca={filtros.busca} aoBuscar={(busca) => mudarFiltros({ busca })} />
+          <Botao
+            titulo={quantosFiltros ? t('Filtros ({0})', quantosFiltros) : t('Filtros')}
+            ligado={quantosFiltros > 0}
+            aoPressionar={() => definirFolha('filtros')}
+          />
+          <Botao
+            titulo={bonus ? (maiorBonus ? t('Bônus +{0}%', maiorBonus) : t('Bônus')) : t('Liga')}
+            ligado={maiorBonus > 0}
+            aoPressionar={() => definirFolha('extra')}
+          />
+        </View>
       </View>
       <Pressable
         role="button"
@@ -117,6 +123,9 @@ export function TopoCompacto({
 
 const estilos = StyleSheet.create({
   topo: { gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: 1 },
+  empilhados: { gap: 8 },
+  ladoALado: { flexDirection: 'row', alignItems: 'flex-start', gap: 16 },
+  metade: { flex: 1 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   resumo: { gap: 6, paddingVertical: 4 },
   numeros: {

@@ -1,17 +1,10 @@
 import type { ReactNode } from 'react';
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Botao } from './Botao';
-import { CORTINA, RAIO, useCores } from './tema';
+import { Cortina } from './Cortina';
+import { RAIO, useCores } from './tema';
 import { Texto } from './Texto';
 import { Vidro } from './Vidro';
 import { t } from '../idioma/idioma';
@@ -39,12 +32,7 @@ export function Folha({ aberta, titulo, aoFechar, children }: Props) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={estilos.tela}
       >
-        <Pressable
-          aria-label={t('Fechar {0}', titulo)}
-          tabIndex={-1}
-          style={[StyleSheet.absoluteFill, estilos.cortina]}
-          onPress={aoFechar}
-        />
+        <Cortina descricao={t('Fechar {0}', titulo)} aoFechar={aoFechar} />
         <Vidro forte style={[estilos.folha, { paddingBottom: 16 + margens.bottom }]}>
           <View style={[estilos.topo, { borderColor: cores.linha }]}>
             <Texto role="heading" aria-level={2} tamanho={18} forte style={estilos.titulo}>
@@ -63,7 +51,6 @@ export function Folha({ aberta, titulo, aoFechar, children }: Props) {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
-  cortina: { backgroundColor: CORTINA },
   folha: {
     width: '100%',
     maxWidth: 560,

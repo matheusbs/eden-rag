@@ -20,6 +20,7 @@ export function AbasDeBaixo({ abas, ativa, aoEscolher }: Props) {
   return (
     <Vidro
       forte
+      role="navigation"
       style={[estilos.barra, { borderColor: cores.linha, paddingBottom: margens.bottom }]}
     >
       <View role="tablist" style={estilos.abas}>
