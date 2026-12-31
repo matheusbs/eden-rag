@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import { lerElencoSalvo, type Elenco } from '../dominio/elenco';
 
+/** O nome antigo do app fica aqui de propósito: trocar a chave apagaria o que já está salvo. */
 export const CHAVE = 'quadro-do-eden:v2';
 /** De quando só existia um personagem. Só é lida, para trazer o que já estava preenchido. */
 export const CHAVE_ANTIGA = 'quadro-do-eden:v1';

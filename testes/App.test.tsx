@@ -27,7 +27,7 @@ afterEach(() => {
 
 async function abrir() {
   await render(<App />);
-  await screen.findByText('Quadro do Éden');
+  await screen.findByText('Rag Quests Track');
 }
 
 const avancar = (tempo: number) => act(async () => jest.advanceTimersByTime(tempo));

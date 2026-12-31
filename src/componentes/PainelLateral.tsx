@@ -36,7 +36,7 @@ export function PainelLateral({
     <Vidro role="complementary" style={estilos.painel}>
       <ScrollView keyboardShouldPersistTaps="handled">
         <Texto role="heading" tamanho={30} titulo style={estilos.titulo}>
-          Quadro do Éden
+          Rag Quests Track
         </Texto>
         <Secao titulo="Personagem">
           <Personagem elenco={elenco} estado={estado} aoResetar={aoResetar} executar={executar} />

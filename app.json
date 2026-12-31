@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Quadro do Éden",
+    "name": "Rag Quests Track",
     "slug": "quadro-do-eden",
     "version": "1.0.0",
     "orientation": "default",
@@ -32,7 +32,7 @@
       "bundler": "metro",
       "output": "single",
       "lang": "pt-BR",
-      "name": "Quadro do Éden",
+      "name": "Rag Quests Track",
       "description": "Checklist de missões e farm de Ragnarök Online LATAM: Grupo do Éden, Além do Limite, instâncias e Evento de Evolução.",
       "themeColor": "#17394a",
       "favicon": "./assets/favicon.png"

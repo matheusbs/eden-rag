@@ -1,4 +1,4 @@
-# Quadro do Éden
+# Rag Quests Track
 
 Checklist de missões e farm de Ragnarök Online LATAM, para iOS, Android e web, feito com Expo.
 
