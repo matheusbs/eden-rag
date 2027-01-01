@@ -22,15 +22,15 @@ const BASE_DE_NOMES = 'https://ragnaplace.com/';
 
 const AJUDA: Record<Aba, string[]> = {
   eden: [
-    'As marcações e os bônus desta aba zeram sozinhos às 4h (horário de Brasília).',
+    'As marcações desta aba zeram sozinhas às 4h (horário de Brasília).',
     '2×: ligue se foi a primeira vez pelo Modo História, que dobra a EXP. As missões de nível 130 a 190 não têm Modo História.',
   ],
   limite: [
-    'As marcações e os bônus desta aba zeram sozinhos às 4h; a missão semanal fica marcada por 7 dias.',
+    'As marcações desta aba zeram sozinhas às 4h; a missão semanal fica marcada por 7 dias.',
     'Acesso: Nillem leva aos Porões de Glastheim e a Rudus (Miado de Bala, pub_cat 85, 105). Para o 4º andar de Rudus, fale antes com Yulma (pub_cat 94, 43). Para o Salão dos Mortos e o Teatro em Ruínas, fale antes com o Velho Professor (moc_para01 14, 19).',
   ],
   ilusao: [
-    'As marcações e os bônus desta aba zeram sozinhos às 4h; a Purificação do Labirinto fica marcada por 7 dias.',
+    'As marcações desta aba zeram sozinhas às 4h; a Purificação do Labirinto fica marcada por 7 dias.',
     'Agência Ilusional: depois de falar com Joel, pegue a missão com o agente de cada caverna.',
     'O nível de cada linha é o da missão: na Ilusão do Mar, a Agência e as missões de Kenna são no 2º andar e pedem nível 180.',
     'Labirinto: as recompensas são entregues por Silvano (prt_maze01 101, 25). Luanda: a história dos 10 Vórtex, que se faz uma vez só, não está na lista.',
@@ -48,8 +48,8 @@ const AJUDA: Record<Aba, string[]> = {
 
 const AJUDA_DAS_MISSOES = [
   'Para marcar várias, toque na primeira e segure a última. No computador, também vale Shift + clique.',
-  'Manual, servidor e biscoiteira se somam: +100% e +50% dão +150%. O bônus da biscoiteira pode valer só para monstros: confira no jogo.',
-  'Nível final: parte do nível no topo e da EXP atual, então use os valores de antes de entregar as missões. Soma só as marcadas desta aba. Até o nível 99, considera personagem renascido, menos nas classes expandidas.',
+  'Manual, servidor e biscoiteira se somam: +100% e +50% dão +150%. Valem para todas as listas. Às 4h, só o do servidor continua. O bônus da biscoiteira pode valer só para monstros: confira no jogo.',
+  'Nível final: parte do nível no topo e da EXP atual, então use os valores de antes de entregar as missões. Soma o que foi marcado hoje em todas as listas, com a Liga. Até o nível 99, considera personagem renascido, menos nas classes expandidas.',
 ];
 
 const FONTES: Record<Aba, { nome: string; pagina: string }[]> = {

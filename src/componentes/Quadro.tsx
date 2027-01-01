@@ -150,7 +150,7 @@ export function Quadro() {
           {...comuns}
           missao={item}
           marcacao={marcacoes[item.id]}
-          bonus={estado.bonus[item.aba]}
+          bonus={estado.bonus}
           mostrarPremium={estado.sinoPremium}
           aoMarcar={aoMarcar}
         />

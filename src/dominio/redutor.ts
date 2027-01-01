@@ -22,7 +22,7 @@ import { cacadasPendentes, feitaHoje } from './liga';
 import { combinaComPersonagem } from './requisitos';
 import { calcularRetorno, diaDoJogo } from './tempo';
 import { contar } from './texto';
-import type { Aba, AbaDeMissao, Bonus, Estado, Personagem } from './tipos';
+import type { Aba, Bonus, Estado, Personagem } from './tipos';
 
 export type Acao =
   | { tipo: 'tique' }
@@ -30,7 +30,7 @@ export type Acao =
   | { tipo: 'mudarAba'; aba: Aba }
   | { tipo: 'marcar'; ids: string[]; cumprida: boolean }
   | { tipo: 'alternarDobro'; id: string }
-  | { tipo: 'mudarBonus'; aba: AbaDeMissao; mudanca: Partial<Bonus> }
+  | { tipo: 'mudarBonus'; mudanca: Partial<Bonus> }
   | { tipo: 'alternarSinoPremium' }
   | { tipo: 'mudarPersonagem'; mudanca: Partial<Personagem> }
   | { tipo: 'alternarAcesso'; acesso: string }
@@ -71,7 +71,7 @@ export function criarQuadro(estado: Estado): Quadro {
   };
 }
 
-/** Às 4h zera as diárias e os bônus das abas delas. O evento, as instâncias e o resto ficam. */
+/** Às 4h zera as diárias, o manual e a biscoiteira. O bônus do servidor, o evento e o resto ficam. */
 function virarDia(quadro: Quadro, agora: number): Quadro {
   const { estado } = quadro;
   const hoje = diaDoJogo(agora);
@@ -93,7 +93,8 @@ function virarDia(quadro: Quadro, agora: number): Quadro {
     estado: {
       ...estado,
       marcacoes,
-      bonus: { ...estado.bonus, eden: SEM_BONUS, limite: SEM_BONUS, ilusao: SEM_BONUS },
+      bonus: { ...SEM_BONUS, servidor: estado.bonus.servidor },
+      jaContadas: Object.keys(marcacoes),
       diaAtual: hoje,
       diasDasSemanais,
     },
@@ -204,7 +205,10 @@ function marcar(quadro: Quadro, ids: string[], cumprida: boolean): Quadro {
       estado.diasDasSemanais[id] ?? estado.diaAtual,
     ]),
   );
-  return mudarComVolta(quadro, { marcacoes, diasDasSemanais });
+  const jaContadas = cumprida
+    ? estado.jaContadas.filter((id) => !idsQueMudam.includes(id))
+    : estado.jaContadas;
+  return mudarComVolta(quadro, { marcacoes, diasDasSemanais, jaContadas });
 }
 
 function semPosicao<T>(lista: T[], posicao: number): T[] {
@@ -332,12 +336,7 @@ function aplicar(quadro: Quadro, acao: Acao, agora: number): Quadro {
       return mudarComVolta(quadro, { marcacoes: { ...estado.marcacoes, [acao.id]: marcacao } });
     }
     case 'mudarBonus':
-      return mudar(quadro, {
-        bonus: {
-          ...estado.bonus,
-          [acao.aba]: lerBonus({ ...estado.bonus[acao.aba], ...acao.mudanca }),
-        },
-      });
+      return mudar(quadro, { bonus: lerBonus({ ...estado.bonus, ...acao.mudanca }) });
     case 'alternarSinoPremium':
       return mudar(quadro, { sinoPremium: !estado.sinoPremium });
     case 'mudarPersonagem':

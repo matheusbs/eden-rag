@@ -62,8 +62,7 @@ describe('virada do dia', () => {
   const antes = executarEmNovo([
     { tipo: 'mudarPersonagem', mudanca: { nivel: 245 } },
     { tipo: 'marcar', ids: [FILTRO, EVENTO, ID_DA_MISSAO_SEMANAL], cumprida: true },
-    { tipo: 'mudarBonus', aba: 'eden', mudanca: { manualBase: 100 } },
-    { tipo: 'mudarBonus', aba: 'evento', mudanca: { manualBase: 50 } },
+    { tipo: 'mudarBonus', mudanca: { manualBase: 100, servidor: 300, biscoiteira: true } },
     { tipo: 'registrar', id: 'in-hospital-abandonado', ganho: 1 },
   ]);
 
@@ -71,11 +70,10 @@ describe('virada do dia', () => {
     expect(executar(antes, [{ tipo: 'tique' }], horario('2026-12-31T03:59'))).toBe(antes);
   });
 
-  it('às 4h zera só as diárias e os bônus delas', () => {
+  it('às 4h zera as diárias e o manual, mas o bônus do servidor fica', () => {
     const { estado } = executar(antes, [{ tipo: 'tique' }], horario('2026-12-31T04:00'));
     expect(estado.marcacoes).toEqual({ [EVENTO]: 1, [ID_DA_MISSAO_SEMANAL]: 1 });
-    expect(estado.bonus.eden).toEqual(SEM_BONUS);
-    expect(estado.bonus.evento.manualBase).toBe(50);
+    expect(estado.bonus).toEqual({ ...SEM_BONUS, servidor: 300 });
     expect(estado.personagem.nivel).toBe(245);
     expect(estado.registros['in-hospital-abandonado'].vezes).toBe(1);
   });
@@ -178,10 +176,10 @@ describe('personagem', () => {
   it('não aceita nível nem bônus fora dos limites', () => {
     const { estado } = executarEmNovo([
       { tipo: 'mudarPersonagem', mudanca: { nivel: NaN } },
-      { tipo: 'mudarBonus', aba: 'eden', mudanca: { servidor: 99_999, manualBase: -1 } },
+      { tipo: 'mudarBonus', mudanca: { servidor: 99_999, manualBase: -1 } },
     ]);
     expect(estado.personagem.nivel).toBe(0);
-    expect(estado.bonus.eden).toMatchObject({ servidor: 1000, manualBase: 0 });
+    expect(estado.bonus).toMatchObject({ servidor: 1000, manualBase: 0 });
   });
 
   it('marca e desmarca missões de acesso', () => {
@@ -325,7 +323,7 @@ it('resetar tudo volta ao estado inicial em todas as abas, sem desfazer', () => 
   const { estado, desfazer } = executarEmNovo([
     { tipo: 'mudarPersonagem', mudanca: { nivel: 165, progresso: 40, classe: 'Arcano' } },
     { tipo: 'marcar', ids: [FILTRO, 'ev-caca-1-10-fabre'], cumprida: true },
-    { tipo: 'mudarBonus', aba: 'evento', mudanca: { manualBase: 100 } },
+    { tipo: 'mudarBonus', mudanca: { manualBase: 100 } },
     { tipo: 'tirarDaLista', ids: [PALHACO] },
     { tipo: 'registrar', id: 'in-hospital-abandonado', ganho: 1 },
     { tipo: 'mudarAba', aba: 'limite' },
@@ -340,14 +338,14 @@ describe('cavernas ilusionais', () => {
   const PURIFICACAO = 'il-labirinto-purificacao-semanal';
   const marcadas = executarEmNovo([
     { tipo: 'mudarAba', aba: 'ilusao' },
-    { tipo: 'mudarBonus', aba: 'ilusao', mudanca: { manualBase: 100 } },
+    { tipo: 'mudarBonus', mudanca: { manualBase: 100 } },
     { tipo: 'marcar', ids: [AGENCIA, PURIFICACAO], cumprida: true },
   ]);
 
   it('às 4h zera as diárias e o bônus, mas a semanal fica 7 dias', () => {
     const amanha = executar(marcadas, [{ tipo: 'tique' }], horario('2026-12-31T04:00'));
     expect(amanha.estado.marcacoes).toEqual({ [PURIFICACAO]: 1 });
-    expect(amanha.estado.bonus.ilusao).toEqual(SEM_BONUS);
+    expect(amanha.estado.bonus).toEqual(SEM_BONUS);
     const depois = executar(marcadas, [{ tipo: 'tique' }], horario('2027-01-06T04:00'));
     expect(depois.estado.marcacoes).toEqual({});
     expect(depois.estado.diasDasSemanais).toEqual({});

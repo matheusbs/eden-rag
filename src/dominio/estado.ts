@@ -4,6 +4,7 @@ import {
   IDS_DAS_SEMANAIS,
   INSTANCIAS,
   LIGA,
+  MISSOES,
   MISSOES_DE_ACESSO,
   TODAS_AS_MISSOES,
 } from '../dados/catalogo';
@@ -26,6 +27,7 @@ export const LIMITE_DO_HISTORICO = 50;
 export const GANHO_MAXIMO = 1e13;
 
 const IDS_DE_MISSOES = TODAS_AS_MISSOES.map(({ id }) => id);
+const IDS_DO_EVENTO = new Set(MISSOES.evento.map(({ id }) => id));
 const IDS_DE_INSTANCIAS = INSTANCIAS.map(({ id }) => id);
 const IDS_DE_GRUPOS = Object.values(GRUPOS).flatMap((grupos) => grupos.map(({ id }) => id));
 const FILTROS: FiltroDePersonagem[] = ['tudo', 'nivel', 'nivelComAcesso'];
@@ -34,7 +36,7 @@ export function criarEstadoInicial(agora: number): Estado {
   return {
     aba: 'eden',
     marcacoes: {},
-    bonus: { eden: SEM_BONUS, limite: SEM_BONUS, ilusao: SEM_BONUS, evento: SEM_BONUS },
+    bonus: SEM_BONUS,
     sinoPremium: false,
     personagem: { nivel: 0, progresso: 0, classe: '', acessos: [], filtro: 'tudo' },
     foraDaLista: [],
@@ -45,6 +47,7 @@ export function criarEstadoInicial(agora: number): Estado {
     somarLigaAoRegistrar: true,
     diaAtual: diaDoJogo(agora),
     diasDasSemanais: {},
+    jaContadas: [],
   };
 }
 
@@ -93,6 +96,17 @@ export function lerBonus(valor: unknown): Bonus {
     servidor: lerInteiro(origem.servidor, BONUS_MAXIMO_DO_SERVIDOR),
     biscoiteira: origem.biscoiteira === true,
   };
+}
+
+/** Antes cada lista tinha o próprio bônus: desse formato, fica o maior. */
+function lerBonusSalvo(valor: unknown): Bonus {
+  const origem = comoObjeto(valor);
+  const antigos = ['eden', 'limite', 'ilusao', 'evento'].filter((aba) => aba in origem);
+  if (!antigos.length) return lerBonus(origem);
+  const somar = (bonus: Bonus) => bonus.servidor + bonus.manualBase;
+  return antigos
+    .map((aba) => lerBonus(origem[aba]))
+    .reduce((maior, bonus) => (somar(bonus) > somar(maior) ? bonus : maior));
 }
 
 export function lerPersonagem(valor: unknown): Personagem {
@@ -163,20 +177,15 @@ function lerDiasDasSemanais(
 export function lerEstadoSalvo(valor: unknown, agora: number): Estado {
   const inicial = criarEstadoInicial(agora);
   const origem = comoObjeto(valor);
-  const bonus = comoObjeto(origem.bonus);
   const marcacoes = lerMapa(origem.marcacoes, IDS_DE_MISSOES, (item) =>
     item === 1 || item === 2 ? (item as Marcacao) : undefined,
   );
   const diaAtual = lerInteiro(origem.diaAtual, Number.MAX_SAFE_INTEGER) || inicial.diaAtual;
+  const diasDasSemanais = lerDiasDasSemanais(origem, marcacoes, diaAtual);
   return {
     aba: ABAS.find(({ id }) => id === origem.aba)?.id ?? inicial.aba,
     marcacoes,
-    bonus: {
-      eden: lerBonus(bonus.eden),
-      limite: lerBonus(bonus.limite),
-      ilusao: lerBonus(bonus.ilusao),
-      evento: lerBonus(bonus.evento),
-    },
+    bonus: lerBonusSalvo(origem.bonus),
     sinoPremium: origem.sinoPremium === true,
     personagem: lerPersonagem(origem.personagem),
     foraDaLista: filtrarConhecidos(origem.foraDaLista, [...IDS_DE_MISSOES, ...IDS_DE_INSTANCIAS]),
@@ -190,6 +199,11 @@ export function lerEstadoSalvo(valor: unknown, agora: number): Estado {
     ),
     somarLigaAoRegistrar: origem.somarLigaAoRegistrar !== false,
     diaAtual,
-    diasDasSemanais: lerDiasDasSemanais(origem, marcacoes, diaAtual),
+    diasDasSemanais,
+    jaContadas: Array.isArray(origem.jaContadas)
+      ? filtrarConhecidos(origem.jaContadas, IDS_DE_MISSOES)
+      : IDS_DE_MISSOES.filter(
+          (id) => marcacoes[id] && (IDS_DO_EVENTO.has(id) || diasDasSemanais[id] < diaAtual),
+        ),
   };
 }

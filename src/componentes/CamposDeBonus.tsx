@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BONUS_MAXIMO_DO_SERVIDOR } from '../dominio/estado';
 import { percentuaisDeBonus } from '../dominio/experiencia';
-import type { AbaDeMissao, Bonus } from '../dominio/tipos';
+import type { Bonus } from '../dominio/tipos';
 import type { Executar } from '../estado/useQuadro';
 import { t, traduzirOpcoes } from '../idioma/idioma';
 import { Botao } from './Botao';
@@ -38,17 +38,16 @@ function Campo({ nome, children }: { nome: string; children: ReactNode }) {
 }
 
 interface Props {
-  aba: AbaDeMissao;
   bonus: Bonus;
   executar: Executar;
 }
 
-/** Manual, servidor e biscoiteira da aba. */
-export function CamposDeBonus({ aba, bonus, executar }: Props) {
+/** Manual, servidor e biscoiteira, que valem para todas as listas. */
+export function CamposDeBonus({ bonus, executar }: Props) {
   const [escolheuOutro, definirEscolheuOutro] = useState(false);
   const servidor = String(bonus.servidor);
   const usaOutro = escolheuOutro || !BONUS_DO_SERVIDOR.includes(servidor);
-  const mudar = (mudanca: Partial<Bonus>) => executar({ tipo: 'mudarBonus', aba, mudanca });
+  const mudar = (mudanca: Partial<Bonus>) => executar({ tipo: 'mudarBonus', mudanca });
   return (
     <View style={estilos.campos}>
       <Campo nome={t('Manual base')}>

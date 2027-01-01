@@ -29,8 +29,8 @@ const NOMES_DAS_MOEDAS: Partial<Record<keyof typeof MISSOES, string>> = {
 const comPercentual = (nome: string, percentual: number) =>
   percentual ? t('{0} (+{1}%)', nome, percentual) : nome;
 
-function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado): DadosDoResumo {
-  const bonus = estado.bonus[aba];
+function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado, agora: number): DadosDoResumo {
+  const bonus = estado.bonus;
   const percentuais = percentuaisDeBonus(bonus);
   const totais = somarMissoes(MISSOES[aba], estado.marcacoes, bonus);
   // Uma missão já feita continua contando mesmo depois de sair da lista.
@@ -50,7 +50,7 @@ function resumirMissoes(aba: keyof typeof MISSOES, estado: Estado): DadosDoResum
     emUmaLinha: [
       t('{0} de {1}', totais.cumpridas, consideradas),
       `${formatarNumero(totais.base)} EXP`,
-      descreverNivelFinal(estado, aba) ?? '',
+      descreverNivelFinal(estado, agora) ?? '',
     ],
   };
 }
@@ -84,7 +84,7 @@ function resumirInstancias(estado: Estado, agora: number): DadosDoResumo {
 export function resumirAba(estado: Estado, agora: number): DadosDoResumo {
   return estado.aba === 'instancias'
     ? resumirInstancias(estado, agora)
-    : resumirMissoes(estado.aba, estado);
+    : resumirMissoes(estado.aba, estado, agora);
 }
 
 export function BarraDeProgresso({
@@ -115,7 +115,7 @@ interface Props {
   executar: Executar;
 }
 
-/** Os totais da aba e o nível final. No celular, a barra já está no topo. */
+/** Os totais da aba e o nível final, que junta todas as listas. No celular, a barra já está no topo. */
 export function Resumo({ estado, agora, naLista, executar }: Props) {
   const cores = useCores();
   const temPainel = useTemPainel();
@@ -136,9 +136,7 @@ export function Resumo({ estado, agora, naLista, executar }: Props) {
       </View>
       {temPainel ? <BarraDeProgresso progresso={progresso} descricao={descricao} /> : null}
       <Texto suave>{t('{0} · {1} na lista', descricao, naLista)}</Texto>
-      {estado.aba === 'instancias' ? null : (
-        <PrevisaoDeNivel aba={estado.aba} estado={estado} executar={executar} />
-      )}
+      <PrevisaoDeNivel estado={estado} agora={agora} executar={executar} />
     </View>
   );
 }

@@ -103,7 +103,8 @@ export interface RegistroDaLiga {
 export interface Estado {
   aba: Aba;
   marcacoes: Record<string, Marcacao>;
-  bonus: Record<AbaDeMissao, Bonus>;
+  /** Vale para todas as listas, como no jogo. */
+  bonus: Bonus;
   sinoPremium: boolean;
   personagem: Personagem;
   foraDaLista: string[];
@@ -116,4 +117,6 @@ export interface Estado {
   diaAtual: number;
   /** Dia do jogo em que cada missão semanal foi marcada. */
   diasDasSemanais: Record<string, number>;
+  /** Marcadas em dias anteriores: a EXP delas já está no nível informado. */
+  jaContadas: string[];
 }

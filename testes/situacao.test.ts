@@ -31,7 +31,7 @@ describe('resumirGrupo', () => {
   it('conta o que foi feito, com o bônus e a EXP em dobro', () => {
     const estado = criarEstado({ marcacoes: { [FILTRO]: 2 } });
     expect(resumirGrupo(nivel100, estado, AGORA)).toBe('1 de 20 · 320.000 de EXP base');
-    estado.bonus = { ...estado.bonus, eden: { ...SEM_BONUS, servidor: 50 } };
+    estado.bonus = { ...SEM_BONUS, servidor: 50 };
     expect(resumirGrupo(nivel100, estado, AGORA)).toBe('1 de 20 · 480.000 de EXP base');
   });
 

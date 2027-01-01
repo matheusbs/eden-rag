@@ -38,7 +38,7 @@ export function TopoCompacto({
   const { aba } = estado;
   const { emUmaLinha, progresso, descricao } = resumirAba(estado, agora);
   const quantosFiltros = contarFiltros(filtros);
-  const bonus = aba === 'instancias' ? undefined : estado.bonus[aba];
+  const bonus = aba === 'instancias' ? undefined : estado.bonus;
   const percentuais = bonus && percentuaisDeBonus(bonus);
   const maiorBonus = percentuais ? Math.max(percentuais.base, percentuais.classe) : 0;
 
@@ -114,7 +114,7 @@ export function TopoCompacto({
         {aba === 'instancias' ? (
           <BlocoDaLiga estado={estado} agora={agora} executar={executar} />
         ) : (
-          <CamposDeBonus key={aba} aba={aba} bonus={estado.bonus[aba]} executar={executar} />
+          <CamposDeBonus bonus={estado.bonus} executar={executar} />
         )}
       </Folha>
     </Vidro>

@@ -40,7 +40,7 @@ export function resumirGrupo({ aba, itens }: Grupo, estado: Estado, agora: numbe
     );
   }
   const missoes = itens as Missao[];
-  const { cumpridas, base } = somarMissoes(missoes, estado.marcacoes, estado.bonus[aba]);
+  const { cumpridas, base } = somarMissoes(missoes, estado.marcacoes, estado.bonus);
   const progresso = t('{0} de {1}', cumpridas, considerados.length);
   return missoes.some(({ expBase }) => expBase)
     ? t('{0} · {1} de EXP base', progresso, formatarNumero(base))

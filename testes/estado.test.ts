@@ -110,3 +110,19 @@ describe('lerInteiro', () => {
     expect(lerInteiro(valor, 100)).toBe(esperado);
   });
 });
+
+describe('formatos antigos', () => {
+  const bonus = { manualBase: 200, manualClasse: 0, servidor: 300, biscoiteira: false };
+
+  it('do bônus por lista, fica o maior', () => {
+    const antigo = { eden: { servidor: 50 }, ilusao: bonus, evento: 'x' };
+    expect(ler({ bonus: antigo }).bonus).toEqual(bonus);
+    expect(ler({ bonus }).bonus).toEqual(bonus);
+  });
+
+  it('o que já estava marcado no evento não soma de novo no nível', () => {
+    const marcacoes = { 'ev-caca-1-10-fabre': 1, '100-filtro-dos-sonhos': 1 };
+    expect(ler({ marcacoes }).jaContadas).toEqual(['ev-caca-1-10-fabre']);
+    expect(ler({ marcacoes, jaContadas: [] }).jaContadas).toEqual([]);
+  });
+});

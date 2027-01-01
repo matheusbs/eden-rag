@@ -82,11 +82,11 @@ export function PainelLateral({
         ) : (
           <Secao
             titulo={t('Bônus de EXP')}
-            nota={descreverBonus(estado.bonus[aba])}
+            nota={descreverBonus(estado.bonus)}
             aberta={bonusAberto}
             aoAlternar={() => definirBonusAberto(!bonusAberto)}
           >
-            <CamposDeBonus key={aba} aba={aba} bonus={estado.bonus[aba]} executar={executar} />
+            <CamposDeBonus bonus={estado.bonus} executar={executar} />
           </Secao>
         )}
         <View style={estilos.resetar}>

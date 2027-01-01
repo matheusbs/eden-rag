@@ -322,6 +322,29 @@ it('mostra em que nível a pessoa fica com as missões marcadas', async () => {
   expect(screen.getByText('nível 103 (38%)')).toBeTruthy();
 });
 
+it('o bônus e o nível final valem para todas as abas', async () => {
+  await abrir();
+  await fireEvent.changeText(screen.getByLabelText('Nível de base'), '180');
+  await avancar(600);
+  await tocar('button', /^Bônus de EXP/);
+  await tocar('button', /^Bônus do servidor Freya/);
+  await fireEvent.press(screen.getByRole('menuitem', { name: '+300%' }));
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'profundezas da mina');
+  await tocar('checkbox', 'Profundezas da Mina, nível 180');
+  // 372.046.344 de EXP.
+  expect(screen.getByText('nível 181 (0%)')).toBeTruthy();
+  await tocar('tab', /^Cavernas Ilusionais/);
+  expect(screen.getByText('EXP base (+300%)')).toBeTruthy();
+  expect(screen.getByText('nível 181 (0%)')).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Buscar'), 'agência: ilusão do mar');
+  await tocar('checkbox', 'Agência: Ilusão do Mar, nível 180');
+  // Mais 260.000.000.
+  expect(screen.getByText('nível 181 (68%)')).toBeTruthy();
+  expect(screen.getByText('632.046.344 de EXP base em 2 listas')).toBeTruthy();
+  await tocar('tab', /^Instâncias/);
+  expect(screen.getByText('nível 181 (68%)')).toBeTruthy();
+});
+
 it('resetar tudo pede confirmação, limpa os campos e salva o quadro vazio', async () => {
   await abrir();
   await fireEvent.changeText(screen.getByLabelText('Nível de base'), '165');
